@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-app = FastAPI(title="ShieldCheck API", version="1.0.0")
+app = FastAPI(title="VerifyFirst API", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -250,7 +250,7 @@ async def ai_enrichment(mode: str, payload: dict) -> Optional[str]:
 
 @app.get("/api/health")
 async def health():
-    return {"status": "ok", "service": "ShieldCheck"}
+    return {"status": "ok", "service": "VerifyFirst"}
 
 
 @app.post("/api/analyze")

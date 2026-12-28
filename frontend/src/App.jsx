@@ -93,9 +93,9 @@ export default function App() {
   const [result, setResult] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [phone, setPhone] = useState(() => localStorage.getItem('shieldcheck_phone') || '')
+  const [phone, setPhone] = useState(() => localStorage.getItem('VerifyFirst_phone') || '')
   const [smsToast, setSmsToast] = useState(null)
-  const [history, setHistory] = useState(() => JSON.parse(localStorage.getItem('shieldcheck_history') || '[]'))
+  const [history, setHistory] = useState(() => JSON.parse(localStorage.getItem('VerifyFirst_history') || '[]'))
   const [mobileNav, setMobileNav] = useState(false)
   const activeMode = useMemo(() => modes.find((m) => m.id === mode), [mode])
 
@@ -123,22 +123,22 @@ export default function App() {
 
   function savePhone(value) {
     setPhone(value)
-    localStorage.setItem('shieldcheck_phone', value)
+    localStorage.setItem('VerifyFirst_phone', value)
   }
 
   function saveHistory(data, snippet) {
     const item = { id: Date.now(), timestamp: new Date().toISOString(), category: mode, snippet: snippet.slice(0, 90), riskScore: data.riskScore, verdict: data.verdict, result: data }
     const next = [item, ...history].slice(0, 5)
     setHistory(next)
-    localStorage.setItem('shieldcheck_history', JSON.stringify(next))
+    localStorage.setItem('VerifyFirst_history', JSON.stringify(next))
   }
 
   async function triggerAlert(data) {
     if (!phone) return
     const otpDanger = data.mode === 'otp' && data.redFlags?.some((f) => /OTP|authentication/i.test(f))
     const message = otpDanger
-      ? 'SHIELDCHECK ALERT: High-risk OTP/Link scam detected! Do NOT click or share OTP.'
-      : `SHIELDCHECK ALERT: High-risk scam detected (${data.riskScore}/100). Do not click, pay, or share sensitive information.`
+      ? 'VerifyFirst ALERT: High-risk OTP/Link scam detected! Do NOT click or share OTP.'
+      : `VerifyFirst ALERT: High-risk scam detected (${data.riskScore}/100). Do not click, pay, or share sensitive information.`
     try {
       const response = await fetch('/api/send-alert', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone, message, riskScore: data.riskScore, mode: data.mode }) })
       await response.json()
@@ -286,7 +286,7 @@ export default function App() {
             <div className="rounded-2xl border border-slate-800 bg-slate-900/55 p-5">
               <div className="mb-3 flex items-center justify-between">
                 <h3 className="text-sm font-semibold">Recent Threat Log</h3>
-                {history.length > 0 && <button onClick={() => { setHistory([]); localStorage.removeItem('shieldcheck_history') }} className="text-slate-500 hover:text-rose-400" title="Clear history"><Trash2 className="h-4 w-4" /></button>}
+                {history.length > 0 && <button onClick={() => { setHistory([]); localStorage.removeItem('VerifyFirst_history') }} className="text-slate-500 hover:text-rose-400" title="Clear history"><Trash2 className="h-4 w-4" /></button>}
               </div>
               {history.length === 0 ? <p className="text-xs text-slate-500">No recent scans.</p> : <div className="space-y-2">{history.map((item) => (
                 <button key={item.id} onClick={() => { setMode(item.category); setResult(item.result); window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }) }} className="w-full rounded-lg border border-slate-800 px-3 py-2 text-left hover:border-cyan-400/40">
@@ -308,7 +308,7 @@ export default function App() {
       </main>
       {smsToast && (
         <div className="fixed bottom-5 right-5 z-50 w-[calc(100%-40px)] rounded-2xl border border-emerald-400/30 bg-slate-950 p-4 shadow-2xl sm:w-[380px]">
-          <div className="flex items-start gap-3"><Smartphone className="mt-1 h-5 w-5 text-emerald-400" /><div><div className="text-xs font-bold text-emerald-400">ShieldCheck · Live SMS Preview</div><p className="mt-2 text-sm leading-5 text-slate-200">{smsToast.message}</p><div className="mt-2 text-[10px] text-slate-500">Sent to {smsToast.phone}</div></div><button onClick={() => setSmsToast(null)} className="ml-auto text-slate-500">×</button></div>
+          <div className="flex items-start gap-3"><Smartphone className="mt-1 h-5 w-5 text-emerald-400" /><div><div className="text-xs font-bold text-emerald-400">VerifyFirst · Live SMS Preview</div><p className="mt-2 text-sm leading-5 text-slate-200">{smsToast.message}</p><div className="mt-2 text-[10px] text-slate-500">Sent to {smsToast.phone}</div></div><button onClick={() => setSmsToast(null)} className="ml-auto text-slate-500">×</button></div>
         </div>
       )}
     </div>
