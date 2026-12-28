@@ -74,6 +74,8 @@ Open `http://localhost:5173`.
 
 The Vite development server proxies `/api` requests to `http://localhost:8000`.
 
+In deployed environments where the API is unavailable (including Vercel deployments without the FastAPI backend), the frontend automatically runs a browser-side fallback analyzer for `/api/analyze`. It applies the same heuristic risk score and red-flag rules as the backend, preserves OTP warnings and recommendations, updates the local threat log, and displays the SMS alert pop-up. SMS delivery still requires the backend and configured Twilio credentials.
+
 ## Optional integrations
 
 The application runs with local heuristic analysis when no optional credentials are configured.

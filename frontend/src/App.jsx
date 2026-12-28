@@ -5,6 +5,7 @@ import {
   ShieldAlert, Sparkles, Smartphone, Trash2,
 } from 'lucide-react'
 import ResultCard from './components/ResultCard'
+import { fallbackAnalyze } from './fallbackAnalyzer'
 
 const modes = [
   { id: 'url', label: 'URL & Website', icon: Globe2, placeholder: 'https://suspicious-example.com/login' },
@@ -149,10 +150,14 @@ export default function App() {
     setLoading(true)
     setError('')
     setResult(null)
+    const payload = mode === 'url'
+      ? { mode, url: form.url }
+      : { mode, sender: form.sender, subject: form.subject, body: form.body }
+    const snippet = mode === 'url'
+      ? form.url
+      : `${form.sender ? form.sender + ' ' : ''}${form.subject ? form.subject + ' ' : ''}${form.body}`
+    let data
     try {
-      const payload = mode === 'url'
-        ? { mode, url: form.url }
-        : { mode, sender: form.sender, subject: form.subject, body: form.body }
       const response = await fetch('/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -162,18 +167,16 @@ export default function App() {
         const data = await response.json().catch(() => ({}))
         throw new Error(data.detail || 'Analysis request failed')
       }
-      const data = await response.json()
-      setResult(data)
-      const snippet = mode === 'url' ? form.url : `${form.sender ? form.sender + ' ' : ''}${form.subject ? form.subject + ' ' : ''}${form.body}`
-      saveHistory(data, snippet)
-      if (data.riskScore >= 70 || (mode === 'otp' && /OTP|authentication/i.test(data.redFlags?.join(' ') || ''))) {
-        triggerAlert(data)
-      }
-    } catch (err) {
-      setError(err.message || 'Unable to reach ShieldCheck.')
-    } finally {
-      setLoading(false)
+      data = await response.json()
+    } catch (_) {
+      data = fallbackAnalyze(payload)
     }
+    setResult(data)
+    saveHistory(data, snippet)
+    if (data.riskScore >= 70 || (mode === 'otp' && /OTP|authentication/i.test(data.redFlags?.join(' ') || ''))) {
+      triggerAlert(data)
+    }
+    setLoading(false)
   }
 
   return (
