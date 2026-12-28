@@ -1,33 +1,55 @@
-# ShieldCheck
+# VerifyFirst
 
-ShieldCheck is a hackathon-ready fraud, phishing, and scam detection MVP. It combines transparent heuristics with an optional OpenAI enrichment placeholder.
+VerifyFirst is a fraud and scam-analysis web application. It helps users assess suspicious URLs and messages across email, WhatsApp, job/internship offers, and OTP/SMS formats using transparent heuristics, with optional OpenAI enrichment.
+
+## Features
+
+- Analyze suspicious URLs and domains
+- Inspect email, WhatsApp, job offer, and OTP/SMS messages
+- Receive a 0-100 risk score, verdict, red flags, and recommendations
+- Try built-in example scam cases
+- Keep recent scans in local browser storage
+- Configure an emergency SMS number
+- Optionally send high-risk alerts through Twilio or preview alerts locally
+- Optionally enrich heuristic results through OpenAI
+
+## Tech stack
+
+- **Frontend:** React, Vite, Tailwind CSS
+- **Backend:** Python, FastAPI
+- **Integrations:** OpenAI API and Twilio (optional)
 
 ## Project structure
 
 ```text
-shieldcheck/
+VerifyFirst/
 ├── backend/
 │   ├── main.py
 │   └── requirements.txt
 ├── frontend/
 │   ├── index.html
 │   ├── package.json
-│   ├── postcss.config.js
-│   ├── tailwind.config.js
 │   ├── vite.config.js
 │   └── src/
 │       ├── App.jsx
 │       ├── index.css
-│       └── main.jsx
+│       ├── main.jsx
+│       └── components/
+│           └── ResultCard.jsx
 ├── .env.example
 └── .gitignore
 ```
 
-## Run locally
+## Getting started
 
-### 1. Backend
+### Prerequisites
 
-From the project root:
+- Python 3.9 or newer
+- Node.js and npm
+
+### 1. Start the backend
+
+From the repository root:
 
 ```bash
 python3 -m venv .venv
@@ -36,23 +58,9 @@ pip install -r backend/requirements.txt
 uvicorn backend.main:app --reload --port 8000
 ```
 
-Optional AI enrichment:
+The API runs at `http://localhost:8000`. Interactive API documentation is available at `http://localhost:8000/docs`.
 
-```bash
-export OPENAI_API_KEY="your_key_here"
-```
-
-Optional real SMS delivery (otherwise `/api/send-alert` returns a local demo/simulation response):
-
-```bash
-export TWILIO_ACCOUNT_SID="..."
-export TWILIO_AUTH_TOKEN="..."
-export TWILIO_FROM_NUMBER="+1..."
-```
-
-Without a key, ShieldCheck runs fully using heuristic analysis. The backend is at `http://localhost:8000`; API docs are at `http://localhost:8000/docs`.
-
-### 2. Frontend
+### 2. Start the frontend
 
 In a second terminal:
 
@@ -64,36 +72,98 @@ npm run dev
 
 Open `http://localhost:5173`.
 
+The Vite development server proxies `/api` requests to `http://localhost:8000`.
+
+## Optional integrations
+
+The application runs with local heuristic analysis when no optional credentials are configured.
+
+### OpenAI enrichment
+
+Set `OPENAI_API_KEY` to enable the enrichment placeholder in `backend/main.py`:
+
+```bash
+export OPENAI_API_KEY="your_key_here"
+```
+
+The backend will then request an additional AI assessment. If the key is absent or the provider request fails, heuristic analysis remains available.
+
+### Twilio SMS alerts
+
+To attempt real SMS delivery, configure:
+
+```bash
+export TWILIO_ACCOUNT_SID="..."
+export TWILIO_AUTH_TOKEN="..."
+export TWILIO_FROM_NUMBER="+1..."
+```
+
+If Twilio credentials are not configured, `POST /api/send-alert` returns a local demo/simulation response.
+
 ## API
 
-`POST /api/analyze`
+### Health check
+
+```http
+GET /api/health
+```
+
+The health endpoint reports that the API is running and identifies the configured service.
+
+### Analyze content
+
+```http
+POST /api/analyze
+Content-Type: application/json
+```
 
 URL example:
 
 ```json
-{"mode":"url","url":"https://example.com/login"}
+{
+  "mode": "url",
+  "url": "https://example.com/login"
+}
 ```
 
-Text example:
+Message example:
 
 ```json
-{"mode":"email","sender":"security@example.com","subject":"Urgent account notice","body":"Verify your password now"}
+{
+  "mode": "email",
+  "sender": "security@example.com",
+  "subject": "Urgent account notice",
+  "body": "Verify your password now"
+}
 ```
 
-Modes are `url`, `email`, `whatsapp`, `job`, and `otp`.
+Supported modes are `url`, `email`, `whatsapp`, `job`, and `otp`.
 
-SMS alert:
+### Send an alert
 
 ```bash
 curl -X POST http://localhost:8000/api/send-alert \
-  -H 'Content-Type: application/json' \
-  -d '{"phone":"+15551234567","message":"ShieldCheck warning","riskScore":90,"mode":"otp"}'
+  -H "Content-Type: application/json" \
+  -d '{
+    "phone": "+15551234567",
+    "message": "VerifyFirst warning",
+    "riskScore": 90,
+    "mode": "otp"
+  }'
 ```
 
-## AI integration
+## Frontend scripts
 
-`ai_enrichment()` in `backend/main.py` is the placeholder integration point. Set `OPENAI_API_KEY` to enable it. Replace or extend the call for Gemini or another provider as needed. Heuristic results remain available if AI is absent or unavailable.
+Run these from the `frontend` directory:
 
-## Disclaimer
+```bash
+npm run dev      # Start the Vite development server
+npm run build    # Create a production build
+npm run preview  # Preview the production build
+```
 
-This MVP provides defensive risk indicators, not a guarantee or a substitute for professional security review.
+## Privacy and disclaimer
+
+Do not submit passwords, OTP codes, payment details, or other authentication secrets.
+
+VerifyFirst provides defensive risk indicators and is not a guarantee of safety or fraud. An absence of red flags does not prove that content is legitimate. Independently verify important claims using official contact details or trusted sources.
