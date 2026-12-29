@@ -5,12 +5,12 @@
 
 :root { color-scheme: light; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #f4f8f5; color: #18322a; min-width: 320px; }
+body { margin: 0; background: #F7F9FC; color: #1F2937; min-width: 320px; }
 textarea, input { outline: none; }
-textarea::placeholder, input::placeholder { color: #7a9086; }
+textarea::placeholder, input::placeholder { color: #94A3B8; }
 .grid-bg {
-  background-image: linear-gradient(rgba(22,101,52,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(22,101,52,.055) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(11,31,58,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(11,31,58,.035) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 .scrollbar::-webkit-scrollbar { width: 8px; }
-.scrollbar::-webkit-scrollbar-thumb { background: #b7cbbf; border-radius: 999px; }
+.scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
