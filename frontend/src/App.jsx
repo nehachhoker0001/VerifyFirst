@@ -159,8 +159,18 @@ export default function App() {
   }
 
   return (
-    <div className="mesh-page min-h-screen bg-[var(--bg-page)] text-[#1F2937]">
-      <div className="mesh-blobs" aria-hidden="true"><span /><span /><span /></div>
+    <div className="wave-page min-h-screen bg-[var(--bg-page)] text-[#1F2937]">
+      <div className="wave-background" aria-hidden="true">
+        <svg className="wave wave-one" viewBox="0 0 1440 600" preserveAspectRatio="none">
+          <path d="M0,190 C260,40 470,330 740,170 C1010,10 1230,260 1440,120 L1440,600 L0,600 Z" />
+        </svg>
+        <svg className="wave wave-two" viewBox="0 0 1440 600" preserveAspectRatio="none">
+          <path d="M0,260 C220,80 430,420 720,240 C980,80 1190,390 1440,210 L1440,600 L0,600 Z" />
+        </svg>
+        <svg className="wave wave-three" viewBox="0 0 1440 600" preserveAspectRatio="none">
+          <path d="M0,330 C250,170 460,480 760,300 C1030,140 1210,430 1440,280 L1440,600 L0,600 Z" />
+        </svg>
+      </div>
       <div className="relative z-10 bg-[var(--navy-primary)] px-6 py-3 text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-2 text-sm font-bold md:justify-end">
           <a href="tel:112" className="flex items-center gap-2 rounded-full bg-[#DC2626] px-4 py-2.5 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-white">

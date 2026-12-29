@@ -17,40 +17,53 @@
   --status-danger: #DC2626;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg-page); color: #1F2937; min-width: 320px; }
+html { background: #F0FDF4; }
+body { margin: 0; background: transparent; color: #1F2937; min-width: 320px; }
 html, body, #root { min-height: 100%; }
 textarea, input { outline: none; }
 textarea::placeholder, input::placeholder { color: #94A3B8; }
-.mesh-page { position: relative; isolation: isolate; overflow: hidden; }
-.mesh-blobs {
+.wave-page { position: relative; min-height: 100vh; }
+.wave-background {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: var(--bg-page);
+  background: #F0FDF4;
 }
-.mesh-blobs span {
+.wave {
   position: absolute;
-  display: block;
-  width: 38rem;
-  height: 38rem;
-  border-radius: 9999px;
-  filter: blur(70px);
-  opacity: 0.42;
+  left: -12%;
+  width: 124%;
+  height: 62%;
+  opacity: 0.55;
   will-change: transform;
-  animation: mesh-drift 20s ease-in-out infinite alternate;
+  animation: waveMove 12s ease-in-out infinite alternate;
 }
-.mesh-blobs span:nth-child(1) { top: -12rem; left: -8rem; background: #DBEAFE; }
-.mesh-blobs span:nth-child(2) { top: 18%; right: -14rem; background: #CCFBF1; animation-delay: -7s; animation-duration: 24s; }
-.mesh-blobs span:nth-child(3) { bottom: -18rem; left: 32%; background: #E0E7FF; animation-delay: -12s; animation-duration: 28s; }
-@keyframes mesh-drift {
-  0% { transform: translate3d(-3%, -2%, 0) scale(1); }
-  50% { transform: translate3d(7%, 5%, 0) scale(1.08); }
-  100% { transform: translate3d(-2%, 9%, 0) scale(0.96); }
+.wave path { stroke: none; }
+.wave-one {
+  top: 8%;
+  fill: #A7F3D0;
+}
+.wave-two {
+  top: 38%;
+  fill: #BAE6FD;
+  animation-delay: -4s;
+  animation-duration: 15s;
+}
+.wave-three {
+  bottom: -4%;
+  fill: #99F6E4;
+  animation-delay: -8s;
+  animation-duration: 18s;
+}
+@keyframes waveMove {
+  0% { transform: translate3d(-3%, -2%, 0) scaleX(1.02); }
+  50% { transform: translate3d(4%, 3%, 0) scaleX(1.06); }
+  100% { transform: translate3d(-1%, 7%, 0) scaleX(0.98); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mesh-blobs span { animation: none; }
+  .wave { animation: none; }
 }
 .scrollbar::-webkit-scrollbar { width: 8px; }
 .scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
