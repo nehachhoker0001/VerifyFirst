@@ -3,14 +3,14 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; }
+:root { color-scheme: light; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #070d17; color: #e5edf7; min-width: 320px; }
+body { margin: 0; background: #f4f8f5; color: #18322a; min-width: 320px; }
 textarea, input { outline: none; }
-textarea::placeholder, input::placeholder { color: #64748b; }
+textarea::placeholder, input::placeholder { color: #7a9086; }
 .grid-bg {
-  background-image: linear-gradient(rgba(51,65,85,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(51,65,85,.12) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(22,101,52,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(22,101,52,.055) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 .scrollbar::-webkit-scrollbar { width: 8px; }
-.scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+.scrollbar::-webkit-scrollbar-thumb { background: #b7cbbf; border-radius: 999px; }
