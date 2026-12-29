@@ -188,7 +188,7 @@ export default function App() {
               <Shield className="h-5 w-5 text-cyan-400" />
             </div>
             <div>
-              <div className="text-base font-bold tracking-tight">Shield<span className="text-cyan-400">Check</span></div>
+              <div className="text-base font-bold tracking-tight">Verify<span className="text-cyan-400">First</span></div>
               <div className="text-[9px] font-semibold uppercase tracking-[.25em] text-slate-500">AI Risk Intelligence</div>
             </div>
           </div>
