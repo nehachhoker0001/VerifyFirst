@@ -18,11 +18,39 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg-page); color: #1F2937; min-width: 320px; }
+html, body, #root { min-height: 100%; }
 textarea, input { outline: none; }
 textarea::placeholder, input::placeholder { color: #94A3B8; }
-.grid-bg {
-  background-image: linear-gradient(rgba(11,31,58,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(11,31,58,.035) 1px, transparent 1px);
-  background-size: 32px 32px;
+.mesh-page { position: relative; isolation: isolate; overflow: hidden; }
+.mesh-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg-page);
+}
+.mesh-blobs span {
+  position: absolute;
+  display: block;
+  width: 38rem;
+  height: 38rem;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.42;
+  will-change: transform;
+  animation: mesh-drift 20s ease-in-out infinite alternate;
+}
+.mesh-blobs span:nth-child(1) { top: -12rem; left: -8rem; background: #DBEAFE; }
+.mesh-blobs span:nth-child(2) { top: 18%; right: -14rem; background: #CCFBF1; animation-delay: -7s; animation-duration: 24s; }
+.mesh-blobs span:nth-child(3) { bottom: -18rem; left: 32%; background: #E0E7FF; animation-delay: -12s; animation-duration: 28s; }
+@keyframes mesh-drift {
+  0% { transform: translate3d(-3%, -2%, 0) scale(1); }
+  50% { transform: translate3d(7%, 5%, 0) scale(1.08); }
+  100% { transform: translate3d(-2%, 9%, 0) scale(0.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mesh-blobs span { animation: none; }
 }
 .scrollbar::-webkit-scrollbar { width: 8px; }
 .scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }

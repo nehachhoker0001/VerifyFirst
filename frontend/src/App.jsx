@@ -8,11 +8,11 @@ import ResultCard from './components/ResultCard'
 import { fallbackAnalyze } from './fallbackAnalyzer'
 
 const modes = [
-  { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#2563EB', placeholder: 'https://suspicious-example.com/login' },
-  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#6366F1', placeholder: 'Paste the email body here…' },
-  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#10B981', placeholder: 'Paste forwarded message or invite text…' },
-  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#F59E0B', placeholder: 'Paste recruiter message or job offer…' },
-  { id: 'otp', label: 'OTP & SMS', icon: Smartphone, accent: '#8B5CF6', placeholder: 'Paste the incoming SMS text…' },
+  { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#2563EB', tint: '#EFF6FF', placeholder: 'https://suspicious-example.com/login' },
+  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#4F46E5', tint: '#EEF2FF', placeholder: 'Paste the email body here…' },
+  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#059669', tint: '#ECFDF5', placeholder: 'Paste forwarded message or invite text…' },
+  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#D97706', tint: '#FFFBEB', placeholder: 'Paste recruiter message or job offer…' },
+  { id: 'otp', label: 'OTP & SMS', icon: Smartphone, accent: '#7C3AED', tint: '#F5F3FF', placeholder: 'Paste the incoming SMS text…' },
 ]
 
 const samples = [
@@ -159,15 +159,22 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen grid-bg bg-[var(--bg-page)] text-[#1F2937]">
-      <div className="bg-[var(--navy-primary)] px-4 py-2 text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs font-semibold md:justify-end">
-          <span className="flex items-center gap-1.5"><Siren className="h-3.5 w-3.5" /> Emergency: <a href="tel:112" className="underline decoration-white/50 underline-offset-2">112</a></span>
-          <span className="flex items-center gap-1.5"><PhoneCall className="h-3.5 w-3.5" /> Cyber Crime Helpline: <a href="tel:1930" className="underline decoration-white/50 underline-offset-2">1930</a></span>
-          <a href="https://cybercrime.gov.in" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 hover:text-blue-200">Report at cybercrime.gov.in <ExternalLink className="h-3 w-3" /></a>
+    <div className="mesh-page min-h-screen bg-[var(--bg-page)] text-[#1F2937]">
+      <div className="mesh-blobs" aria-hidden="true"><span /><span /><span /></div>
+      <div className="relative z-10 bg-[var(--navy-primary)] px-6 py-3 text-white">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-2 text-sm font-bold md:justify-end">
+          <a href="tel:112" className="flex items-center gap-2 rounded-full bg-[#DC2626] px-4 py-2.5 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-white">
+            <PhoneCall className="h-4 w-4" /> Emergency: 112
+          </a>
+          <a href="tel:1930" className="flex items-center gap-2 rounded-full bg-[#D97706] px-4 py-2.5 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#B45309] focus:outline-none focus:ring-2 focus:ring-white">
+            <PhoneCall className="h-4 w-4" /> Cyber Crime Helpline: 1930
+          </a>
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full bg-[#2563EB] px-4 py-2.5 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0D9488] focus:outline-none focus:ring-2 focus:ring-white">
+            Report at cybercrime.gov.in <ExternalLink className="h-4 w-4" />
+          </a>
         </div>
       </div>
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <header className="relative z-20 sticky top-0 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 lg:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-blue-50">
@@ -189,26 +196,28 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-8 lg:px-6">
-        <div className="mb-8 rounded-2xl px-6 py-8 md:px-10 md:py-10" style={{ background: 'radial-gradient(circle at 20% 20%, #EFF6FF 0%, #F0FDFA 45%, #F8FAFC 100%)' }}>
-          <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[.2em] text-[var(--teal-accent)]">
+      <main className="relative z-10 mx-auto max-w-7xl px-4 py-8 lg:px-6">
+        <div className="mb-8 rounded-2xl px-6 py-8 md:px-10 md:py-10" style={{ background: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #0D9488 100%)' }}>
+          <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[.2em] text-teal-100">
             <Sparkles className="h-4 w-4" /> Multi-channel threat analysis
           </div>
-          <h1 className="text-4xl font-bold tracking-tight text-[var(--navy-primary)] md:text-6xl">Is it real—or a scam?</h1>
-          <p className="mt-3 max-w-3xl text-base leading-7 text-[#475569] md:text-lg">Paste suspicious content for instant, easy-to-understand risk analysis.</p>
+          <h1 className="text-4xl font-bold tracking-tight text-white md:text-6xl">Is it real—or a scam?</h1>
+          <p className="mt-3 max-w-3xl text-base leading-7 text-blue-100 md:text-lg">Paste suspicious content for instant, easy-to-understand risk analysis.</p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
           <section className="overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)]" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
-            <div className="grid grid-cols-2 border-b border-[var(--border-subtle)] md:grid-cols-5">
+            <div className="grid grid-cols-1 gap-2 p-3 sm:grid-cols-2 md:grid-cols-5">
               {modes.map((item) => {
                 const Icon = item.icon
                 const active = mode === item.id
                 return (
                   <button key={item.id} onClick={() => switchMode(item.id)}
-                    className={`flex items-center justify-center gap-2 border-b-2 px-3 py-4 text-sm font-semibold transition md:border-b-0 md:border-r md:last:border-r-0 ${active ? 'bg-white text-[var(--navy-primary)]' : 'border-transparent text-slate-600 hover:bg-[var(--tint-blue)] hover:text-[#1F2937]'}`}
-                    style={active ? { borderBottomColor: item.accent } : undefined}>
-                    <Icon className="h-4 w-4" style={active ? { color: item.accent } : undefined} /> {item.label}
+                    className="flex items-center justify-center rounded-[10px] border px-4 py-2.5 text-sm font-bold transition duration-200 hover:-translate-y-0.5"
+                    style={active
+                      ? { gap: '10px', backgroundColor: item.accent, borderColor: item.accent, color: '#FFFFFF', boxShadow: '0 6px 14px -6px rgba(15, 23, 42, 0.28)' }
+                      : { gap: '10px', backgroundColor: item.tint, borderColor: item.accent, color: item.accent }}>
+                    <Icon className="h-4 w-4" /> {item.label}
                   </button>
                 )
               })}
@@ -278,9 +287,9 @@ export default function App() {
                 />
               </label>
               <a
-                href={`https://cybercrime.gov.in/${reportDetails ? `?details=${encodeURIComponent(reportDetails.slice(0, 500))}` : ''}`}
+                href="https://cybercrime.gov.in"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] text-sm font-bold text-white hover:bg-[#173da9]"
               >
                 Open official reporting portal <ExternalLink className="h-3.5 w-3.5" />
