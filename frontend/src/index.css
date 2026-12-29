@@ -3,9 +3,21 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
+:root {
+  color-scheme: light;
+  --bg-page: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --navy-primary: #0F172A;
+  --blue-cta: #2563EB;
+  --teal-accent: #0D9488;
+  --tint-blue: #EFF6FF;
+  --border-subtle: #E2E8F0;
+  --status-safe: #16A34A;
+  --status-warn: #D97706;
+  --status-danger: #DC2626;
+}
 * { box-sizing: border-box; }
-body { margin: 0; background: #F7F9FC; color: #1F2937; min-width: 320px; }
+body { margin: 0; background: var(--bg-page); color: #1F2937; min-width: 320px; }
 textarea, input { outline: none; }
 textarea::placeholder, input::placeholder { color: #94A3B8; }
 .grid-bg {

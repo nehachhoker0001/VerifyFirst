@@ -8,11 +8,11 @@ import ResultCard from './components/ResultCard'
 import { fallbackAnalyze } from './fallbackAnalyzer'
 
 const modes = [
-  { id: 'url', label: 'URL & Website', icon: Globe2, placeholder: 'https://suspicious-example.com/login' },
-  { id: 'email', label: 'Email Scam', icon: Mail, placeholder: 'Paste the email body here…' },
-  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, placeholder: 'Paste forwarded message or invite text…' },
-  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, placeholder: 'Paste recruiter message or job offer…' },
-  { id: 'otp', label: 'OTP & SMS', icon: Smartphone, placeholder: 'Paste the incoming SMS text…' },
+  { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#2563EB', placeholder: 'https://suspicious-example.com/login' },
+  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#6366F1', placeholder: 'Paste the email body here…' },
+  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#10B981', placeholder: 'Paste forwarded message or invite text…' },
+  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#F59E0B', placeholder: 'Paste recruiter message or job offer…' },
+  { id: 'otp', label: 'OTP & SMS', icon: Smartphone, accent: '#8B5CF6', placeholder: 'Paste the incoming SMS text…' },
 ]
 
 const samples = [
@@ -159,8 +159,8 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen grid-bg bg-[#F7F9FC] text-[#1F2937]">
-      <div className="bg-[#166534] px-4 py-2 text-white">
+    <div className="min-h-screen grid-bg bg-[var(--bg-page)] text-[#1F2937]">
+      <div className="bg-[var(--navy-primary)] px-4 py-2 text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs font-semibold md:justify-end">
           <span className="flex items-center gap-1.5"><Siren className="h-3.5 w-3.5" /> Emergency: <a href="tel:112" className="underline decoration-white/50 underline-offset-2">112</a></span>
           <span className="flex items-center gap-1.5"><PhoneCall className="h-3.5 w-3.5" /> Cyber Crime Helpline: <a href="tel:1930" className="underline decoration-white/50 underline-offset-2">1930</a></span>
@@ -190,24 +190,25 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-8 lg:px-6">
-        <div className="mb-8 rounded-2xl bg-[#166534] px-6 py-8 text-white shadow-lg shadow-green-900/10 md:px-10 md:py-10">
-          <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[.2em] text-emerald-100">
+        <div className="mb-8 rounded-2xl px-6 py-8 md:px-10 md:py-10" style={{ background: 'radial-gradient(circle at 20% 20%, #EFF6FF 0%, #F0FDFA 45%, #F8FAFC 100%)' }}>
+          <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[.2em] text-[var(--teal-accent)]">
             <Sparkles className="h-4 w-4" /> Multi-channel threat analysis
           </div>
-          <h1 className="text-4xl font-bold tracking-tight text-white md:text-6xl">Is it real—or a scam?</h1>
-          <p className="mt-3 max-w-3xl text-base leading-7 text-emerald-50 md:text-lg">Paste suspicious content for instant, easy-to-understand risk analysis.</p>
+          <h1 className="text-4xl font-bold tracking-tight text-[var(--navy-primary)] md:text-6xl">Is it real—or a scam?</h1>
+          <p className="mt-3 max-w-3xl text-base leading-7 text-[#475569] md:text-lg">Paste suspicious content for instant, easy-to-understand risk analysis.</p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
-          <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5">
-            <div className="grid grid-cols-2 border-b border-slate-200 md:grid-cols-5">
+          <section className="overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)]" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
+            <div className="grid grid-cols-2 border-b border-[var(--border-subtle)] md:grid-cols-5">
               {modes.map((item) => {
                 const Icon = item.icon
                 const active = mode === item.id
                 return (
                   <button key={item.id} onClick={() => switchMode(item.id)}
-                    className={`flex items-center justify-center gap-2 border-b-2 px-3 py-4 text-sm font-semibold transition md:border-b-0 md:border-r md:last:border-r-0 ${active ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8]' : 'border-transparent text-slate-600 hover:bg-blue-50/60 hover:text-[#1F2937]'}`}>
-                    <Icon className="h-4 w-4" /> {item.label}
+                    className={`flex items-center justify-center gap-2 border-b-2 px-3 py-4 text-sm font-semibold transition md:border-b-0 md:border-r md:last:border-r-0 ${active ? 'bg-white text-[var(--navy-primary)]' : 'border-transparent text-slate-600 hover:bg-[var(--tint-blue)] hover:text-[#1F2937]'}`}
+                    style={active ? { borderBottomColor: item.accent } : undefined}>
+                    <Icon className="h-4 w-4" style={active ? { color: item.accent } : undefined} /> {item.label}
                   </button>
                 )
               })}
@@ -215,13 +216,13 @@ export default function App() {
 
             <div className="p-5 md:p-6">
               <div className="mb-5 flex items-center gap-2">
-                {(() => { const Icon = activeMode.icon; return <Icon className="h-5 w-5 text-[#1D4ED8]" /> })()}
+                {(() => { const Icon = activeMode.icon; return <Icon className="h-5 w-5" style={{ color: activeMode.accent }} /> })()}
                 <h2 className="text-lg font-semibold text-[#0B1F3A]">{activeMode.label} Analyzer</h2>
               </div>
 
               <div className="mb-4 flex flex-wrap gap-2">
                 {samples.map((sample) => (
-                  <button key={sample.name} onClick={() => applySample(sample)} className="rounded-full border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-[#1D4ED8] hover:border-blue-400">
+                  <button key={sample.name} onClick={() => applySample(sample)} className="rounded-full border border-transparent bg-[var(--tint-blue)] px-3 py-2 text-sm font-medium text-[var(--navy-primary)] transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-[var(--blue-cta)]">
                     {sample.name}
                   </button>
                 ))}
@@ -251,14 +252,19 @@ export default function App() {
               {error && <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#B91C1C]">{error}</div>}
 
               <button onClick={analyze} disabled={loading}
-                className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] text-base font-bold text-white shadow-lg shadow-blue-700/10 transition hover:bg-[#173da9] disabled:cursor-not-allowed disabled:opacity-60">
+                className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-[var(--blue-cta)] text-base font-bold text-white shadow-lg shadow-blue-700/10 transition hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-60">
                 {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Analyzing signals…</> : <>Analyze Risk <ArrowRight className="h-4 w-4" /></>}
               </button>
+              <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs leading-5 text-slate-500">
+                <LockKeyhole className="h-3.5 w-3.5 text-[var(--teal-accent)]" />
+                🔒 Zero-storage analysis: Your messages and links are scanned in real time and never stored.
+              </p>
             </div>
           </section>
 
           <aside className="space-y-6">
-            <div className="rounded-2xl border border-blue-100 bg-blue-50/60 p-5">
+            <div className="rounded-[16px] border border-[#FDE68A] bg-[#FFFBEB] p-5" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
+              <div className="mb-3 h-1 w-12 rounded-full bg-[var(--navy-primary)]" />
               <h3 className="flex items-center gap-2 text-lg font-semibold text-[#0B1F3A]"><Siren className="h-5 w-5 text-[#1D4ED8]" /> Report a Scam</h3>
               <p className="mt-2 text-base leading-6 text-[#1F2937]">Have you been targeted or lost money? Report the details to India's National Cyber Crime Reporting Portal.</p>
               <label className="mt-4 block">
@@ -283,7 +289,7 @@ export default function App() {
                 <PhoneCall className="h-3.5 w-3.5" /> Call Cyber Crime Helpline 1930
               </a>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
               <div className="mb-3 flex items-center justify-between">
                 <h3 className="text-lg font-semibold text-[#0B1F3A]">Recent Threat Log</h3>
                 {history.length > 0 && <button onClick={() => { setHistory([]); localStorage.removeItem('VerifyFirst_history') }} className="text-slate-500 hover:text-[#B91C1C]" title="Clear history"><Trash2 className="h-4 w-4" /></button>}
@@ -295,7 +301,7 @@ export default function App() {
                 </button>
               ))}</div>}
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
               <div className="flex items-start gap-3">
                 <LockKeyhole className="mt-0.5 h-5 w-5 text-[#15803D]" />
                 <div><h3 className="text-lg font-semibold text-[#0B1F3A]">Privacy first</h3><p className="mt-1 text-base leading-6 text-[#1F2937]">Content is analyzed for this request. Do not submit passwords or authentication secrets.</p></div>
@@ -303,6 +309,24 @@ export default function App() {
             </div>
           </aside>
         </div>
+
+        <section className="mt-8 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-5 py-6 md:px-8" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }} aria-label="How VerifyFirst Protects You">
+          <h2 className="mb-5 text-center text-lg font-bold text-[var(--navy-primary)]">How VerifyFirst Protects You</h2>
+          <div className="grid gap-5 md:grid-cols-3 md:divide-x md:divide-slate-200">
+            <div className="flex items-start gap-3 md:px-5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--tint-blue)] text-[var(--blue-cta)]"><Sparkles className="h-5 w-5" /></div>
+              <div><h3 className="font-semibold text-[var(--navy-primary)]">Real-Time Heuristic &amp; AI Scanning</h3><p className="mt-1 text-sm leading-5 text-slate-600">Suspicious signals are analyzed instantly across channels.</p></div>
+            </div>
+            <div className="flex items-start gap-3 md:px-5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[var(--teal-accent)]"><LockKeyhole className="h-5 w-5" /></div>
+              <div><h3 className="font-semibold text-[var(--navy-primary)]">Zero Data Retention</h3><p className="mt-1 text-sm leading-5 text-slate-600">Submitted messages and links are not stored.</p></div>
+            </div>
+            <div className="flex items-start gap-3 md:px-5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700"><PhoneCall className="h-5 w-5" /></div>
+              <div><h3 className="font-semibold text-[var(--navy-primary)]">Official 1930 Cyber Helpline Integration</h3><p className="mt-1 text-sm leading-5 text-slate-600">Direct access to trusted cyber crime reporting support.</p></div>
+            </div>
+          </div>
+        </section>
 
         <ResultCard result={result} mode={mode} sourceText={sourceText} />
       </main>

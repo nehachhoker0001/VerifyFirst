@@ -16,13 +16,14 @@ function HighlightedMessage({ text }) {
 export default function ResultCard({ result, mode, sourceText }) {
   if (!result) return null
   const score = result.riskScore
-  const color = score >= 70 ? '#B91C1C' : score >= 35 ? '#F59E0B' : '#15803D'
+  const color = score >= 70 ? 'var(--status-danger)' : score >= 35 ? 'var(--status-warn)' : 'var(--status-safe)'
   const riskLabel = score >= 70 ? 'SCAM / HIGH RISK' : score >= 35 ? 'SUSPICIOUS' : 'SAFE'
   const riskBackground = score >= 70 ? '#FEF2F2' : score >= 35 ? '#FFFBEB' : '#F0FDF4'
+  const badgeBackground = score >= 70 ? '#FEE2E2' : score >= 35 ? '#FEF3C7' : '#DCFCE7'
   const circumference = 2 * Math.PI * 54
   const dash = circumference * score / 100
   return (
-    <section className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+    <section className="mt-6 overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)]" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
       <div className="border-b border-slate-200 px-5 py-4">
         <h2 className="flex items-center gap-2 text-xl font-bold text-[#0B1F3A]"><ShieldAlert className="h-6 w-6 text-[#1D4ED8]" /> Analysis Report</h2>
       </div>
@@ -37,7 +38,7 @@ export default function ResultCard({ result, mode, sourceText }) {
               <span className="text-6xl font-black" style={{ color }}>{score}</span><span className="mt-1 text-sm font-bold uppercase tracking-widest text-slate-500">/ 100</span>
             </div>
           </div>
-          <span className="mt-3 rounded-full px-5 py-2 text-base font-black" style={{ color, backgroundColor: `${color}18` }}>{riskLabel}</span>
+          <span className="mt-3 rounded-full px-5 py-2 text-base font-black" style={{ color, backgroundColor: badgeBackground }}>{riskLabel}</span>
         </div>
         <div>
           {mode === 'otp' && sourceText && (
