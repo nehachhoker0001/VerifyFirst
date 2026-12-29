@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import {
-  AlertTriangle, ArrowRight, BriefcaseBusiness, CheckCircle2, ChevronRight,
+  AlertTriangle, ArrowRight, BriefcaseBusiness, CheckCircle2,
   ExternalLink, Globe2, Loader2, LockKeyhole, Mail, Menu, MessageCircle,
   PhoneCall, Siren, Shield, ShieldAlert, Sparkles, Smartphone, Trash2,
 } from 'lucide-react'
@@ -51,39 +51,15 @@ function Field({ label, value, onChange, placeholder, multiline = false }) {
     value,
     onChange: (e) => onChange(e.target.value),
     placeholder,
-    className: 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#1F2937] placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/10',
+    className: 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-[#1F2937] placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/10',
   }
   return (
     <label className="block">
-      <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#0B1F3A]/70">{label}</span>
+      <span className="mb-2 block text-sm font-semibold uppercase tracking-wider text-[#0B1F3A]/70">{label}</span>
       {multiline
         ? <textarea {...common} rows={5} className={`${common.className} resize-none scrollbar`} />
         : <input {...common} />}
     </label>
-  )
-}
-
-function RiskGauge({ score, verdict }) {
-  const color = score >= 70 ? '#B91C1C' : score >= 35 ? '#F59E0B' : '#15803D'
-  const circumference = 2 * Math.PI * 54
-  const dash = circumference * score / 100
-  return (
-    <div className="flex flex-col items-center">
-      <div className="relative h-36 w-36">
-        <svg viewBox="0 0 120 120" className="-rotate-90">
-          <circle cx="60" cy="60" r="54" fill="none" stroke="#E2E8F0" strokeWidth="8" />
-          <circle cx="60" cy="60" r="54" fill="none" stroke={color} strokeWidth="8" strokeLinecap="round"
-            strokeDasharray={`${dash} ${circumference - dash}`} />
-        </svg>
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-3xl font-bold text-slate-900">{score}</span>
-          <span className="text-[10px] uppercase tracking-widest text-slate-500">/ 100</span>
-        </div>
-      </div>
-      <span className="mt-1 rounded-full px-3 py-1 text-xs font-bold" style={{ color, backgroundColor: `${color}18` }}>
-        {verdict}
-      </span>
-    </div>
   )
 }
 
@@ -98,6 +74,7 @@ export default function App() {
   const [history, setHistory] = useState(() => JSON.parse(localStorage.getItem('VerifyFirst_history') || '[]'))
   const [mobileNav, setMobileNav] = useState(false)
   const [reportDetails, setReportDetails] = useState('')
+  const [sourceText, setSourceText] = useState('')
   const activeMode = useMemo(() => modes.find((m) => m.id === mode), [mode])
 
   function update(field, value) {
@@ -157,6 +134,7 @@ export default function App() {
     const snippet = mode === 'url'
       ? form.url
       : `${form.sender ? form.sender + ' ' : ''}${form.subject ? form.subject + ' ' : ''}${form.body}`
+    setSourceText(snippet)
     let data
     try {
       const response = await fetch('/api/analyze', {
@@ -182,7 +160,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen grid-bg bg-[#F7F9FC] text-[#1F2937]">
-      <div className="bg-[#0B1F3A] px-4 py-2 text-white">
+      <div className="bg-[#166534] px-4 py-2 text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs font-semibold md:justify-end">
           <span className="flex items-center gap-1.5"><Siren className="h-3.5 w-3.5" /> Emergency: <a href="tel:112" className="underline decoration-white/50 underline-offset-2">112</a></span>
           <span className="flex items-center gap-1.5"><PhoneCall className="h-3.5 w-3.5" /> Cyber Crime Helpline: <a href="tel:1930" className="underline decoration-white/50 underline-offset-2">1930</a></span>
@@ -212,12 +190,12 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-8 lg:px-6">
-        <div className="mb-8">
-          <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[.2em] text-[#1D4ED8]">
-            <Sparkles className="h-3.5 w-3.5" /> Multi-channel threat analysis
+        <div className="mb-8 rounded-2xl bg-[#166534] px-6 py-8 text-white shadow-lg shadow-green-900/10 md:px-10 md:py-10">
+          <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[.2em] text-emerald-100">
+            <Sparkles className="h-4 w-4" /> Multi-channel threat analysis
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-[#0B1F3A] md:text-4xl">Is it real—or a scam?</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#1F2937]">Paste suspicious content for instant heuristic and AI-assisted risk analysis.</p>
+          <h1 className="text-4xl font-bold tracking-tight text-white md:text-6xl">Is it real—or a scam?</h1>
+          <p className="mt-3 max-w-3xl text-base leading-7 text-emerald-50 md:text-lg">Paste suspicious content for instant, easy-to-understand risk analysis.</p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
@@ -228,7 +206,7 @@ export default function App() {
                 const active = mode === item.id
                 return (
                   <button key={item.id} onClick={() => switchMode(item.id)}
-                    className={`flex items-center justify-center gap-2 border-b-2 px-3 py-4 text-xs font-semibold transition md:border-b-0 md:border-r md:last:border-r-0 ${active ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8]' : 'border-transparent text-slate-500 hover:bg-blue-50/60 hover:text-[#1F2937]'}`}>
+                    className={`flex items-center justify-center gap-2 border-b-2 px-3 py-4 text-sm font-semibold transition md:border-b-0 md:border-r md:last:border-r-0 ${active ? 'border-[#1D4ED8] bg-blue-50 text-[#1D4ED8]' : 'border-transparent text-slate-600 hover:bg-blue-50/60 hover:text-[#1F2937]'}`}>
                     <Icon className="h-4 w-4" /> {item.label}
                   </button>
                 )
@@ -238,12 +216,12 @@ export default function App() {
             <div className="p-5 md:p-6">
               <div className="mb-5 flex items-center gap-2">
                 {(() => { const Icon = activeMode.icon; return <Icon className="h-5 w-5 text-[#1D4ED8]" /> })()}
-                <h2 className="font-semibold text-[#0B1F3A]">{activeMode.label} Analyzer</h2>
+                <h2 className="text-lg font-semibold text-[#0B1F3A]">{activeMode.label} Analyzer</h2>
               </div>
 
               <div className="mb-4 flex flex-wrap gap-2">
                 {samples.map((sample) => (
-                  <button key={sample.name} onClick={() => applySample(sample)} className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-[11px] text-[#1D4ED8] hover:border-blue-400">
+                  <button key={sample.name} onClick={() => applySample(sample)} className="rounded-full border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-[#1D4ED8] hover:border-blue-400">
                     {sample.name}
                   </button>
                 ))}
@@ -273,71 +251,60 @@ export default function App() {
               {error && <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#B91C1C]">{error}</div>}
 
               <button onClick={analyze} disabled={loading}
-                className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] text-sm font-bold text-white shadow-lg shadow-blue-700/10 transition hover:bg-[#173da9] disabled:cursor-not-allowed disabled:opacity-60">
+                className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] text-base font-bold text-white shadow-lg shadow-blue-700/10 transition hover:bg-[#173da9] disabled:cursor-not-allowed disabled:opacity-60">
                 {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Analyzing signals…</> : <>Analyze Risk <ArrowRight className="h-4 w-4" /></>}
               </button>
             </div>
           </section>
 
           <aside className="space-y-6">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-[#0B1F3A]"><Sparkles className="h-4 w-4 text-[#1D4ED8]" /> Try Sample Scam</h3>
-              <div className="space-y-2">
-                {samples.map((sample) => (
-                  <button key={sample.name} onClick={() => applySample(sample)}
-                    className="group flex w-full items-center justify-between rounded-lg border border-slate-200 bg-[#F7F9FC] px-3 py-3 text-left text-xs text-[#1F2937] transition hover:border-blue-300 hover:bg-blue-50">
-                    <span>{sample.name}</span><ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-[#1D4ED8]" />
-                  </button>
-                ))}
-              </div>
-            </div>
             <div className="rounded-2xl border border-blue-100 bg-blue-50/60 p-5">
-              <h3 className="flex items-center gap-2 text-sm font-semibold text-[#0B1F3A]"><Siren className="h-4 w-4 text-[#1D4ED8]" /> Report a Scam</h3>
-              <p className="mt-2 text-xs leading-5 text-[#1F2937]">Have you been targeted or lost money? Report the details to India's National Cyber Crime Reporting Portal.</p>
+              <h3 className="flex items-center gap-2 text-lg font-semibold text-[#0B1F3A]"><Siren className="h-5 w-5 text-[#1D4ED8]" /> Report a Scam</h3>
+              <p className="mt-2 text-base leading-6 text-[#1F2937]">Have you been targeted or lost money? Report the details to India's National Cyber Crime Reporting Portal.</p>
               <label className="mt-4 block">
-                <span className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-[#0B1F3A]/70">Brief incident details</span>
+                <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#0B1F3A]/70">Brief incident details</span>
                 <textarea
                   value={reportDetails}
                   onChange={(e) => setReportDetails(e.target.value)}
                   rows={3}
                   placeholder="What happened, when, and to whom?"
-                  className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-[#1F2937] placeholder:text-slate-400 focus:border-[#1D4ED8]"
+                  className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-3 text-base text-[#1F2937] placeholder:text-slate-400 focus:border-[#1D4ED8]"
                 />
               </label>
               <a
                 href={`https://cybercrime.gov.in/${reportDetails ? `?details=${encodeURIComponent(reportDetails.slice(0, 500))}` : ''}`}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] text-xs font-bold text-white hover:bg-[#173da9]"
+                className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] text-sm font-bold text-white hover:bg-[#173da9]"
               >
                 Open official reporting portal <ExternalLink className="h-3.5 w-3.5" />
               </a>
-              <a href="tel:1930" className="mt-2 flex h-9 w-full items-center justify-center gap-2 rounded-xl border border-blue-300 text-xs font-bold text-[#1D4ED8] hover:bg-white">
+              <a href="tel:1930" className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-blue-300 text-sm font-bold text-[#1D4ED8] hover:bg-white">
                 <PhoneCall className="h-3.5 w-3.5" /> Call Cyber Crime Helpline 1930
               </a>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-sm font-semibold">Recent Threat Log</h3>
+                <h3 className="text-lg font-semibold text-[#0B1F3A]">Recent Threat Log</h3>
                 {history.length > 0 && <button onClick={() => { setHistory([]); localStorage.removeItem('VerifyFirst_history') }} className="text-slate-500 hover:text-[#B91C1C]" title="Clear history"><Trash2 className="h-4 w-4" /></button>}
               </div>
               {history.length === 0 ? <p className="text-xs text-slate-500">No recent scans.</p> : <div className="space-y-2">{history.map((item) => (
                 <button key={item.id} onClick={() => { setMode(item.category); setResult(item.result); window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }) }} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-left hover:border-blue-300">
-                  <div className="flex justify-between text-[10px] text-slate-500"><span>{item.category.toUpperCase()}</span><b className={item.riskScore >= 70 ? 'text-[#B91C1C]' : item.riskScore >= 35 ? 'text-[#F59E0B]' : 'text-[#15803D]'}>{item.riskScore}/100</b></div>
-                  <p className="mt-1 truncate text-xs text-slate-700">{item.snippet}</p>
+                  <div className="flex justify-between text-xs text-slate-500"><span>{item.category.toUpperCase()}</span><b className={item.riskScore >= 70 ? 'text-[#B91C1C]' : item.riskScore >= 35 ? 'text-[#F59E0B]' : 'text-[#15803D]'}>{item.riskScore}/100</b></div>
+                  <p className="mt-1 truncate text-sm text-slate-700">{item.snippet}</p>
                 </button>
               ))}</div>}
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
               <div className="flex items-start gap-3">
                 <LockKeyhole className="mt-0.5 h-5 w-5 text-[#15803D]" />
-                <div><h3 className="text-sm font-semibold text-[#0B1F3A]">Privacy first</h3><p className="mt-1 text-xs leading-5 text-[#1F2937]">Content is analyzed for this request. Do not submit passwords or authentication secrets.</p></div>
+                <div><h3 className="text-lg font-semibold text-[#0B1F3A]">Privacy first</h3><p className="mt-1 text-base leading-6 text-[#1F2937]">Content is analyzed for this request. Do not submit passwords or authentication secrets.</p></div>
               </div>
             </div>
           </aside>
         </div>
 
-        <ResultCard result={result} />
+        <ResultCard result={result} mode={mode} sourceText={sourceText} />
       </main>
       {smsToast && (
         <div className="fixed bottom-5 right-5 z-50 w-[calc(100%-40px)] rounded-2xl border border-blue-200 bg-white p-4 shadow-2xl sm:w-[380px]">
