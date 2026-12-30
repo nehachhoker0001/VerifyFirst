@@ -14,6 +14,7 @@ const scamPatterns = [
     risk: 'High Risk',
     description: 'A too-good-to-be-true job asks you to pay before any real interview or offer.',
     preview: 'Congratulations! You are selected. Pay a ₹500 registration fee today to reserve your place.',
+    sender: 'Recruiter • WhatsApp',
     highlights: ['₹500 registration fee', 'selected'],
     redFlags: ['Upfront Fee', 'Guaranteed Pay', 'WhatsApp Hiring'],
     tactics: 'Upfront registration or training fees, unusually high pay, and pressure to continue over messaging apps.',
@@ -28,6 +29,7 @@ const scamPatterns = [
     risk: 'Critical Risk',
     description: 'A bank alert creates panic and pushes you to share a code or open a fake link.',
     preview: 'URGENT: Your account will be blocked. Share the OTP to complete KYC now.',
+    sender: 'Unknown Sender • SMS',
     highlights: ['URGENT', 'blocked', 'Share the OTP'],
     redFlags: ['Urgent Deadline', 'Share OTP', 'Look-alike Link'],
     tactics: 'Urgent deadlines, links to look-alike sign-in pages, or requests for an OTP or other credentials.',
@@ -42,6 +44,7 @@ const scamPatterns = [
     risk: 'High Risk',
     description: 'A disconnection threat directs you to a QR or payment link outside the provider’s official app.',
     preview: 'Power cut in 30 minutes. Pay your overdue bill by scanning this QR immediately.',
+    sender: 'Utility Alert • SMS',
     highlights: ['Power cut', '30 minutes', 'scanning this QR'],
     redFlags: ['Disconnection Threat', 'Unusual QR', 'Short Deadline'],
     tactics: 'Short deadlines, callback numbers, QR codes, or payment links sent outside the provider’s official channels.',
@@ -56,6 +59,7 @@ const scamPatterns = [
     risk: 'Critical Risk',
     description: 'A fake sign-in page copies a familiar brand to collect credentials or payment details.',
     preview: 'Security notice: verify your account in 10 minutes at northstarbank-verify.example.',
+    sender: 'Security Notice • SMS',
     highlights: ['verify your account', '10 minutes', 'northstarbank-verify.example'],
     redFlags: ['Look-alike URL', 'Account Warning', 'Immediate Action'],
     tactics: 'Look-alike spellings, account-verification lures, URL shorteners, and insecure links.',
@@ -70,6 +74,7 @@ const scamPatterns = [
     risk: 'High Risk',
     description: 'An unexpected prize or giveaway requires a fee, code, or forwarded message to claim it.',
     preview: 'You won the lucky draw! Share this message and pay a small claim fee before midnight.',
+    sender: 'Unknown Sender • WhatsApp',
     highlights: ['You won', 'pay a small claim fee', 'before midnight'],
     redFlags: ['Unexpected Prize', 'Claim Fee', 'Forwarding Pressure'],
     tactics: 'Fake winner announcements, limited-time claims, forwarding pressure, and suspicious invite or payment links.',
@@ -84,6 +89,7 @@ const scamPatterns = [
     risk: 'Critical Risk',
     description: 'A private group promises guaranteed profits and pressures you to transfer money quickly.',
     preview: 'Guaranteed 25% weekly returns. Deposit today before the 12 private spots are gone.',
+    sender: 'Investment Group • WhatsApp',
     highlights: ['Guaranteed', '25% weekly', 'Deposit today'],
     redFlags: ['Guaranteed Return', 'Crypto Pressure', 'Urgent Deposit'],
     tactics: 'Promises of fixed profits, crypto or task-group pitches, and requests to deposit more to unlock returns.',
@@ -152,7 +158,7 @@ function HighlightedPreview({ text, highlights }) {
   const pattern = new RegExp(`(${highlights.map((value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi')
   return text.split(pattern).map((part, index) =>
     highlights.some((value) => value.toLowerCase() === part.toLowerCase())
-      ? <mark key={`${part}-${index}`} className="rounded bg-rose-100 px-1 text-rose-800">{part}</mark>
+      ? <mark key={`${part}-${index}`} className="rounded border-b-2 border-rose-500 bg-rose-500/15 px-1.5 py-0.5 font-semibold text-rose-700">{part}</mark>
       : <span key={`${part}-${index}`}>{part}</span>,
   )
 }
@@ -166,7 +172,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
     : scamPatterns.filter((scam) => scam.filter === activeFilter)
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-700">
+    <div className="min-h-screen bg-[#f1f5f9] text-slate-700">
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-[1160px] px-4 lg:px-6">
           <div className="grid min-h-16 grid-cols-[1fr_auto] items-center gap-3 py-2 md:grid-cols-[1fr_auto_1fr]">
@@ -192,18 +198,26 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
       </header>
 
       <main className="mx-auto max-w-[1160px] px-4 py-8 lg:px-6">
-        <section className="rounded-[18px] border border-blue-100 bg-gradient-to-r from-blue-50 to-cyan-50 px-5 py-8 shadow-sm md:px-10 md:py-10">
-          <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-[.16em] text-blue-700">
-            <ShieldAlert className="h-4 w-4" />
-            Threat awareness
+        <section className="relative overflow-hidden rounded-[22px] border border-slate-200/90 bg-white bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:20px_20px] px-5 py-8 shadow-[0_8px_30px_rgb(15,23,42,0.06)] md:px-10 md:py-10">
+          <div className="pointer-events-none absolute -right-24 -top-32 h-72 w-72 rounded-full bg-indigo-500/10 blur-3xl" />
+          <div className="relative z-10">
+            <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-[.16em] text-blue-700">
+              <ShieldAlert className="h-4 w-4" />
+              Threat awareness
+            </div>
+            <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-slate-900">Ongoing Threats</h1>
+            <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">
+              Stay informed about common scams, emerging fraud patterns and warning signs.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {['6 Scam Archetypes', '18+ Red-Flag Signals', 'Instant Analyzer Testing'].map((stat) => (
+                <span key={stat} className="rounded-full border border-slate-200/90 bg-white/90 px-3 py-1.5 text-xs font-bold text-slate-700 shadow-sm">{stat}</span>
+              ))}
+            </div>
           </div>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#101D3A] md:text-4xl">Ongoing Threats</h1>
-          <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">
-            Stay informed about common scams, emerging fraud patterns and warning signs.
-          </p>
         </section>
 
-        <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
+        <div className="mx-auto mt-4 w-fit max-w-full rounded-full border border-slate-200/80 bg-slate-100/80 px-4 py-1.5 text-center text-xs text-slate-600">
           These are general scam patterns for awareness, not live or independently verified threat reports. VerifyFirst does not currently have a live threat-intelligence feed.
         </div>
 
@@ -211,28 +225,31 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
           <SectionHeading eyebrow="Scam patterns" title="Common Scams Right Now">
             Examples of tactics people may encounter. Check claims independently through an organisation’s official channels.
           </SectionHeading>
-          <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter scam threats">
-            {filters.map((filter) => (
-              <button
-                key={filter}
-                type="button"
-                aria-pressed={activeFilter === filter}
-                onClick={() => setActiveFilter(filter)}
-                className={`rounded-full px-3.5 py-2 text-xs font-bold transition-all sm:text-sm ${
-                  activeFilter === filter
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                }`}
-              >
-                {filter}
-              </button>
-            ))}
+          <div className="mb-5" role="group" aria-label="Filter scam threats">
+            <div className="inline-flex flex-wrap gap-1 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-sm">
+              {filters.map((filter) => (
+                <button
+                  key={filter}
+                  type="button"
+                  aria-pressed={activeFilter === filter}
+                  onClick={() => setActiveFilter(filter)}
+                  className={`rounded-full px-3.5 py-2 text-xs font-bold transition-all sm:text-sm ${
+                    activeFilter === filter
+                      ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25'
+                      : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  {filter}
+                </button>
+              ))}
+            </div>
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {visibleScams.map(({ name, category, icon: Icon, risk, description, preview, highlights, redFlags: flags, tactics, warningSigns, sampleId }) => (
-              <article key={name} className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+            {visibleScams.map(({ name, category, icon: Icon, risk, description, preview, sender, highlights, redFlags: flags, tactics, warningSigns, sampleId }) => (
+              <article key={name} className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_8px_30px_rgb(15,23,42,0.06)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_34px_rgb(37,99,235,0.12)]">
+                <div className={`absolute inset-x-0 top-0 h-1 ${risk === 'Critical Risk' ? 'bg-gradient-to-r from-rose-500 to-red-600' : 'bg-gradient-to-r from-amber-400 to-orange-500'}`} />
                 <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25">
                     <Icon className="h-5 w-5" />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -244,8 +261,11 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                   </div>
                 </div>
                 <p className="mt-4 text-sm leading-6 text-slate-600">{description}</p>
-                <div className="mt-4 rounded-lg border border-slate-200/90 bg-slate-50 p-3 text-xs leading-5 text-slate-700">
-                  <span className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Spot the Trap</span>
+                <div className="mt-4 rounded-xl border border-slate-200/90 bg-slate-900/[0.03] p-3.5 text-xs leading-5 text-slate-700">
+                  <div className="mb-2 flex items-center justify-between border-b border-slate-200/80 pb-2">
+                    <span className="text-[11px] font-bold text-slate-800">{sender}</span>
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Spot the Trap</span>
+                  </div>
                   <HighlightedPreview text={preview} highlights={highlights} />
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5">
@@ -269,7 +289,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                     <div><dt className="font-semibold text-[#101D3A]">Warning signs</dt><dd className="mt-1 leading-5 text-slate-600">{warningSigns}</dd></div>
                   </dl>
                 )}
-                <button type="button" onClick={() => onTestSample?.(sampleId)} className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700">
+                <button type="button" onClick={() => onTestSample?.(sampleId)} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-700 transition-colors hover:bg-blue-600 hover:text-white">
                   Test Sample in Analyzer <ArrowRight className="h-4 w-4" />
                 </button>
               </article>
