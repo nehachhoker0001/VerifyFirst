@@ -625,7 +625,26 @@ export default function App() {
               >
                 Report a Scam <ArrowRight className="h-4 w-4" />
               </button>
-              <p className="mt-3 text-xs text-slate-600">Your report can help protect others.</p>
+              <div className="my-4 border-t border-[#E8DDB8]" />
+              <h4 className="text-sm font-semibold text-[#101D3A]">Why report a scam?</h4>
+              <ul className="mt-3 space-y-2.5 text-xs leading-5 text-slate-700">
+                <li className="flex items-start gap-2">
+                  <Shield className="mt-0.5 h-4 w-4 shrink-0 text-[#087F70]" />
+                  <span>Help protect other users.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#3568C8]" />
+                  <span>Raise awareness about new scam tactics.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#27866F]" />
+                  <span>Contribute to safer online experiences.</span>
+                </li>
+              </ul>
+              <p className="mt-4 flex items-start gap-2 border-t border-[#E8DDB8] pt-3 text-xs leading-5 text-slate-600">
+                <LockKeyhole className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#087F70]" />
+                <span>Never share passwords, OTPs or financial credentials.</span>
+              </p>
             </div>
           </aside>
         </div>
