@@ -207,7 +207,6 @@ function ThreatRadar() {
 export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [highlightTraps, setHighlightTraps] = useState(true)
-  const [dataRainEnabled, setDataRainEnabled] = useState(true)
   const [activeTrigger, setActiveTrigger] = useState(null)
   const canvasRef = useRef(null)
   const selected = threats[selectedIndex]
@@ -334,31 +333,29 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
         context.fill()
       })
 
-      if (dataRainEnabled) {
-        rainDrops.forEach((drop, index) => {
-          drop.y += drop.speed
-          if (drop.y - drop.length > height + 20) {
-            rainDrops[index] = createRainDrop(false)
-          }
+      rainDrops.forEach((drop, index) => {
+        drop.y += drop.speed
+        if (drop.y - drop.length > height + 20) {
+          rainDrops[index] = createRainDrop(false)
+        }
 
-          const gradient = context.createLinearGradient(drop.x, drop.y - drop.length, drop.x, drop.y)
-          gradient.addColorStop(0, 'rgba(13, 116, 110, 0)')
-          gradient.addColorStop(0.72, `rgba(13, 116, 110, ${0.07 * drop.opacity})`)
-          gradient.addColorStop(1, `rgba(13, 116, 110, ${0.24 * drop.opacity})`)
+        const gradient = context.createLinearGradient(drop.x, drop.y - drop.length, drop.x, drop.y)
+        gradient.addColorStop(0, 'rgba(13, 116, 110, 0)')
+        gradient.addColorStop(0.72, `rgba(13, 116, 110, ${0.07 * drop.opacity})`)
+        gradient.addColorStop(1, `rgba(13, 116, 110, ${0.24 * drop.opacity})`)
 
-          context.beginPath()
-          context.moveTo(drop.x, drop.y - drop.length)
-          context.lineTo(drop.x, drop.y)
-          context.strokeStyle = gradient
-          context.lineWidth = 1.2
-          context.stroke()
+        context.beginPath()
+        context.moveTo(drop.x, drop.y - drop.length)
+        context.lineTo(drop.x, drop.y)
+        context.strokeStyle = gradient
+        context.lineWidth = 1.2
+        context.stroke()
 
-          context.beginPath()
-          context.arc(drop.x, drop.y, 1.5, 0, Math.PI * 2)
-          context.fillStyle = 'rgba(15, 76, 76, 0.35)'
-          context.fill()
-        })
-      }
+        context.beginPath()
+        context.arc(drop.x, drop.y, 1.5, 0, Math.PI * 2)
+        context.fillStyle = 'rgba(15, 76, 76, 0.35)'
+        context.fill()
+      })
       animationFrame = window.requestAnimationFrame(draw)
     }
 
@@ -373,7 +370,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
       window.removeEventListener('pointermove', handlePointerMove)
       document.documentElement.removeEventListener('pointerleave', handlePointerLeave)
     }
-  }, [dataRainEnabled])
+  }, [])
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-transparent text-slate-800">
@@ -415,19 +412,6 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             <p className="mt-5 max-w-xl text-base leading-7 text-slate-600">
               Understand common scam signals and pause before trust becomes a costly decision.
             </p>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={dataRainEnabled}
-              onClick={() => setDataRainEnabled((enabled) => !enabled)}
-              className="mt-5 flex w-fit items-center gap-2.5 rounded-full border border-[#0d746e]/25 bg-white/85 px-3 py-2 text-xs font-bold text-slate-700 shadow-sm backdrop-blur-md transition hover:border-[#0d746e]/40"
-            >
-              <span className={`h-1.5 w-1.5 rounded-full transition ${dataRainEnabled ? 'bg-[#00a38f]' : 'bg-slate-400'}`} />
-              Data Rain
-              <span className={`relative h-5 w-9 rounded-full transition ${dataRainEnabled ? 'bg-[#0d746e]' : 'bg-slate-300'}`}>
-                <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition ${dataRainEnabled ? 'left-[18px]' : 'left-0.5'}`} />
-              </span>
-            </button>
           </div>
           <div className="relative z-10 flex items-center justify-center">
             <ThreatRadar />
