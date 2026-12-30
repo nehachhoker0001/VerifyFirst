@@ -99,7 +99,7 @@ const steps = [
 
 export default function AboutPage({ onHome, onNavigate }) {
   return (
-    <div className="min-h-screen bg-[#F4F6FA] text-[#1F2937]">
+    <div className="about-page min-h-screen bg-[#F4F6FA] text-[#1F2937]">
       <header className="sticky top-0 z-30 border-b border-[#1F2D40] bg-[#080F1D]">
         <div className="mx-auto max-w-[1160px] px-4 lg:px-6">
           <div className="grid min-h-16 grid-cols-[1fr_auto] items-center gap-3 py-2 md:grid-cols-[1fr_auto_1fr]">
@@ -126,8 +126,30 @@ export default function AboutPage({ onHome, onNavigate }) {
 
       <main>
         <section className="px-4 pb-8 pt-5 md:pb-12 md:pt-8">
-          <div className="relative mx-auto grid max-w-[1160px] overflow-hidden rounded-[24px] bg-gradient-to-br from-[#101D3A] via-[#142D49] to-[#087F70] shadow-[0_20px_50px_-28px_rgba(16,29,58,0.65)] md:min-h-[390px] md:grid-cols-[1.08fr_.92fr]">
-            <div className="relative z-10 flex flex-col justify-center px-6 py-10 md:px-12 md:py-14">
+          <div className="about-hero relative mx-auto grid max-w-[1160px] overflow-hidden rounded-[24px] shadow-[0_20px_50px_-28px_rgba(16,29,58,0.65)] md:min-h-[390px] md:grid-cols-[1.08fr_.92fr]">
+            <div className="about-network" aria-hidden="true">
+              <svg viewBox="0 0 1160 390" preserveAspectRatio="xMidYMid slice">
+                <path d="M75 82L214 138L338 64L492 126L628 67L788 138L946 73L1082 127M128 294L255 226L412 309L552 230L708 306L858 224L1033 294M214 138L255 226M338 64L412 309M492 126L552 230M628 67L708 306M788 138L858 224M946 73L1033 294" />
+                <circle cx="75" cy="82" r="3" /><circle cx="214" cy="138" r="3" />
+                <circle cx="338" cy="64" r="3" /><circle cx="492" cy="126" r="3" />
+                <circle cx="628" cy="67" r="3" /><circle cx="788" cy="138" r="3" />
+                <circle cx="946" cy="73" r="3" /><circle cx="1082" cy="127" r="3" />
+                <circle cx="128" cy="294" r="3" /><circle cx="255" cy="226" r="3" />
+                <circle cx="412" cy="309" r="3" /><circle cx="552" cy="230" r="3" />
+                <circle cx="708" cy="306" r="3" /><circle cx="858" cy="224" r="3" />
+                <circle cx="1033" cy="294" r="3" />
+              </svg>
+            </div>
+            <div className="about-particles" aria-hidden="true">
+              <span /><span /><span /><span /><span /><span /><span /><span /><span />
+            </div>
+            <div className="about-waves" aria-hidden="true">
+              <svg viewBox="0 0 1160 390" preserveAspectRatio="none">
+                <path className="about-wave about-wave-one" d="M-30 300C140 256 216 329 370 292S600 240 754 284s250 56 436-6v132H-30z" />
+                <path className="about-wave about-wave-two" d="M-30 333c163-46 240 25 391-4s230-56 382-12 251 47 447-12v123H-30z" />
+              </svg>
+            </div>
+            <div className="about-hero-content relative z-10 flex flex-col justify-center px-6 py-10 md:px-12 md:py-14">
               <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.2em] text-[#9FE0CD]">
                 <Shield className="h-4 w-4" />
                 Digital safety, made clearer
@@ -140,7 +162,7 @@ export default function AboutPage({ onHome, onNavigate }) {
                 VerifyFirst helps people review suspicious links, messages, emails, and job or internship offers by highlighting potential warning signs.
               </p>
             </div>
-            <div className="relative hidden min-h-[330px] items-center justify-center md:flex" aria-hidden="true">
+            <div className="about-hero-art relative z-10 hidden min-h-[330px] items-center justify-center md:flex" aria-hidden="true">
               <svg viewBox="0 0 360 330" className="h-[300px] w-full max-w-[360px]">
                 <circle cx="180" cy="164" r="128" fill="none" stroke="#A7DCD1" strokeOpacity=".16" strokeWidth="1" strokeDasharray="3 8" />
                 <circle cx="180" cy="164" r="98" fill="none" stroke="#A7DCD1" strokeOpacity=".2" strokeWidth="1" />
