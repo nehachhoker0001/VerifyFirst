@@ -153,17 +153,29 @@ button, a {
   }
 }
 
-.about-page .about-hero {
+.about-page {
+  position: relative;
   isolation: isolate;
-  background: linear-gradient(118deg, #0B1426 0%, #102641 52%, #0B494B 100%);
+  min-height: 100vh;
+  background: linear-gradient(118deg, #081321 0%, #0D2035 52%, #092B31 100%);
 }
-.about-page .about-hero::before {
+.about-page .about-wallpaper {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(12, 88, 88, 0.22), transparent 38%),
+    linear-gradient(118deg, #081321 0%, #0D2035 52%, #092B31 100%);
+  pointer-events: none;
+}
+.about-page .about-wallpaper::before {
   position: absolute;
   z-index: 0;
-  inset: -24%;
+  inset: -18%;
   background:
-    radial-gradient(ellipse at 74% 26%, rgba(32, 132, 130, 0.3), transparent 35%),
-    radial-gradient(ellipse at 18% 82%, rgba(38, 91, 147, 0.24), transparent 38%);
+    radial-gradient(ellipse at 74% 26%, rgba(32, 132, 130, 0.28), transparent 35%),
+    radial-gradient(ellipse at 18% 82%, rgba(38, 91, 147, 0.2), transparent 38%);
   content: "";
   pointer-events: none;
   animation: about-glow-drift 28s ease-in-out infinite alternate;
@@ -251,7 +263,7 @@ button, a {
   .about-page .about-particle:nth-child(n+7) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .about-page .about-hero::before,
+  .about-page .about-wallpaper::before,
   .about-page .about-network circle,
   .about-page .about-particle,
   .about-page .about-wave {

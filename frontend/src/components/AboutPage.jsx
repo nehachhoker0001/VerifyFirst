@@ -99,7 +99,39 @@ const steps = [
 
 export default function AboutPage({ onHome, onNavigate }) {
   return (
-    <div className="about-page min-h-screen bg-[#F4F6FA] text-[#1F2937]">
+    <div className="about-page min-h-screen text-white">
+      <div className="about-wallpaper" aria-hidden="true">
+        <div className="about-network">
+          <svg viewBox="0 0 1160 900" preserveAspectRatio="none">
+            <path d="M75 82L214 138L338 64L492 126L628 67L788 138L946 73L1082 127M128 294L255 226L412 309L552 230L708 306L858 224L1033 294M214 138L255 226M338 64L412 309M492 126L552 230M628 67L708 306M788 138L858 224M946 73L1033 294M40 488L186 414L330 522L482 438L632 542L785 452L940 526L1110 420M186 414L255 226M330 522L412 309M482 438L552 230M632 542L708 306M785 452L858 224M940 526L1033 294M80 782L242 684L390 796L544 694L702 806L856 702L1025 792L1135 688M242 684L330 522M390 796L482 438M544 694L632 542M702 806L785 452M856 702L940 526M1025 792L1110 420" />
+            <circle cx="75" cy="82" r="3" /><circle cx="214" cy="138" r="3" />
+            <circle cx="338" cy="64" r="3" /><circle cx="492" cy="126" r="3" />
+            <circle cx="628" cy="67" r="3" /><circle cx="788" cy="138" r="3" />
+            <circle cx="946" cy="73" r="3" /><circle cx="1082" cy="127" r="3" />
+            <circle cx="128" cy="294" r="3" /><circle cx="255" cy="226" r="3" />
+            <circle cx="412" cy="309" r="3" /><circle cx="552" cy="230" r="3" />
+            <circle cx="708" cy="306" r="3" /><circle cx="858" cy="224" r="3" />
+            <circle cx="1033" cy="294" r="3" /><circle cx="40" cy="488" r="3" />
+            <circle cx="186" cy="414" r="3" /><circle cx="330" cy="522" r="3" />
+            <circle cx="482" cy="438" r="3" /><circle cx="632" cy="542" r="3" />
+            <circle cx="785" cy="452" r="3" /><circle cx="940" cy="526" r="3" />
+            <circle cx="1110" cy="420" r="3" /><circle cx="80" cy="782" r="3" />
+            <circle cx="242" cy="684" r="3" /><circle cx="390" cy="796" r="3" />
+            <circle cx="544" cy="694" r="3" /><circle cx="702" cy="806" r="3" />
+            <circle cx="856" cy="702" r="3" /><circle cx="1025" cy="792" r="3" />
+            <circle cx="1135" cy="688" r="3" />
+          </svg>
+        </div>
+        <div className="about-particles">
+          <span /><span /><span /><span /><span /><span /><span /><span /><span />
+        </div>
+        <div className="about-waves">
+          <svg viewBox="0 0 1160 900" preserveAspectRatio="none">
+            <path className="about-wave about-wave-one" d="M-30 730C140 686 216 759 370 722S600 670 754 714s250 56 436-6v192H-30z" />
+            <path className="about-wave about-wave-two" d="M-30 803c163-46 240 25 391-4s230-56 382-12 251 47 447-12v123H-30z" />
+          </svg>
+        </div>
+      </div>
       <header className="sticky top-0 z-30 border-b border-[#1F2D40] bg-[#080F1D]">
         <div className="mx-auto max-w-[1160px] px-4 lg:px-6">
           <div className="grid min-h-16 grid-cols-[1fr_auto] items-center gap-3 py-2 md:grid-cols-[1fr_auto_1fr]">
@@ -126,29 +158,7 @@ export default function AboutPage({ onHome, onNavigate }) {
 
       <main>
         <section className="px-4 pb-8 pt-5 md:pb-12 md:pt-8">
-          <div className="about-hero relative mx-auto grid max-w-[1160px] overflow-hidden rounded-[24px] shadow-[0_20px_50px_-28px_rgba(16,29,58,0.65)] md:min-h-[390px] md:grid-cols-[1.08fr_.92fr]">
-            <div className="about-network" aria-hidden="true">
-              <svg viewBox="0 0 1160 390" preserveAspectRatio="xMidYMid slice">
-                <path d="M75 82L214 138L338 64L492 126L628 67L788 138L946 73L1082 127M128 294L255 226L412 309L552 230L708 306L858 224L1033 294M214 138L255 226M338 64L412 309M492 126L552 230M628 67L708 306M788 138L858 224M946 73L1033 294" />
-                <circle cx="75" cy="82" r="3" /><circle cx="214" cy="138" r="3" />
-                <circle cx="338" cy="64" r="3" /><circle cx="492" cy="126" r="3" />
-                <circle cx="628" cy="67" r="3" /><circle cx="788" cy="138" r="3" />
-                <circle cx="946" cy="73" r="3" /><circle cx="1082" cy="127" r="3" />
-                <circle cx="128" cy="294" r="3" /><circle cx="255" cy="226" r="3" />
-                <circle cx="412" cy="309" r="3" /><circle cx="552" cy="230" r="3" />
-                <circle cx="708" cy="306" r="3" /><circle cx="858" cy="224" r="3" />
-                <circle cx="1033" cy="294" r="3" />
-              </svg>
-            </div>
-            <div className="about-particles" aria-hidden="true">
-              <span /><span /><span /><span /><span /><span /><span /><span /><span />
-            </div>
-            <div className="about-waves" aria-hidden="true">
-              <svg viewBox="0 0 1160 390" preserveAspectRatio="none">
-                <path className="about-wave about-wave-one" d="M-30 300C140 256 216 329 370 292S600 240 754 284s250 56 436-6v132H-30z" />
-                <path className="about-wave about-wave-two" d="M-30 333c163-46 240 25 391-4s230-56 382-12 251 47 447-12v123H-30z" />
-              </svg>
-            </div>
+          <div className="about-hero relative mx-auto grid max-w-[1160px] md:min-h-[390px] md:grid-cols-[1.08fr_.92fr]">
             <div className="about-hero-content relative z-10 flex flex-col justify-center px-6 py-10 md:px-12 md:py-14">
               <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.2em] text-[#9FE0CD]">
                 <Shield className="h-4 w-4" />
@@ -183,39 +193,39 @@ export default function AboutPage({ onHome, onNavigate }) {
 
         <section className="mx-auto grid max-w-[1160px] gap-5 px-4 py-10 md:grid-cols-[.72fr_1.28fr] md:gap-12 md:px-6 md:py-16">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[.18em] text-[#087F70]">Why we’re here</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#101D3A] md:text-4xl">Our Mission</h2>
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-[#80D6C1]">Why we’re here</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white md:text-4xl">Our Mission</h2>
           </div>
           <div className="border-l-2 border-[#A7DCD1] pl-5 md:pl-8">
-            <ShieldAlert className="mb-4 h-6 w-6 text-[#087F70]" />
-            <p className="max-w-3xl text-lg leading-8 text-slate-700">
+            <ShieldAlert className="mb-4 h-6 w-6 text-[#80D6C1]" />
+            <p className="max-w-3xl text-lg leading-8 text-slate-300">
               Our mission is to make digital spaces safer by helping people recognise potential scams, understand warning signs and make more informed decisions before trusting unknown links or offers.
             </p>
           </div>
         </section>
 
-        <section className="bg-white px-4 py-12 md:py-16">
+        <section className="px-4 py-12 md:py-16">
           <div className="mx-auto max-w-[1160px] md:px-2">
             <div className="mb-7 flex flex-col justify-between gap-3 md:mb-9 md:flex-row md:items-end">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[.18em] text-[#3568C8]">The scanner</p>
-                <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#101D3A] md:text-4xl">What We Do</h2>
+                <p className="text-xs font-bold uppercase tracking-[.18em] text-[#80D6C1]">The scanner</p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-white md:text-4xl">What We Do</h2>
               </div>
-              <p className="max-w-xl text-sm leading-6 text-slate-600">
+              <p className="max-w-xl text-sm leading-6 text-slate-300">
                 Six ways to review suspicious content, using the warning patterns available in each scanner.
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {capabilities.map(({ title, description, icon: Icon, accent, tint }) => (
-                <article key={title} className="group flex min-h-[210px] flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_18px_-12px_rgba(16,29,58,0.35)] transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-[0_14px_30px_-18px_rgba(16,29,58,0.32)]">
+                <article key={title} className="group flex min-h-[210px] flex-col rounded-2xl border border-[#25445A] bg-[#0C1A2B]/80 p-5 shadow-[0_8px_24px_-14px_rgba(0,0,0,0.65)] transition duration-200 hover:-translate-y-0.5 hover:border-[#3B7E7C] hover:shadow-[0_14px_30px_-18px_rgba(0,0,0,0.7)]">
                   <div className="flex items-start justify-between">
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ backgroundColor: tint, color: accent }}>
                       <Icon className="h-5 w-5" />
                     </span>
                     <span className="mt-1 h-1 w-8 rounded-full" style={{ backgroundColor: accent }} />
                   </div>
-                  <h3 className="mt-5 text-base font-bold leading-6 text-[#101D3A]">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+                  <h3 className="mt-5 text-base font-bold leading-6 text-white">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-300">{description}</p>
                 </article>
               ))}
             </div>
@@ -223,7 +233,7 @@ export default function AboutPage({ onHome, onNavigate }) {
         </section>
 
         <section className="mx-auto grid max-w-[1160px] gap-8 px-4 py-12 md:grid-cols-2 md:items-stretch md:gap-12 md:px-6 md:py-16">
-          <div className="flex flex-col justify-center rounded-[22px] bg-[#101D3A] p-6 text-white md:p-9">
+          <div className="flex flex-col justify-center rounded-[22px] border border-[#25445A] bg-[#091728]/85 p-6 text-white md:p-9">
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#9FE0CD]">The problem</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">Why VerifyFirst?</h2>
             <p className="mt-4 max-w-lg text-sm leading-6 text-slate-300">
@@ -237,37 +247,37 @@ export default function AboutPage({ onHome, onNavigate }) {
           <div className="grid content-center gap-2">
             {challenges.map(({ title, detail, icon: Icon, accent }) => (
               <article key={title} className="flex gap-4 rounded-xl px-2 py-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#11273A] shadow-sm ring-1 ring-[#29485D]">
                   <Icon className="h-5 w-5" style={{ color: accent }} />
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-[#101D3A]">{title}</h3>
-                  <p className="mt-1 text-sm leading-5 text-slate-600">{detail}</p>
+                  <h3 className="text-sm font-bold text-white">{title}</h3>
+                  <p className="mt-1 text-sm leading-5 text-slate-300">{detail}</p>
                 </div>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="bg-[#EDF2F8] px-4 py-12 md:py-16">
+        <section className="px-4 py-12 md:py-16">
           <div className="mx-auto max-w-[1160px] md:px-2">
             <div className="mb-8 text-center">
-              <p className="text-xs font-bold uppercase tracking-[.18em] text-[#3568C8]">A straightforward process</p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#101D3A] md:text-4xl">How It Works</h2>
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-[#80D6C1]">A straightforward process</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-white md:text-4xl">How It Works</h2>
             </div>
             <div className="relative">
               <div className="absolute left-[16%] right-[16%] top-7 hidden h-px bg-[#C7D5E8] md:block" aria-hidden="true" />
               <ol className="relative grid gap-4 md:grid-cols-3 md:gap-6">
                 {steps.map(({ number, title, detail, icon: Icon }) => (
-                  <li key={number} className="relative rounded-2xl border border-slate-200 bg-white p-5 md:min-h-[205px] md:p-6">
+                  <li key={number} className="relative rounded-2xl border border-[#25445A] bg-[#0C1A2B]/80 p-5 md:min-h-[205px] md:p-6">
                     <div className="flex items-center gap-3">
-                      <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D8E3F4] bg-white text-[#2457D6] shadow-sm">
+                      <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#31516A] bg-[#11273A] text-[#79A9FF] shadow-sm">
                         <Icon className="h-6 w-6" />
                       </span>
-                      <span className="text-xs font-bold tracking-[.14em] text-[#087F70]">STEP {number}</span>
+                      <span className="text-xs font-bold tracking-[.14em] text-[#80D6C1]">STEP {number}</span>
                     </div>
-                    <h3 className="mt-5 text-base font-bold text-[#101D3A]">{title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-600">{detail}</p>
+                    <h3 className="mt-5 text-base font-bold text-white">{title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-300">{detail}</p>
                   </li>
                 ))}
               </ol>
@@ -276,20 +286,20 @@ export default function AboutPage({ onHome, onNavigate }) {
         </section>
 
         <section className="mx-auto grid max-w-[1160px] gap-4 px-4 py-12 md:grid-cols-[auto_1fr] md:items-center md:gap-6 md:px-6 md:py-16">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E8F4EF] text-[#087F70]">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#295B5A] bg-[#102C38] text-[#80D6C1]">
             <Shield className="h-7 w-7" />
           </span>
           <div>
-            <p className="text-xs font-bold uppercase tracking-[.18em] text-[#087F70]">Our principles</p>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#101D3A]">Our Approach</h2>
-            <p className="mt-2 max-w-4xl text-sm leading-6 text-slate-600 md:text-base">
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-[#80D6C1]">Our principles</p>
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-white">Our Approach</h2>
+            <p className="mt-2 max-w-4xl text-sm leading-6 text-slate-300 md:text-base">
               VerifyFirst highlights potential warning signs in submitted content and provides an indicative risk assessment. It is a guide for making informed decisions—not a definitive finding—and should be combined with independent verification through official channels.
             </p>
           </div>
         </section>
 
         <section className="px-4 pb-10 md:pb-14">
-          <div className="mx-auto max-w-[1160px] overflow-hidden rounded-[24px] bg-gradient-to-r from-[#101D3A] to-[#173B56] px-6 py-10 text-center shadow-[0_18px_40px_-24px_rgba(16,29,58,0.65)] md:px-10 md:py-14">
+          <div className="mx-auto max-w-[1160px] overflow-hidden rounded-[24px] border border-[#31516A] bg-[#0C1A2B]/80 px-6 py-10 text-center shadow-[0_18px_40px_-24px_rgba(0,0,0,0.7)] md:px-10 md:py-14">
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#9FE0CD]">Verify with care</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-white md:text-4xl">Think Before You Trust.</h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-slate-300 md:text-base">
