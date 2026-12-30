@@ -8,7 +8,7 @@
 
 :root {
   color-scheme: light;
-  --bg-page: #2563EB;
+  --bg-page: #F8FAFC;
   --bg-card: #FFFFFF;
   --navy-primary: #0F172A;
   --blue-cta: #2563EB;
@@ -20,8 +20,8 @@
   --status-danger: #DC2626;
 }
 * { box-sizing: border-box; }
-html, body, #root { min-height: 100%; background: #2563EB; }
-body { margin: 0; background: #2563EB; color: #1F2937; min-width: 320px; }
+html, body, #root { min-height: 100%; }
+body { margin: 0; background: var(--bg-page); color: #1F2937; min-width: 320px; }
 textarea, input { outline: none; }
 textarea::placeholder, input::placeholder { color: #94A3B8; }
 .live-bg-waves {
@@ -30,7 +30,7 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: #2563EB;
+  background: #F4F7FB;
 }
 .live-wave {
   position: absolute;
