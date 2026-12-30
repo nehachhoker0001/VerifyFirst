@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle, ArrowRight, BriefcaseBusiness, CheckCircle2,
   ExternalLink, Globe2, Loader2, LockKeyhole, Mail, Menu, MessageCircle,
-  ImagePlus, PhoneCall, QrCode, Siren, Shield, ShieldAlert, Sparkles, Smartphone, Trash2,
+  ImagePlus, PhoneCall, QrCode, Siren, Shield, ShieldAlert, Sparkles, Smartphone, Trash2, X,
 } from 'lucide-react'
 import ResultCard from './components/ResultCard'
 import { fallbackAnalyze } from './fallbackAnalyzer'
@@ -257,15 +257,15 @@ export default function App() {
           <path d="M-160,520 C140,300 430,680 760,470 C1040,290 1260,520 1600,300 L1600,760 C1280,920 1040,650 730,820 C400,1000 130,670 -160,840 Z" />
         </svg>
       </div>
-      <div className="h-[52px] bg-[#060D1F] px-6 text-white">
-        <div className="mx-auto flex h-full max-w-[1160px] items-center justify-end gap-2">
-          <a href="tel:112" onClick={() => showDialToast('112')} className="flex h-9 items-center gap-2 rounded-full bg-[#DC2626] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-red-700">
+      <div className="min-h-[52px] bg-[#060D1F] px-3 py-2 text-white sm:px-6">
+        <div className="mx-auto grid w-full max-w-[1160px] grid-cols-2 gap-2 sm:flex sm:h-full sm:items-center sm:justify-end">
+          <a href="tel:112" onClick={() => showDialToast('112')} className="flex min-h-9 items-center justify-center gap-1.5 rounded-full bg-[#DC2626] px-2 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-red-700 sm:h-9 sm:gap-2 sm:px-4 sm:py-0 sm:text-sm">
             <PhoneCall className="h-4 w-4" /> Emergency: 112
           </a>
-          <a href="tel:1930" onClick={() => showDialToast('1930')} className="flex h-9 items-center gap-2 rounded-full bg-[#F59E0B] px-4 text-sm font-bold text-[#060D1F] shadow-sm transition hover:bg-amber-400">
+          <a href="tel:1930" onClick={() => showDialToast('1930')} className="flex min-h-9 items-center justify-center gap-1.5 rounded-full bg-[#F59E0B] px-2 py-2 text-center text-xs font-bold text-[#060D1F] shadow-sm transition hover:bg-amber-400 sm:h-9 sm:gap-2 sm:px-4 sm:py-0 sm:text-sm">
             <PhoneCall className="h-4 w-4" /> Cyber Crime Helpline: 1930
           </a>
-          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="flex h-9 items-center gap-2 rounded-full bg-[#2563EB] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700">
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="col-span-2 flex min-h-9 items-center justify-center gap-2 rounded-full bg-[#2563EB] px-3 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-blue-700 sm:col-span-1 sm:h-9 sm:px-4 sm:py-0 sm:text-sm">
             Report at cybercrime.gov.in <ExternalLink className="h-4 w-4" />
           </a>
         </div>
@@ -281,18 +281,35 @@ export default function App() {
               <div className="text-[9px] font-semibold uppercase tracking-[.25em] text-slate-500">AI Risk Intelligence</div>
             </div>
           </div>
-          <div className="hidden items-center gap-6 text-xs font-medium text-slate-600 md:flex">
-            <span className="text-[#1D4ED8]">Analyzer</span><span>Threat Intel</span><span>About</span>
+          <nav className="hidden items-center gap-6 text-xs font-medium text-slate-600 md:flex" aria-label="Main navigation">
+            <a href="#analyzer" className="text-[#1D4ED8] hover:text-blue-700">Analyzer</a>
+            <a href="#threat-intel" className="hover:text-blue-700">Threat Intel</a>
+            <a href="#about" className="hover:text-blue-700">About</a>
             <label className="flex items-center gap-2 rounded-full bg-slate-100 px-3">
               <Smartphone className="h-3.5 w-3.5 text-slate-500" />
               <input value={phone} onChange={(e) => savePhone(e.target.value)} placeholder="Alert SMS number" className="w-36 bg-transparent py-2.5 text-xs text-slate-700" />
             </label>
-          </div>
-          <button onClick={() => setMobileNav(!mobileNav)} className="md:hidden text-slate-600"><Menu /></button>
+          </nav>
+          <button onClick={() => setMobileNav(!mobileNav)} aria-expanded={mobileNav} aria-controls="mobile-navigation" aria-label={mobileNav ? 'Close navigation menu' : 'Open navigation menu'} className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 md:hidden">
+            {mobileNav ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
+        {mobileNav && (
+          <div id="mobile-navigation" className="border-t border-slate-200 px-4 pb-4 md:hidden">
+            <nav className="grid grid-cols-3 gap-1 py-2" aria-label="Mobile navigation">
+              <a href="#analyzer" onClick={() => setMobileNav(false)} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#1D4ED8] hover:bg-slate-100">Analyzer</a>
+              <a href="#threat-intel" onClick={() => setMobileNav(false)} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-slate-700 hover:bg-slate-100">Threat Intel</a>
+              <a href="#about" onClick={() => setMobileNav(false)} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-slate-700 hover:bg-slate-100">About</a>
+            </nav>
+            <label className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3">
+              <Smartphone className="h-4 w-4 shrink-0 text-slate-500" />
+              <input value={phone} onChange={(e) => savePhone(e.target.value)} placeholder="Alert SMS number" aria-label="Alert SMS number" className="min-w-0 flex-1 bg-transparent py-3 text-sm text-slate-700 placeholder:text-slate-400" />
+            </label>
+          </div>
+        )}
       </header>
 
-      <main className="mx-auto max-w-[1160px] px-4 py-8 lg:px-6">
+      <main id="analyzer" className="mx-auto max-w-[1160px] scroll-mt-24 px-4 py-8 lg:px-6">
         <div className="mb-8 rounded-[18px] px-12 py-11" style={{ background: 'linear-gradient(110deg, #09132B 0%, #153462 52%, #0F766E 100%)' }}>
           <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[.2em] text-[#67E8F9]">
             ✦ MULTI-CHANNEL THREAT ANALYSIS
@@ -418,14 +435,14 @@ export default function App() {
                 className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-[var(--blue-cta)] text-base font-bold text-white shadow-lg shadow-blue-700/10 transition hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-60">
                 {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Analyzing signals…</> : <>Analyze Risk <ArrowRight className="h-4 w-4" /></>}
               </button>
-              <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs leading-5 text-slate-500">
+              <p id="about" className="mt-3 flex scroll-mt-24 items-center justify-center gap-1.5 text-center text-xs leading-5 text-slate-500">
                 <LockKeyhole className="h-3.5 w-3.5 text-[var(--teal-accent)]" />
                 🔒 Zero-storage analysis: Your messages and links are scanned in real time and never stored.
               </p>
             </div>
           </section>
 
-          <aside style={{ alignSelf: 'start' }}>
+          <aside id="threat-intel" className="scroll-mt-24" style={{ alignSelf: 'start' }}>
             <div className="rounded-[16px] border border-[#FDE68A] p-5" style={{ background: 'linear-gradient(180deg, #FFFDF5 0%, #FEF3C7 100%)', boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
               <div className="mb-3 h-1 w-12 rounded-full bg-[var(--navy-primary)]" />
               <h3 className="flex items-center gap-2 text-lg font-semibold text-[#0B1F3A]"><Siren className="h-5 w-5 text-[#1D4ED8]" /> Report a Scam</h3>
