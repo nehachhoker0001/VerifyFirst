@@ -355,7 +355,49 @@ export default function App() {
                   </button>
                 )
               })}
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="flex min-w-0 items-center justify-center gap-2 rounded-[10px] border border-[#93C5FD] bg-[#F8FAFC] text-[#2563EB] transition hover:bg-blue-50"
+              >
+                <span className="flex items-center gap-1"><QrCode className="h-4 w-4" /><ImagePlus className="h-4 w-4" /></span>
+                Scan QR / Screenshot
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(event) => {
+                  const file = event.target.files?.[0]
+                  if (file) processImage(file)
+                  event.target.value = ''
+                }}
+              />
             </div>
+
+            {scanPreview && (
+              <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] bg-[#F8FAFC] px-4 py-2">
+                <img src={scanPreview} alt="Uploaded scan preview" className="h-11 w-11 shrink-0 rounded-lg border border-slate-200 object-cover" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-semibold text-slate-700">
+                    {scanLoading ? 'Scanning QR & extracting text...' : scanStatus}
+                  </p>
+                  {scanLoading && <p className="mt-1 text-[10px] text-slate-500">{scanStatus}</p>}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    URL.revokeObjectURL(scanPreview)
+                    setScanPreview('')
+                    setScanStatus('')
+                  }}
+                  className="shrink-0 rounded-lg px-2 py-1.5 text-xs font-bold text-slate-500 hover:bg-slate-100 hover:text-[#B91C1C]"
+                >
+                  Remove
+                </button>
+              </div>
+            )}
 
             <div className="p-5 md:p-6">
               <div className="mb-5 flex items-center gap-2">
@@ -396,56 +438,6 @@ export default function App() {
                     : <Field label={mode === 'otp' ? 'Incoming SMS' : 'Message or invite'} value={form.body} onChange={(v) => update('body', v)} placeholder={activeMode.placeholder} multiline />
                 )}
               </div>
-
-              {!scanPreview ? (
-                <div className="mt-4 flex items-center justify-between gap-3 rounded-[12px] border border-dashed border-[#93C5FD] bg-[#F8FAFC] px-3.5 py-2.5">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      <span className="rounded-lg bg-blue-100 p-1.5"><QrCode className="h-4 w-4 text-blue-600" /></span>
-                      <span className="rounded-lg bg-blue-100 p-1.5"><ImagePlus className="h-4 w-4 text-blue-600" /></span>
-                    </div>
-                    <div className="min-w-0">
-                      <div className="truncate text-xs font-bold text-slate-800">Scan QR Code or Screenshot</div>
-                      <div className="mt-0.5 truncate text-[11px] text-slate-500">Upload or press Cmd+V / Ctrl+V to paste</div>
-                    </div>
-                  </div>
-                  <button type="button" onClick={() => fileInputRef.current?.click()} className="shrink-0 rounded-lg border border-blue-200 bg-white px-3 py-2 text-xs font-bold text-[#2563EB] hover:bg-blue-50">
-                    Choose Image
-                  </button>
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={(event) => {
-                      const file = event.target.files?.[0]
-                      if (file) processImage(file)
-                      event.target.value = ''
-                    }}
-                  />
-                </div>
-              ) : (
-                <div className="mt-4 flex items-center gap-3 rounded-[12px] border border-[#BFDBFE] bg-[#F8FAFC] px-3 py-2">
-                  <img src={scanPreview} alt="Uploaded scan preview" className="h-11 w-11 shrink-0 rounded-lg border border-slate-200 object-cover" />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-semibold text-slate-700">
-                      {scanLoading ? 'Scanning QR & extracting text...' : scanStatus}
-                    </p>
-                    {scanLoading && <p className="mt-1 text-[10px] text-slate-500">{scanStatus}</p>}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      URL.revokeObjectURL(scanPreview)
-                      setScanPreview('')
-                      setScanStatus('')
-                    }}
-                    className="shrink-0 rounded-lg px-2 py-1.5 text-xs font-bold text-slate-500 hover:bg-slate-100 hover:text-[#B91C1C]"
-                  >
-                    ✕ Remove
-                  </button>
-                </div>
-              )}
 
               {error && <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#B91C1C]">{error}</div>}
 

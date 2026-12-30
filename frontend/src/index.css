@@ -71,7 +71,7 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
 }
 .channel-tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
   padding: 12px;
 }
@@ -103,7 +103,7 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
 }
 @media (max-width: 960px) {
   .main-analysis-grid { grid-template-columns: 1fr; }
-  .channel-tabs { grid-template-columns: repeat(5, minmax(112px, 1fr)); overflow-x: auto; }
+  .channel-tabs { grid-template-columns: repeat(6, minmax(112px, 1fr)); overflow-x: auto; }
 }
 
 @media (min-width: 900px) {
