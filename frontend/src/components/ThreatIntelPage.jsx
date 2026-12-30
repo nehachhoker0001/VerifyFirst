@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowLeft, ArrowRight, Banknote, BriefcaseBusiness, CircleAlert,
+  ArrowRight, Banknote, BriefcaseBusiness, CircleAlert,
   Gift, Globe2, KeyRound, Link2, ShieldAlert, TrendingUp, Wallet, Zap,
 } from 'lucide-react'
-import PrimaryNavigation from './PrimaryNavigation'
+import SubpageHeader from './SubpageHeader'
 
 const threats = [
   {
@@ -238,24 +238,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
       <div className="pointer-events-none fixed inset-0 -z-20 bg-gradient-to-br from-[#f8fafa] via-[#f4f6f7] to-[#eaf0f0]" aria-hidden="true" />
       <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 h-full w-full -z-10" aria-hidden="true" />
 
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-[#f4f6f7]/85 backdrop-blur-md">
-        <div className="mx-auto max-w-[1160px] px-4 lg:px-6">
-          <div className="grid min-h-16 grid-cols-[1fr_auto] items-center gap-3 py-2 md:grid-cols-[1fr_auto_1fr]">
-            <a href="/" onClick={(event) => { event.preventDefault(); onHome() }} className="text-base font-bold tracking-tight text-slate-900">
-              Verify<span className="text-[#0d746e]">First</span>
-            </a>
-            <nav className="hidden md:block" aria-label="Main navigation">
-              <PrimaryNavigation activePage="threat-intel" onNavigate={onNavigate} variant="light-emerald-teal" />
-            </nav>
-            <button type="button" onClick={onHome} className="inline-flex items-center justify-self-end gap-2 rounded-lg border border-slate-200 bg-white/80 px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-white">
-              <ArrowLeft className="h-4 w-4" /> Back to homepage
-            </button>
-          </div>
-          <nav className="pb-3 md:hidden" aria-label="Mobile navigation">
-            <PrimaryNavigation activePage="threat-intel" onNavigate={onNavigate} variant="light-emerald-teal" mobile />
-          </nav>
-        </div>
-      </header>
+      <SubpageHeader activePage="threat-intel" onHome={onHome} onNavigate={onNavigate} />
 
       <main className="relative z-10 mx-auto max-w-[1160px] px-4 py-10 lg:px-6 lg:py-14">
         <section className="grid gap-5 border-b border-slate-200/80 pb-8 md:grid-cols-[.72fr_1.28fr] md:gap-10">

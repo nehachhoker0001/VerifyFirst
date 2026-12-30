@@ -4,7 +4,7 @@ import {
   Layers, Mail, MessageCircle, QrCode, Route, Shield, ShieldAlert,
   ShieldCheck, Smartphone, Wallet,
 } from 'lucide-react'
-import PrimaryNavigation from './PrimaryNavigation'
+import SubpageHeader from './SubpageHeader'
 
 const capabilities = [
   {
@@ -155,29 +155,7 @@ export default function AboutPage({ onHome, onNavigate }) {
           </svg>
         </div>
       </div>
-      <header className="sticky top-0 z-30 border-b border-[#1F2D40] bg-[#080F1D]">
-        <div className="mx-auto max-w-[1160px] px-4 lg:px-6">
-          <div className="grid min-h-16 grid-cols-[1fr_auto] items-center gap-3 py-2 md:grid-cols-[1fr_auto_1fr]">
-            <a href="/" onClick={(event) => { event.preventDefault(); onHome() }} className="text-base font-bold tracking-tight text-white">
-              Verify<span className="text-[#65E3D0]">First</span>
-            </a>
-            <nav className="hidden md:block" aria-label="Main navigation">
-              <PrimaryNavigation activePage="about" onNavigate={onNavigate} />
-            </nav>
-            <button
-              type="button"
-              onClick={onHome}
-              className="inline-flex items-center justify-self-end gap-2 rounded-lg border border-[#26364A] px-3 py-2 text-sm font-semibold text-slate-200 transition-colors hover:bg-[#142438] hover:text-white"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back to homepage
-            </button>
-          </div>
-          <nav className="pb-3 md:hidden" aria-label="Mobile navigation">
-            <PrimaryNavigation activePage="about" onNavigate={onNavigate} mobile />
-          </nav>
-        </div>
-      </header>
+      <SubpageHeader activePage="about" onHome={onHome} onNavigate={onNavigate} />
 
       <main>
         <section className="px-4 pb-8 pt-5 md:pb-12 md:pt-8">
