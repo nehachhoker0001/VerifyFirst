@@ -200,6 +200,7 @@ export default function App() {
   }, [])
 
   async function processImage(file) {
+    setSelectedSample('')
     setScanLoading(true)
     setScanStatus('Scanning QR & extracting text...')
     setScanPreview(URL.createObjectURL(file))
