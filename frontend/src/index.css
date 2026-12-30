@@ -8,7 +8,7 @@
 
 :root {
   color-scheme: light;
-  --bg-page: #F8FAFC;
+  --bg-page: #FFFFFF;
   --bg-card: #FFFFFF;
   --navy-primary: #0F172A;
   --blue-cta: #2563EB;
@@ -30,7 +30,7 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: #F4F7FB;
+  background: #FFFFFF;
 }
 .live-wave {
   position: absolute;
@@ -43,11 +43,11 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
 .live-wave path { stroke: none; }
 .live-wave-teal {
   top: -8%;
-  fill: rgba(37, 99, 235, 0.14);
+  fill: #FFFFFF;
 }
 .live-wave-blue {
   bottom: -12%;
-  fill: rgba(37, 99, 235, 0.12);
+  fill: #FFFFFF;
   animation-delay: -7s;
   animation-duration: 18s;
 }

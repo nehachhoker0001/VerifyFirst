@@ -248,7 +248,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F7FB] text-[#1F2937]">
+    <div className="min-h-screen bg-white text-[#1F2937]">
       <div className="live-bg-waves" aria-hidden="true">
         <svg className="live-wave live-wave-teal" viewBox="0 0 1440 900" preserveAspectRatio="none">
           <path d="M-120,220 C240,40 520,420 860,210 C1120,48 1320,230 1560,120 L1560,520 C1260,650 1080,430 820,610 C470,850 220,470 -120,650 Z" />
