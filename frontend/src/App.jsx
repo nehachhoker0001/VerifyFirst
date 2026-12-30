@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  AlertTriangle, ArrowRight, BriefcaseBusiness, CheckCircle2, ChevronDown,
+  AlertTriangle, ArrowRight, BriefcaseBusiness, CheckCircle2,
   ExternalLink, Globe2, Loader2, LockKeyhole, Mail, Menu, MessageCircle,
   ClipboardPaste, ImagePlus, PhoneCall, QrCode, Shield, ShieldAlert, Sparkles, Smartphone, Trash2, X,
 } from 'lucide-react'
@@ -8,6 +8,7 @@ import ResultCard from './components/ResultCard'
 import ReportScamPage from './components/ReportScamPage'
 import ThreatIntelPage from './components/ThreatIntelPage'
 import AboutPage from './components/AboutPage'
+import PrimaryNavigation from './components/PrimaryNavigation'
 import { fallbackAnalyze } from './fallbackAnalyzer'
 import jsQR from 'jsqr'
 import { recognize } from 'tesseract.js'
@@ -142,7 +143,6 @@ export default function App() {
   const [showThreatIntel, setShowThreatIntel] = useState(isThreatIntelPath)
   const [showAbout, setShowAbout] = useState(isAboutPath)
   const [pasteFeedback, setPasteFeedback] = useState(null)
-  const [openTutorial, setOpenTutorial] = useState(0)
   const [sourceText, setSourceText] = useState('')
   const [scanPreview, setScanPreview] = useState('')
   const [scanStatus, setScanStatus] = useState('')
@@ -150,6 +150,7 @@ export default function App() {
   const fileInputRef = useRef(null)
   const activeMode = useMemo(() => modes.find((m) => m.id === mode), [mode])
   const availableSamples = samples.filter((sample) => sample.mode === mode)
+  const activeNavigationPage = showThreatIntel ? 'threat-intel' : showAbout ? 'about' : 'analyzer'
 
   useEffect(() => {
     if (isReportPath() && !window.history.state?.verifyFirstReportPage) {
@@ -214,25 +215,27 @@ export default function App() {
     setShowThreatIntel(false)
   }
 
-  function openThreatIntel(event) {
+  function navigatePrimaryPage(page, event) {
     event?.preventDefault()
-    if (!isThreatIntelPath()) {
-      window.history.pushState({ verifyFirstThreatIntelPage: true }, '', THREAT_INTEL_PATH)
+    const destinations = {
+      analyzer: { path: '/', state: { verifyFirstScannerPage: true } },
+      'threat-intel': { path: THREAT_INTEL_PATH, state: { verifyFirstThreatIntelPage: true } },
+      about: { path: ABOUT_PATH, state: { verifyFirstAboutPage: true } },
+    }
+    const destination = destinations[page]
+    const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
+    if (currentPath !== destination.path) {
+      window.history.pushState(destination.state, '', destination.path)
     }
     setShowReportForm(false)
-    setShowThreatIntel(true)
+    setShowThreatIntel(page === 'threat-intel')
+    setShowAbout(page === 'about')
     setMobileNav(false)
-  }
-
-  function openAbout(event) {
-    event?.preventDefault()
-    if (!isAboutPath()) {
-      window.history.pushState({ verifyFirstAboutPage: true }, '', ABOUT_PATH)
+    if (page === 'analyzer') {
+      window.requestAnimationFrame(() => {
+        document.getElementById('analyzer')?.scrollIntoView({ behavior: 'smooth' })
+      })
     }
-    setShowReportForm(false)
-    setShowThreatIntel(false)
-    setShowAbout(true)
-    setMobileNav(false)
   }
 
   function returnToScanner() {
@@ -410,11 +413,11 @@ export default function App() {
   }
 
   if (showThreatIntel) {
-    return <ThreatIntelPage onHome={returnToScanner} />
+    return <ThreatIntelPage onHome={() => navigatePrimaryPage('analyzer')} onNavigate={navigatePrimaryPage} />
   }
 
   if (showAbout) {
-    return <AboutPage onHome={returnToScanner} />
+    return <AboutPage onHome={() => navigatePrimaryPage('analyzer')} onNavigate={navigatePrimaryPage} />
   }
 
   return (
@@ -440,7 +443,7 @@ export default function App() {
           </a>
         </div>
       </div>
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+      <header className="sticky top-0 z-30 border-b border-[#1F2D40] bg-[#080F1D]">
         <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between px-4 lg:px-6">
           <div className="flex items-center gap-3">
             <svg className="h-11 w-11 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VerifyFirst security logo">
@@ -465,28 +468,30 @@ export default function App() {
               <path d="M23 22H21V25M41 20H43V23M23 42H21V39M41 44H43V41" stroke="#4FC0A6" strokeWidth="1.2" />
             </svg>
             <div>
-              <div className="text-base font-bold tracking-tight text-[#101D3A]">Verify<span className="text-[#2457D6]">First</span></div>
-              <div className="text-[9px] font-semibold uppercase tracking-[.25em] text-slate-500">AI Risk Intelligence</div>
+              <div className="text-base font-bold tracking-tight text-white">Verify<span className="text-[#65E3D0]">First</span></div>
+              <div className="text-[9px] font-semibold uppercase tracking-[.25em] text-slate-400">AI Risk Intelligence</div>
             </div>
           </div>
-          <nav className="hidden items-center gap-6 text-xs font-medium text-[#101D3A] md:flex" aria-label="Main navigation">
-            <a href="#analyzer" className="text-[#2457D6] hover:text-blue-700">Analyzer</a>
-            <a href={THREAT_INTEL_PATH} onClick={openThreatIntel} className="hover:text-blue-700">Threat Intel</a>
-            <button type="button" onClick={openReportForm} className="hover:text-blue-700">How to Report</button>
-            <a href={ABOUT_PATH} onClick={openAbout} className="hover:text-blue-700">About</a>
+          <nav className="hidden items-center gap-5 md:flex" aria-label="Main navigation">
+            <PrimaryNavigation activePage={activeNavigationPage} onNavigate={navigatePrimaryPage} />
+            <label className="flex items-center gap-2 rounded-full border border-[#26364A] bg-[#111B2B] px-3">
+              <Smartphone className="h-3.5 w-3.5 text-slate-500" />
+              <input value={phone} onChange={(e) => savePhone(e.target.value)} placeholder="Alert SMS number" className="w-36 bg-transparent py-2.5 text-xs text-slate-200 placeholder:text-slate-400" />
+            </label>
           </nav>
-          <button onClick={() => setMobileNav(!mobileNav)} aria-expanded={mobileNav} aria-controls="mobile-navigation" aria-label={mobileNav ? 'Close navigation menu' : 'Open navigation menu'} className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 md:hidden">
+          <button onClick={() => setMobileNav(!mobileNav)} aria-expanded={mobileNav} aria-controls="mobile-navigation" aria-label={mobileNav ? 'Close navigation menu' : 'Open navigation menu'} className="rounded-lg p-2 text-slate-300 transition hover:bg-[#142438] hover:text-white md:hidden">
             {mobileNav ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
         {mobileNav && (
-          <div id="mobile-navigation" className="border-t border-slate-200 px-4 pb-4 md:hidden">
-            <nav className="grid grid-cols-3 gap-1 py-2" aria-label="Mobile navigation">
-              <a href="#analyzer" onClick={() => setMobileNav(false)} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#2457D6] hover:bg-slate-100">Analyzer</a>
-              <a href={THREAT_INTEL_PATH} onClick={openThreatIntel} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#101D3A] hover:bg-slate-100">Threat Intel</a>
-              <button type="button" onClick={() => { setMobileNav(false); openReportForm() }} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#101D3A] hover:bg-slate-100">How to Report</button>
-              <a href={ABOUT_PATH} onClick={openAbout} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#101D3A] hover:bg-slate-100">About</a>
+          <div id="mobile-navigation" className="border-t border-[#1F2D40] bg-[#080F1D] px-4 pb-4 md:hidden">
+            <nav className="py-2" aria-label="Mobile navigation">
+              <PrimaryNavigation activePage={activeNavigationPage} onNavigate={navigatePrimaryPage} mobile />
             </nav>
+            <label className="flex items-center gap-2 rounded-lg border border-[#26364A] bg-[#111B2B] px-3">
+              <Smartphone className="h-4 w-4 shrink-0 text-slate-400" />
+              <input value={phone} onChange={(e) => savePhone(e.target.value)} placeholder="Alert SMS number" aria-label="Alert SMS number" className="min-w-0 flex-1 bg-transparent py-3 text-sm text-slate-200 placeholder:text-slate-400" />
+            </label>
           </div>
         )}
       </header>
@@ -703,154 +708,6 @@ export default function App() {
             </div>
           </aside>
         </div>
-
-        <section id="threat-intel" className="mt-10 scroll-mt-28">
-          <div className="mb-5">
-            <p className="text-xs font-bold uppercase tracking-[.18em] text-[#2563EB]">Threat intelligence</p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0B1F3A] md:text-3xl">Threat Intel</h2>
-          </div>
-
-          <div className="rounded-[16px] border border-[var(--border-subtle)] bg-white p-5 md:p-6" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
-            <h3 className="text-lg font-semibold text-[#0B1F3A]">Common Scams Right Now</h3>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  title: 'Fake KYC / Electricity Bill SMS',
-                  description: 'A message claims an account or essential service will stop unless you act immediately.',
-                  flags: ['Urgent deadline or threat', 'Payment or KYC link', 'Unknown sender domain'],
-                },
-                {
-                  title: 'Fake Job & Internship Fee Scams',
-                  description: 'A promised role asks for a registration, training, or refundable fee before you start.',
-                  flags: ['Fee before an interview', 'Personal Gmail or WhatsApp contact', 'Guaranteed pay or easy work'],
-                },
-                {
-                  title: 'WhatsApp / OTP Impersonation',
-                  description: 'Someone impersonates a bank, contact, or support agent and pressures you to share a code.',
-                  flags: ['Asks for OTP or UPI PIN', 'Claims to be from a bank', 'Pressure to act in secrecy'],
-                },
-                {
-                  title: 'Fake QR / Refund Lures',
-                  description: 'A QR code or refund claim tricks you into entering a payment PIN or scanning a link.',
-                  flags: ['Scan to receive a refund', 'QR opens an unfamiliar page', 'UPI PIN requested'],
-                },
-              ].map((scam) => (
-                <article key={scam.title} className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4">
-                  <h4 className="text-sm font-bold leading-5 text-[#0B1F3A]">{scam.title}</h4>
-                  <p className="mt-2 text-sm leading-5 text-slate-600">{scam.description}</p>
-                  <ul className="mt-3 space-y-1.5">
-                    {scam.flags.map((flag) => (
-                      <li key={flag} className="flex gap-2 text-xs font-medium leading-4 text-slate-700">
-                        <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" />
-                        {flag}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-
-            <div className="mt-6">
-              <h3 className="text-lg font-semibold text-[#0B1F3A]">Red Flags We Check</h3>
-              <p className="mt-1 text-sm leading-6 text-slate-600">The risk percentage is calculated when the app finds matches across these plain-language rule categories:</p>
-              <div className="mt-3 grid gap-3 md:grid-cols-3">
-                {[
-                  ['Suspicious urgency words', 'Looks for phrases such as “urgent”, “account blocked”, “pay now”, and “KYC expired”.'],
-                  ['Weird or shortened URLs', 'Checks shortened links and lookalike domains that mimic familiar brands or banking sites.'],
-                  ['Sensitive requests', 'Flags requests for OTPs, UPI PINs, passwords, or registration fees.'],
-                ].map(([title, description]) => (
-                  <div key={title} className="rounded-xl border border-blue-100 bg-[#EFF6FF] p-4">
-                    <h4 className="text-sm font-bold text-[#0B1F3A]">{title}</h4>
-                    <p className="mt-1.5 text-sm leading-5 text-slate-600">{description}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-6 flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-600">Where Data Comes From</p>
-                <p className="mt-1 text-sm leading-5 text-slate-600">Demo status: Currently runs on local text and link rules; external threat intelligence feeds are planned for a future update.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="how-to-report" className="mt-10 scroll-mt-28">
-          <div className="mb-5">
-            <p className="text-xs font-bold uppercase tracking-[.18em] text-[#2563EB]">Take action safely</p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0B1F3A] md:text-3xl">How to Report a Scam</h2>
-          </div>
-          <div className="grid gap-3">
-            {[
-              {
-                title: 'Lost Money? Call 1930 & File on cybercrime.gov.in',
-                content: (
-                  <>
-                    <ol className="space-y-3 text-sm leading-6 text-slate-700">
-                      <li><span className="mr-2 font-bold text-[#1D4ED8]">Step 1:</span>Call 1930 immediately (24x7 helpline) to report the transaction so banks/wallets can try to hold the funds.</li>
-                      <li><span className="mr-2 font-bold text-[#1D4ED8]">Step 2:</span>Keep your transaction details, UPI ID/account number, and screenshots ready. Do NOT share your OTP, PIN, or password with anyone.</li>
-                      <li><span className="mr-2 font-bold text-[#1D4ED8]">Step 3:</span>Save the SMS acknowledgement number and complete the full written complaint on <a className="font-semibold text-[#2563EB] underline" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a> within 24 hours.</li>
-                    </ol>
-                    <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-700">
-                      Open cybercrime.gov.in <ExternalLink className="h-4 w-4" />
-                    </a>
-                  </>
-                ),
-              },
-              {
-                title: 'Received a Suspicious Call, SMS, or WhatsApp? (No Money Lost)',
-                content: (
-                  <>
-                    <ol className="space-y-3 text-sm leading-6 text-slate-700">
-                      <li><span className="mr-2 font-bold text-[#1D4ED8]">Step 1:</span>Open the official Sanchar Saathi Chakshu portal at <a className="font-semibold text-[#2563EB] underline" href="https://sancharsaathi.gov.in/sfc" target="_blank" rel="noopener noreferrer">sancharsaathi.gov.in/sfc</a>.</li>
-                      <li><span className="mr-2 font-bold text-[#1D4ED8]">Step 2:</span>Choose the communication type (Call, SMS, or WhatsApp) and pick the fraud category (e.g., Fake KYC, Job/Loan offer, Impersonation).</li>
-                      <li><span className="mr-2 font-bold text-[#1D4ED8]">Step 3:</span>Enter the sender number/header, date &amp; time (within the last 30 days), upload a screenshot if you have one, and verify via OTP to submit.</li>
-                    </ol>
-                    <a href="https://sancharsaathi.gov.in/sfc" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-700">
-                      Open Sanchar Saathi Chakshu <ExternalLink className="h-4 w-4" />
-                    </a>
-                  </>
-                ),
-              },
-              {
-                title: 'Quick Safety Checklist Before You Close the Page',
-                content: (
-                  <ul className="space-y-3 text-sm leading-6 text-slate-700">
-                    <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#0D9488]" />Never share an OTP, UPI PIN, or banking password.</li>
-                    <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#0D9488]" />Block the sender/number and take a screenshot before deleting anything.</li>
-                    <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#0D9488]" />If a card or bank account is still being used, call your bank first to freeze it, then call 1930.</li>
-                  </ul>
-                ),
-              },
-            ].map((tutorial, index) => {
-              const isOpen = openTutorial === index
-              return (
-                <article key={tutorial.title} className="overflow-hidden rounded-[14px] border border-[var(--border-subtle)] bg-white">
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={`tutorial-panel-${index}`}
-                    onClick={() => setOpenTutorial(isOpen ? null : index)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-bold text-[#0B1F3A] transition hover:bg-slate-50"
-                  >
-                    <span>{tutorial.title}</span>
-                    <ChevronDown className={`h-5 w-5 shrink-0 text-[#2563EB] transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
-                  </button>
-                  <div
-                    id={`tutorial-panel-${index}`}
-                    className={`tutorial-panel ${isOpen ? 'tutorial-panel-open' : ''}`}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="border-t border-slate-100 px-5 py-4">{tutorial.content}</div>
-                    </div>
-                  </div>
-                </article>
-              )
-            })}
-          </div>
-        </section>
 
       </main>
       {result && <ResultCard result={result} mode={mode} sourceText={sourceText} modal onClose={() => setResult(null)} />}

@@ -1,184 +1,309 @@
 import {
-  ArrowLeft, ArrowRight, BriefcaseBusiness, Globe2, Mail, MessageCircle,
-  QrCode, Shield, ShieldAlert, Smartphone, Wallet,
+  ArrowLeft, ArrowRight, BriefcaseBusiness, CheckCircle2, Globe2,
+  Mail, MessageCircle, QrCode, Shield, ShieldAlert, Smartphone, Wallet,
 } from 'lucide-react'
+import PrimaryNavigation from './PrimaryNavigation'
 
 const capabilities = [
   {
-    title: 'URL & Website Analysis',
-    description: 'Checks a submitted URL for configured warning patterns such as insecure transport, known shorteners, selected look-alike domains, and account-verification lures.',
+    title: 'URL & Website',
+    description: 'Checks URL text for selected warning patterns, including shorteners, insecure transport, and some look-alike domains.',
     icon: Globe2,
     accent: '#3568C8',
+    tint: '#EAF1FF',
   },
   {
-    title: 'Email Scam Detection',
-    description: 'Reviews sender, subject, and message text for selected urgency, credential, link, and sender-domain warning signs.',
+    title: 'Email',
+    description: 'Reviews sender, subject, and message text for configured urgency, credential, link, and sender-domain patterns.',
     icon: Mail,
     accent: '#8060B5',
+    tint: '#F1EBF8',
   },
   {
-    title: 'WhatsApp Message Analysis',
-    description: 'Checks pasted message text for patterns such as prize or investment claims, invite links, forwarding pressure, and possible impersonation.',
+    title: 'WhatsApp',
+    description: 'Checks pasted messages for selected invite-link, money-claim, forwarding, and impersonation patterns.',
     icon: MessageCircle,
     accent: '#27866F',
+    tint: '#E8F4EF',
   },
   {
-    title: 'Job & Internship Scam Detection',
-    description: 'Looks for selected signals including upfront fees, public email domains, unusually high pay claims, and messaging-app hiring patterns.',
+    title: 'Job & Internship',
+    description: 'Looks for fee requests, some public email domains, unrealistic pay claims, and messaging-app hiring patterns.',
     icon: BriefcaseBusiness,
     accent: '#C8793D',
+    tint: '#FAF0E7',
   },
   {
-    title: 'OTP & SMS Analysis',
-    description: 'Reviews message text for code-sharing requests, account-block or KYC pressure, and selected payment or shortened-link patterns.',
+    title: 'OTP & SMS',
+    description: 'Checks text for code-sharing requests and selected account-pressure, link, and payment terms.',
     icon: Smartphone,
     accent: '#3568C8',
+    tint: '#EAF1FF',
   },
   {
-    title: 'QR Code & Screenshot Analysis',
-    description: 'Decodes QR codes and extracts readable text from uploaded images so the content can be reviewed in the scanner.',
+    title: 'QR & Screenshot',
+    description: 'Decodes QR codes and extracts readable text from uploaded images for review in the scanner.',
     icon: QrCode,
     accent: '#27866F',
+    tint: '#E8F4EF',
   },
 ]
 
 const challenges = [
   {
-    title: 'Suspicious links and messages',
-    detail: 'Unexpected links and urgent messages can make it difficult to judge what is trustworthy.',
+    title: 'Suspicious links',
+    detail: 'Unexpected or look-alike URLs can lead to pages designed to collect sign-in or payment details.',
     icon: Globe2,
-    accent: '#3568C8',
+    accent: '#9BBEFF',
   },
   {
     title: 'Fake recruitment offers',
-    detail: 'Fraudulent job and internship offers may use fees, unrealistic promises, or misleading recruiter details.',
+    detail: 'Fraudulent job and internship pitches may ask for fees or promise unrealistic pay.',
     icon: BriefcaseBusiness,
-    accent: '#C8793D',
+    accent: '#E8AE7E',
   },
   {
     title: 'Impersonation',
-    detail: 'Scammers may pretend to represent a bank, company, service, or trusted organisation.',
+    detail: 'Messages may imitate a bank, company, service, or other familiar organisation.',
     icon: ShieldAlert,
-    accent: '#8060B5',
+    accent: '#C4A8EC',
   },
   {
     title: 'Requests for money or sensitive details',
-    detail: 'A message may pressure people to pay, share a one-time code, or disclose other sensitive information.',
+    detail: 'Pressure to pay or share a code can make a suspicious request harder to assess.',
     icon: Wallet,
-    accent: '#27866F',
+    accent: '#7DC8AE',
   },
 ]
 
-function SectionHeading({ eyebrow, title, children }) {
-  return (
-    <div className="mb-5">
-      {eyebrow && <p className="text-xs font-bold uppercase tracking-[.16em] text-[#00f3ff]">{eyebrow}</p>}
-      <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-100 md:text-2xl">{title}</h2>
-      {children && <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300">{children}</p>}
-    </div>
-  )
-}
+const steps = [
+  {
+    number: '01',
+    title: 'Submit the content',
+    detail: 'Enter a link, message, email, or offer—or scan an image containing a QR code or text.',
+    icon: Globe2,
+  },
+  {
+    number: '02',
+    title: 'Review warning signs',
+    detail: 'VerifyFirst checks available content against the scanner’s built-in patterns.',
+    icon: Shield,
+  },
+  {
+    number: '03',
+    title: 'Make an informed decision',
+    detail: 'Review the risk assessment and independently verify important claims before acting.',
+    icon: CheckCircle2,
+  },
+]
 
-export default function AboutPage({ onHome }) {
+export default function AboutPage({ onHome, onNavigate }) {
   return (
-    <div className="min-h-screen bg-[var(--bg-page)] text-slate-300">
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between px-4 lg:px-6">
-          <a href="/" onClick={(event) => { event.preventDefault(); onHome() }} className="text-base font-bold tracking-tight text-[#101D3A]">
-            Verify<span className="text-[#2457D6]">First</span>
-          </a>
-          <button
-            type="button"
-            onClick={onHome}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-[#101D3A] shadow-sm transition hover:bg-slate-50"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to homepage
-          </button>
+    <div className="about-page min-h-screen bg-[#F4F6FA] text-[#1F2937]">
+      <header className="sticky top-0 z-30 border-b border-[#1F2D40] bg-[#080F1D]">
+        <div className="mx-auto max-w-[1160px] px-4 lg:px-6">
+          <div className="grid min-h-16 grid-cols-[1fr_auto] items-center gap-3 py-2 md:grid-cols-[1fr_auto_1fr]">
+            <a href="/" onClick={(event) => { event.preventDefault(); onHome() }} className="text-base font-bold tracking-tight text-white">
+              Verify<span className="text-[#65E3D0]">First</span>
+            </a>
+            <nav className="hidden md:block" aria-label="Main navigation">
+              <PrimaryNavigation activePage="about" onNavigate={onNavigate} />
+            </nav>
+            <button
+              type="button"
+              onClick={onHome}
+              className="inline-flex items-center justify-self-end gap-2 rounded-lg border border-[#26364A] px-3 py-2 text-sm font-semibold text-slate-200 transition-colors hover:bg-[#142438] hover:text-white"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to homepage
+            </button>
+          </div>
+          <nav className="pb-3 md:hidden" aria-label="Mobile navigation">
+            <PrimaryNavigation activePage="about" onNavigate={onNavigate} mobile />
+          </nav>
         </div>
       </header>
 
-      <main className="about-cyber-section relative isolate overflow-hidden px-4 py-8 lg:px-6">
-        <div className="about-cyber-motion" aria-hidden="true">
-          <div className="about-cyber-grid" />
-          <div className="about-cyber-orb about-cyber-orb-cyan" />
-          <div className="about-cyber-orb about-cyber-orb-green" />
-        </div>
-        <div className="relative z-[1] mx-auto max-w-[1160px]">
-        <section className="about-glass-panel rounded-[18px] px-5 py-9 md:px-10 md:py-12">
-          <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-[.16em] text-[#00f3ff]">
-            <Shield className="h-4 w-4" />
-            Digital safety, made clearer
+      <main>
+        <section className="px-4 pb-8 pt-5 md:pb-12 md:pt-8">
+          <div className="about-hero relative mx-auto grid max-w-[1160px] overflow-hidden rounded-[24px] shadow-[0_20px_50px_-28px_rgba(16,29,58,0.65)] md:min-h-[390px] md:grid-cols-[1.08fr_.92fr]">
+            <div className="about-network" aria-hidden="true">
+              <svg viewBox="0 0 1160 390" preserveAspectRatio="xMidYMid slice">
+                <path d="M75 82L214 138L338 64L492 126L628 67L788 138L946 73L1082 127M128 294L255 226L412 309L552 230L708 306L858 224L1033 294M214 138L255 226M338 64L412 309M492 126L552 230M628 67L708 306M788 138L858 224M946 73L1033 294" />
+                <circle cx="75" cy="82" r="3" /><circle cx="214" cy="138" r="3" />
+                <circle cx="338" cy="64" r="3" /><circle cx="492" cy="126" r="3" />
+                <circle cx="628" cy="67" r="3" /><circle cx="788" cy="138" r="3" />
+                <circle cx="946" cy="73" r="3" /><circle cx="1082" cy="127" r="3" />
+                <circle cx="128" cy="294" r="3" /><circle cx="255" cy="226" r="3" />
+                <circle cx="412" cy="309" r="3" /><circle cx="552" cy="230" r="3" />
+                <circle cx="708" cy="306" r="3" /><circle cx="858" cy="224" r="3" />
+                <circle cx="1033" cy="294" r="3" />
+              </svg>
+            </div>
+            <div className="about-particles" aria-hidden="true">
+              <span /><span /><span /><span /><span /><span /><span /><span /><span />
+            </div>
+            <div className="about-waves" aria-hidden="true">
+              <svg viewBox="0 0 1160 390" preserveAspectRatio="none">
+                <path className="about-wave about-wave-one" d="M-30 300C140 256 216 329 370 292S600 240 754 284s250 56 436-6v132H-30z" />
+                <path className="about-wave about-wave-two" d="M-30 333c163-46 240 25 391-4s230-56 382-12 251 47 447-12v123H-30z" />
+              </svg>
+            </div>
+            <div className="about-hero-content relative z-10 flex flex-col justify-center px-6 py-10 md:px-12 md:py-14">
+              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.2em] text-[#9FE0CD]">
+                <Shield className="h-4 w-4" />
+                Digital safety, made clearer
+              </p>
+              <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl" style={{ letterSpacing: '-0.035em' }}>
+                About VerifyFirst
+              </h1>
+              <p className="mt-3 text-xl font-semibold text-[#A7DCD1]">Think Before You Trust.</p>
+              <p className="mt-5 max-w-xl text-base leading-7 text-slate-200">
+                VerifyFirst helps people review suspicious links, messages, emails, and job or internship offers by highlighting potential warning signs.
+              </p>
+            </div>
+            <div className="about-hero-art relative z-10 hidden min-h-[330px] items-center justify-center md:flex" aria-hidden="true">
+              <svg viewBox="0 0 360 330" className="h-[300px] w-full max-w-[360px]">
+                <circle cx="180" cy="164" r="128" fill="none" stroke="#A7DCD1" strokeOpacity=".16" strokeWidth="1" strokeDasharray="3 8" />
+                <circle cx="180" cy="164" r="98" fill="none" stroke="#A7DCD1" strokeOpacity=".2" strokeWidth="1" />
+                <path d="M180 54L251 81V139C251 188 221 225 180 250C139 225 109 188 109 139V81L180 54Z" fill="#132B46" stroke="#8ED7C2" strokeWidth="2" />
+                <path d="M180 72L233 92V139C233 178 211 208 180 229C149 208 127 178 127 139V92L180 72Z" fill="#183B59" stroke="#4E9D8F" strokeOpacity=".8" />
+                <path d="M154 144L173 163L210 121" fill="none" stroke="#B6E9D8" strokeLinecap="round" strokeLinejoin="round" strokeWidth="7" />
+                <path d="M111 111L75 88M248 111L284 88M112 202L76 225M248 202L284 225" stroke="#78BDAE" strokeOpacity=".65" strokeWidth="1.5" />
+                <circle cx="69" cy="84" r="7" fill="#101D3A" stroke="#9BD9C7" strokeWidth="2" />
+                <circle cx="290" cy="84" r="7" fill="#101D3A" stroke="#9BD9C7" strokeWidth="2" />
+                <circle cx="69" cy="229" r="7" fill="#101D3A" stroke="#9BD9C7" strokeWidth="2" />
+                <circle cx="290" cy="229" r="7" fill="#101D3A" stroke="#9BD9C7" strokeWidth="2" />
+                <circle cx="180" cy="164" r="151" fill="none" stroke="#A7DCD1" strokeOpacity=".12" strokeWidth="1" />
+              </svg>
+            </div>
+            <div className="pointer-events-none absolute -right-24 -top-32 h-72 w-72 rounded-full border border-white/10 md:hidden" />
           </div>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-white md:text-4xl">About VerifyFirst</h1>
-          <p className="mt-2 text-lg font-semibold text-[#00ff88]">Think Before You Trust.</p>
-          <p className="mt-4 max-w-3xl text-base leading-7 text-slate-300">
-            VerifyFirst is a digital safety platform designed to help users identify suspicious links, messages, emails and fraudulent job or internship opportunities.
-          </p>
         </section>
 
-        <section className="about-glass-panel mt-9 rounded-2xl p-5 md:p-7">
-          <SectionHeading eyebrow="Why we’re here" title="Our Mission" />
-          <p className="max-w-4xl text-base leading-7 text-slate-300">
-            Our mission is to make digital spaces safer by helping people recognise potential scams, understand warning signs and make more informed decisions before trusting unknown links or offers.
-          </p>
-        </section>
-
-        <section className="mt-10">
-          <SectionHeading eyebrow="Scanner capabilities" title="What We Do">
-            Each scanner applies its implemented rules to the content provided. Results are signals to consider, not a guarantee or independent verification.
-          </SectionHeading>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {capabilities.map(({ title, description, icon: Icon, accent }) => (
-              <article key={title} className="about-glass-card rounded-2xl p-5">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ backgroundColor: 'rgba(0, 243, 255, 0.10)', color: '#00f3ff' }}>
-                  <Icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 text-base font-bold leading-6 text-slate-100">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-300">{description}</p>
-              </article>
-            ))}
+        <section className="mx-auto grid max-w-[1160px] gap-5 px-4 py-10 md:grid-cols-[.72fr_1.28fr] md:gap-12 md:px-6 md:py-16">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-[#087F70]">Why we’re here</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#101D3A] md:text-4xl">Our Mission</h2>
+          </div>
+          <div className="border-l-2 border-[#A7DCD1] pl-5 md:pl-8">
+            <ShieldAlert className="mb-4 h-6 w-6 text-[#087F70]" />
+            <p className="max-w-3xl text-lg leading-8 text-slate-700">
+              Our mission is to make digital spaces safer by helping people recognise potential scams, understand warning signs and make more informed decisions before trusting unknown links or offers.
+            </p>
           </div>
         </section>
 
-        <section className="mt-10">
-          <SectionHeading eyebrow="The challenge" title="Why VerifyFirst?">
-            Digital scams can combine familiar names, urgent messages, and requests that are hard to assess at a glance. VerifyFirst aims to make potential warning signs easier to notice before you act.
-          </SectionHeading>
-          <div className="grid gap-3 sm:grid-cols-2">
+        <section className="bg-white px-4 py-12 md:py-16">
+          <div className="mx-auto max-w-[1160px] md:px-2">
+            <div className="mb-7 flex flex-col justify-between gap-3 md:mb-9 md:flex-row md:items-end">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[.18em] text-[#3568C8]">The scanner</p>
+                <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#101D3A] md:text-4xl">What We Do</h2>
+              </div>
+              <p className="max-w-xl text-sm leading-6 text-slate-600">
+                Six ways to review suspicious content, using the warning patterns available in each scanner.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {capabilities.map(({ title, description, icon: Icon, accent, tint }) => (
+                <article key={title} className="group flex min-h-[210px] flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_18px_-12px_rgba(16,29,58,0.35)] transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-[0_14px_30px_-18px_rgba(16,29,58,0.32)]">
+                  <div className="flex items-start justify-between">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ backgroundColor: tint, color: accent }}>
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="mt-1 h-1 w-8 rounded-full" style={{ backgroundColor: accent }} />
+                  </div>
+                  <h3 className="mt-5 text-base font-bold leading-6 text-[#101D3A]">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto grid max-w-[1160px] gap-8 px-4 py-12 md:grid-cols-2 md:items-stretch md:gap-12 md:px-6 md:py-16">
+          <div className="flex flex-col justify-center rounded-[22px] bg-[#101D3A] p-6 text-white md:p-9">
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-[#9FE0CD]">The problem</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">Why VerifyFirst?</h2>
+            <p className="mt-4 max-w-lg text-sm leading-6 text-slate-300">
+              Suspicious requests often borrow familiar names, create urgency, or ask for money and sensitive details. VerifyFirst aims to make the warning signs easier to review before you respond.
+            </p>
+            <div className="mt-7 flex items-center gap-3 border-t border-white/15 pt-5 text-sm font-medium text-[#D1FAE5]">
+              <Shield className="h-5 w-5 shrink-0" />
+              Pause, review the signals, then verify independently.
+            </div>
+          </div>
+          <div className="grid content-center gap-2">
             {challenges.map(({ title, detail, icon: Icon, accent }) => (
-              <article key={title} className="about-glass-card flex gap-3 rounded-xl p-4">
-                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#00ff88]" />
+              <article key={title} className="flex gap-4 rounded-xl px-2 py-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
+                  <Icon className="h-5 w-5" style={{ color: accent }} />
+                </span>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-100">{title}</h3>
-                  <p className="mt-1 text-sm leading-5 text-slate-300">{detail}</p>
+                  <h3 className="text-sm font-bold text-[#101D3A]">{title}</h3>
+                  <p className="mt-1 text-sm leading-5 text-slate-600">{detail}</p>
                 </div>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="about-glass-panel mt-10 rounded-2xl p-5 md:p-7">
-          <SectionHeading eyebrow="Our principles" title="Our Approach" />
-          <p className="max-w-4xl text-sm leading-6 text-slate-300 md:text-base">
-            VerifyFirst examines available warning signs in the submitted text, sender details, or URL and provides a risk assessment to help people make informed decisions. The assessment is indicative—not a definitive finding—and should not replace independent verification through an organisation’s official channels.
-          </p>
+        <section className="bg-[#EDF2F8] px-4 py-12 md:py-16">
+          <div className="mx-auto max-w-[1160px] md:px-2">
+            <div className="mb-8 text-center">
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-[#3568C8]">A straightforward process</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#101D3A] md:text-4xl">How It Works</h2>
+            </div>
+            <div className="relative">
+              <div className="absolute left-[16%] right-[16%] top-7 hidden h-px bg-[#C7D5E8] md:block" aria-hidden="true" />
+              <ol className="relative grid gap-4 md:grid-cols-3 md:gap-6">
+                {steps.map(({ number, title, detail, icon: Icon }) => (
+                  <li key={number} className="relative rounded-2xl border border-slate-200 bg-white p-5 md:min-h-[205px] md:p-6">
+                    <div className="flex items-center gap-3">
+                      <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D8E3F4] bg-white text-[#2457D6] shadow-sm">
+                        <Icon className="h-6 w-6" />
+                      </span>
+                      <span className="text-xs font-bold tracking-[.14em] text-[#087F70]">STEP {number}</span>
+                    </div>
+                    <h3 className="mt-5 text-base font-bold text-[#101D3A]">{title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">{detail}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
         </section>
 
-        <section className="about-glass-panel mt-10 rounded-[18px] px-5 py-8 text-center md:px-10 md:py-10">
-          <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">Stay Alert. Stay Informed. Stay Safe.</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-slate-300">
-            Review suspicious links and messages, then verify important claims independently.
-          </p>
-          <button
-            type="button"
-            onClick={onHome}
-            className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#2457D6] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1D46B8]"
-          >
-            Start Scanning <ArrowRight className="h-4 w-4" />
-          </button>
+        <section className="mx-auto grid max-w-[1160px] gap-4 px-4 py-12 md:grid-cols-[auto_1fr] md:items-center md:gap-6 md:px-6 md:py-16">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E8F4EF] text-[#087F70]">
+            <Shield className="h-7 w-7" />
+          </span>
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-[#087F70]">Our principles</p>
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#101D3A]">Our Approach</h2>
+            <p className="mt-2 max-w-4xl text-sm leading-6 text-slate-600 md:text-base">
+              VerifyFirst highlights potential warning signs in submitted content and provides an indicative risk assessment. It is a guide for making informed decisions—not a definitive finding—and should be combined with independent verification through official channels.
+            </p>
+          </div>
         </section>
-        </div>
+
+        <section className="px-4 pb-10 md:pb-14">
+          <div className="mx-auto max-w-[1160px] overflow-hidden rounded-[24px] bg-gradient-to-r from-[#101D3A] to-[#173B56] px-6 py-10 text-center shadow-[0_18px_40px_-24px_rgba(16,29,58,0.65)] md:px-10 md:py-14">
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-[#9FE0CD]">Verify with care</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white md:text-4xl">Think Before You Trust.</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-slate-300 md:text-base">
+              Take a moment to verify before you click, respond or share information.
+            </p>
+            <button
+              type="button"
+              onClick={onHome}
+              className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#2457D6] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#1D46B8]"
+            >
+              Start Scanning <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+        </section>
       </main>
     </div>
   )
