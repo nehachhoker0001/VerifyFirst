@@ -10,10 +10,10 @@ import jsQR from 'jsqr'
 import { recognize } from 'tesseract.js'
 
 const modes = [
-  { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#3568C8', textColor: '#244887', buttonColor: '#3568C8', tabColor: '#DCE8FA', border: '#A9BFE5', active: '#3568C8', hover: '#244887', focusRing: 'rgba(53, 104, 200, 0.22)', placeholder: 'https://suspicious-example.com/login' },
-  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#8060B5', textColor: '#563C7C', buttonColor: '#8060B5', tabColor: '#E9DFF5', border: '#B9A5D1', active: '#8060B5', hover: '#563C7C', focusRing: 'rgba(128, 96, 181, 0.22)', placeholder: 'Paste the email body here…' },
-  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#27866F', textColor: '#164A3E', buttonColor: '#216F5C', tabColor: '#D9EFE6', border: '#9BC7B6', active: '#27866F', hover: '#164A3E', focusRing: 'rgba(39, 134, 111, 0.22)', placeholder: 'Paste forwarded message or invite text…' },
-  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#C8793D', textColor: '#78411D', buttonColor: '#A85E2D', tabColor: '#F7E2D2', border: '#D8AE8C', active: '#C8793D', hover: '#78411D', focusRing: 'rgba(200, 121, 61, 0.24)', placeholder: 'Paste recruiter message or job offer…' },
+  { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#3568C8', textColor: '#244887', tabColor: '#DCE8FA', border: '#A9BFE5', active: '#3568C8', focusRing: 'rgba(53, 104, 200, 0.22)', placeholder: 'https://suspicious-example.com/login' },
+  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#8060B5', textColor: '#563C7C', tabColor: '#E9DFF5', border: '#B9A5D1', active: '#8060B5', focusRing: 'rgba(128, 96, 181, 0.22)', placeholder: 'Paste the email body here…' },
+  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#27866F', textColor: '#164A3E', tabColor: '#D9EFE6', border: '#9BC7B6', active: '#27866F', focusRing: 'rgba(39, 134, 111, 0.22)', placeholder: 'Paste forwarded message or invite text…' },
+  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#C8793D', textColor: '#78411D', tabColor: '#F7E2D2', border: '#D8AE8C', active: '#C8793D', focusRing: 'rgba(200, 121, 61, 0.24)', placeholder: 'Paste recruiter message or job offer…' },
   { id: 'otp', label: 'OTP & SMS', icon: Smartphone, accent: '#2457D6', tabColor: '#EAF2FF', border: '#C9D8FA', active: '#C8D8FF', placeholder: 'Paste the incoming SMS text…' },
 ]
 
@@ -474,21 +474,20 @@ export default function App() {
               </div>
               <div className="-mt-2 mb-5 h-1 w-12 rounded-full" style={{ backgroundColor: activeMode.accent }} />
 
-              <div className="mb-4">
-                <h3 className="mb-1 text-sm font-bold text-[#101D3A]">Try a Sample</h3>
-                <label htmlFor="demo-example" className="mb-1.5 block text-xs font-medium text-slate-600">Choose a demo example</label>
+              <div className="mb-3 flex justify-end">
                 <select
                   id="demo-example"
+                  aria-label="Try a sample"
                   value={selectedSample}
                   onChange={(event) => {
                     const sample = availableSamples.find((item) => item.id === event.target.value)
                     if (sample) applySample(sample)
                     else setSelectedSample('')
                   }}
-                  className="category-input w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-[#1F2937]"
+                  className="category-input ml-auto w-56 max-w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-600 shadow-sm"
                   style={{ '--category-accent': activeMode.accent, '--category-focus-ring': activeMode.focusRing || 'rgba(36, 87, 214, 0.15)' }}
                 >
-                  <option value="">Select an example...</option>
+                  <option value="">Try a sample...</option>
                   {availableSamples.map((sample) => (
                     <option key={sample.id} value={sample.id}>{sample.name}</option>
                   ))}
@@ -498,7 +497,7 @@ export default function App() {
               <div className="space-y-4">
                 {mode === 'url' && (
                   <div>
-                    <label htmlFor="suspicious-url" className="mb-2 block text-sm font-semibold uppercase tracking-wider text-[#101D3A]">Suspicious URL or domain</label>
+                    <label htmlFor="suspicious-url" className="mb-2 block text-base font-bold uppercase tracking-wider text-[#101D3A]">Suspicious URL or domain</label>
                     <div className="relative" style={{ '--category-accent': activeMode.accent, '--category-focus-ring': activeMode.focusRing }}>
                       <input
                         id="suspicious-url"
@@ -508,7 +507,7 @@ export default function App() {
                           setPasteFeedback(null)
                         }}
                         placeholder={activeMode.placeholder}
-                        className="category-input w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-12 text-base text-[#1F2937] placeholder:text-slate-500"
+                        className="category-input w-full rounded-xl border border-slate-300 bg-white px-4 py-4 pr-14 text-lg text-[#1F2937] placeholder:text-slate-500 shadow-sm"
                       />
                       <button
                         type="button"
@@ -559,10 +558,7 @@ export default function App() {
 
               <button onClick={analyze} disabled={loading}
                 className="category-primary mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-xl text-base font-bold text-white shadow-lg transition disabled:cursor-not-allowed disabled:opacity-60"
-                style={{
-                  '--category-primary': activeMode.buttonColor || activeMode.accent,
-                  '--category-hover': activeMode.hover || '#1D46B8',
-                }}>
+              >
                 {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Analyzing signals…</> : <>Analyze Risk <ArrowRight className="h-4 w-4" /></>}
               </button>
               <p id="about" className="mt-3 flex scroll-mt-24 items-center justify-center gap-1.5 text-center text-xs leading-5 text-slate-500">
