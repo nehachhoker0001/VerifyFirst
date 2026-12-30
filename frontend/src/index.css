@@ -82,6 +82,30 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
   line-height: 1.2;
   text-align: center;
 }
+.category-input {
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.category-input:focus {
+  border-color: var(--category-accent, var(--blue-cta));
+  box-shadow: 0 0 0 3px var(--category-focus-ring, rgba(36, 87, 214, 0.15));
+  outline: none;
+}
+.category-action-button {
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.category-action-button:hover {
+  background-color: var(--category-focus-ring, rgba(36, 87, 214, 0.12));
+}
+.category-action-button:focus-visible {
+  outline-color: var(--category-accent, var(--blue-cta));
+}
+.category-primary {
+  background-color: var(--category-primary, var(--blue-cta));
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+.category-primary:hover:not(:disabled) {
+  background-color: var(--category-hover, #1D46B8);
+}
 .compact-report-body {
   display: grid;
   grid-template-columns: 1fr;

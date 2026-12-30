@@ -10,11 +10,11 @@ import jsQR from 'jsqr'
 import { recognize } from 'tesseract.js'
 
 const modes = [
-  { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#2457D6', tint: '#EAF1FF', border: '#C9D8FA', active: '#C8D8FF', placeholder: 'https://suspicious-example.com/login' },
-  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#6846A5', tint: '#F3EDFF', border: '#DFD1FA', active: '#D9C8F6', placeholder: 'Paste the email body here…' },
-  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#16784E', tint: '#E8F7EF', border: '#BFE6CF', active: '#BFE8CF', placeholder: 'Paste forwarded message or invite text…' },
-  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#9A4F24', tint: '#FFF0E5', border: '#F4D2B8', active: '#FFD6B8', placeholder: 'Paste recruiter message or job offer…' },
-  { id: 'otp', label: 'OTP & SMS', icon: Smartphone, accent: '#2457D6', tint: '#EAF2FF', border: '#C9D8FA', active: '#C8D8FF', placeholder: 'Paste the incoming SMS text…' },
+  { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#3568C8', tabColor: '#3568C8', border: 'rgba(53, 104, 200, 0.35)', active: '#2A54A0', hover: '#244887', focusRing: 'rgba(53, 104, 200, 0.18)', placeholder: 'https://suspicious-example.com/login' },
+  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#8060B5', tabColor: '#8060B5', border: 'rgba(128, 96, 181, 0.35)', active: '#674A91', hover: '#563C7C', focusRing: 'rgba(128, 96, 181, 0.18)', placeholder: 'Paste the email body here…' },
+  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#27866F', tabColor: '#216F5C', border: 'rgba(39, 134, 111, 0.35)', active: '#1B5C4D', hover: '#164A3E', focusRing: 'rgba(39, 134, 111, 0.18)', placeholder: 'Paste forwarded message or invite text…' },
+  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#C8793D', tabColor: '#A85E2D', border: 'rgba(200, 121, 61, 0.4)', active: '#925126', hover: '#78411D', focusRing: 'rgba(200, 121, 61, 0.2)', placeholder: 'Paste recruiter message or job offer…' },
+  { id: 'otp', label: 'OTP & SMS', icon: Smartphone, accent: '#2457D6', tabColor: '#EAF2FF', border: '#C9D8FA', active: '#C8D8FF', placeholder: 'Paste the incoming SMS text…' },
 ]
 
 const samples = [
@@ -48,12 +48,13 @@ const samples = [
 
 const emptyForm = { url: '', sender: '', subject: '', body: '' }
 
-function Field({ label, value, onChange, placeholder, multiline = false }) {
+function Field({ label, value, onChange, placeholder, multiline = false, accent, focusRing }) {
   const common = {
     value,
     onChange: (e) => onChange(e.target.value),
     placeholder,
-    className: 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-[#1F2937] placeholder:text-slate-400 focus:border-[#2457D6] focus:ring-2 focus:ring-[#2457D6]/15',
+    className: 'category-input w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-[#1F2937] placeholder:text-slate-400',
+    style: { '--category-accent': accent, '--category-focus-ring': focusRing },
   }
   return (
     <label className="block">
@@ -357,18 +358,18 @@ export default function App() {
         </div>
 
         <div className="verifyfirst-main-grid main-analysis-grid" style={{ gap: '24px', maxWidth: '1160px', margin: '0 auto' }}>
-          <section className="h-auto overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)]" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
+          <section className="h-auto overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)] transition-colors duration-200" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)', borderColor: activeMode.border }}>
             <div className="channel-tabs border-b border-[var(--border-subtle)]">
               {modes.map((item) => {
                 const Icon = item.icon
                 const active = mode === item.id
                 return (
                   <button key={item.id} onClick={() => switchMode(item.id)}
-                    className="flex min-w-0 items-center justify-center gap-2 rounded-[10px] border transition"
+                    className={`flex min-w-0 items-center justify-center gap-2 rounded-[10px] border transition duration-200 hover:brightness-95 ${item.id === 'otp' ? '' : 'shadow-sm'}`}
                     style={
                       active
-                        ? { backgroundColor: item.active, borderColor: item.active, color: item.accent, fontSize: '12.5px', padding: '8px 10px', lineHeight: '1.2', textAlign: 'center' }
-                        : { backgroundColor: item.tint, borderColor: item.border, color: item.accent, fontSize: '12.5px', padding: '8px 10px', lineHeight: '1.2', textAlign: 'center' }
+                        ? { backgroundColor: item.active, borderColor: item.active, color: item.id === 'otp' ? item.accent : '#FFFFFF', boxShadow: item.id === 'otp' ? undefined : '0 3px 8px rgba(16, 29, 58, 0.16)', fontSize: '12.5px', padding: '8px 10px', lineHeight: '1.2', textAlign: 'center' }
+                        : { backgroundColor: item.tabColor, borderColor: item.border, color: item.id === 'otp' ? item.accent : '#FFFFFF', fontSize: '12.5px', padding: '8px 10px', lineHeight: '1.2', textAlign: 'center' }
                     }
                   >
                     <Icon className="h-4 w-4" /> {item.label}
@@ -422,12 +423,21 @@ export default function App() {
             <div className="p-5 md:p-6">
               <div className="mb-5 flex items-center gap-2">
                 {(() => { const Icon = activeMode.icon; return <Icon className="h-5 w-5" style={{ color: activeMode.accent }} /> })()}
-                <h2 className="text-lg font-semibold text-[#101D3A]">{activeMode.label} Analyzer</h2>
+                <h2 className="text-lg font-semibold" style={{ color: activeMode.accent }}>{activeMode.label} Analyzer</h2>
               </div>
+              <div className="-mt-2 mb-5 h-1 w-12 rounded-full" style={{ backgroundColor: activeMode.accent }} />
 
               <div className="mb-4 flex flex-wrap gap-2">
                 {samples.map((sample) => (
-                  <button key={sample.name} onClick={() => applySample(sample)} className="rounded-full border border-transparent bg-[var(--tint-blue)] px-3 py-2 text-sm font-medium text-[var(--navy-primary)] transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-[var(--blue-cta)]">
+                  <button
+                    key={sample.name}
+                    onClick={() => applySample(sample)}
+                    className="rounded-full border px-3 py-2 text-sm font-medium text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:brightness-90"
+                    style={{
+                      backgroundColor: activeMode.id === 'otp' ? activeMode.accent : activeMode.tabColor,
+                      borderColor: activeMode.id === 'otp' ? activeMode.accent : activeMode.tabColor,
+                    }}
+                  >
                     {sample.name}
                   </button>
                 ))}
@@ -437,7 +447,7 @@ export default function App() {
                 {mode === 'url' && (
                   <div>
                     <label htmlFor="suspicious-url" className="mb-2 block text-sm font-semibold uppercase tracking-wider text-[#101D3A]/70">Suspicious URL or domain</label>
-                    <div className="relative">
+                    <div className="relative" style={{ '--category-accent': activeMode.accent, '--category-focus-ring': activeMode.focusRing }}>
                       <input
                         id="suspicious-url"
                         value={form.url}
@@ -446,14 +456,15 @@ export default function App() {
                           setPasteFeedback(null)
                         }}
                         placeholder={activeMode.placeholder}
-                        className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 pr-12 text-base text-[#1F2937] placeholder:text-slate-400 focus:border-[#2457D6] focus:ring-2 focus:ring-[#2457D6]/15"
+                        className="category-input w-full rounded-xl border border-slate-200 bg-white px-4 py-3 pr-12 text-base text-[#1F2937] placeholder:text-slate-400"
                       />
                       <button
                         type="button"
                         onClick={pasteUrl}
                         aria-label="Paste URL from clipboard"
                         title="Paste from clipboard"
-                        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-[#2457D6] transition hover:bg-blue-50 hover:text-[#1D46B8] focus:outline-none focus:ring-2 focus:ring-[#2457D6]/30"
+                        className="category-action-button absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2"
+                        style={{ color: activeMode.accent }}
                       >
                         <ClipboardPaste className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -471,10 +482,10 @@ export default function App() {
                 {mode === 'email' && (
                   <>
                     <div className="grid gap-4 md:grid-cols-2">
-                      <Field label="Sender address" value={form.sender} onChange={(v) => update('sender', v)} placeholder="security@example.com" />
-                      <Field label="Subject" value={form.subject} onChange={(v) => update('subject', v)} placeholder="Account notice" />
+                      <Field label="Sender address" value={form.sender} onChange={(v) => update('sender', v)} placeholder="security@example.com" accent={activeMode.accent} focusRing={activeMode.focusRing} />
+                      <Field label="Subject" value={form.subject} onChange={(v) => update('subject', v)} placeholder="Account notice" accent={activeMode.accent} focusRing={activeMode.focusRing} />
                     </div>
-                    <Field label="Email body" value={form.body} onChange={(v) => update('body', v)} placeholder={activeMode.placeholder} multiline />
+                    <Field label="Email body" value={form.body} onChange={(v) => update('body', v)} placeholder={activeMode.placeholder} multiline accent={activeMode.accent} focusRing={activeMode.focusRing} />
                   </>
                 )}
                 {dialToast && (
@@ -485,17 +496,21 @@ export default function App() {
                 {(mode === 'whatsapp' || mode === 'job' || mode === 'otp') && (
                   mode === 'job'
                     ? <>
-                        <Field label="Recruiter sender / email" value={form.sender} onChange={(v) => update('sender', v)} placeholder="recruiter@company-domain.com" />
-                        <Field label="Message or offer" value={form.body} onChange={(v) => update('body', v)} placeholder={activeMode.placeholder} multiline />
+                        <Field label="Recruiter sender / email" value={form.sender} onChange={(v) => update('sender', v)} placeholder="recruiter@company-domain.com" accent={activeMode.accent} focusRing={activeMode.focusRing} />
+                        <Field label="Message or offer" value={form.body} onChange={(v) => update('body', v)} placeholder={activeMode.placeholder} multiline accent={activeMode.accent} focusRing={activeMode.focusRing} />
                       </>
-                    : <Field label={mode === 'otp' ? 'Incoming SMS' : 'Message or invite'} value={form.body} onChange={(v) => update('body', v)} placeholder={activeMode.placeholder} multiline />
+                    : <Field label={mode === 'otp' ? 'Incoming SMS' : 'Message or invite'} value={form.body} onChange={(v) => update('body', v)} placeholder={activeMode.placeholder} multiline accent={activeMode.accent} focusRing={activeMode.focusRing || 'rgba(36, 87, 214, 0.15)'} />
                 )}
               </div>
 
               {error && <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#B91C1C]">{error}</div>}
 
               <button onClick={analyze} disabled={loading}
-                className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-[var(--blue-cta)] text-base font-bold text-white shadow-lg shadow-blue-700/10 transition hover:bg-[#1D46B8] disabled:cursor-not-allowed disabled:opacity-60">
+                className="category-primary mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-xl text-base font-bold text-white shadow-lg transition disabled:cursor-not-allowed disabled:opacity-60"
+                style={{
+                  '--category-primary': activeMode.id === 'otp' ? activeMode.accent : activeMode.tabColor,
+                  '--category-hover': activeMode.hover || '#1D46B8',
+                }}>
                 {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Analyzing signals…</> : <>Analyze Risk <ArrowRight className="h-4 w-4" /></>}
               </button>
               <p id="about" className="mt-3 flex scroll-mt-24 items-center justify-center gap-1.5 text-center text-xs leading-5 text-slate-500">
