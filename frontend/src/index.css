@@ -331,6 +331,82 @@ button, a {
   animation-delay: -12s;
   animation-duration: 36s;
 }
+.about-page .about-globe-rotation {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: about-globe-spin 72s linear infinite;
+}
+.about-page .about-globe-orbit {
+  stroke-dasharray: 2 7;
+  animation: about-orbit-flow 24s linear infinite;
+}
+.about-page .about-globe-satellite {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: about-satellite-glow 5s ease-in-out infinite alternate;
+}
+.about-page .about-feature-card::before,
+.about-page .about-feature-card::after {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-color: rgba(125, 211, 252, 0.4);
+  content: "";
+  opacity: 0.52;
+  pointer-events: none;
+  transition: opacity 300ms ease, border-color 300ms ease;
+}
+.about-page .about-feature-card::before {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+  border-style: solid;
+  border-top-left-radius: 16px;
+}
+.about-page .about-feature-card::after {
+  right: 0;
+  bottom: 0;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+  border-style: solid;
+  border-bottom-right-radius: 16px;
+}
+.about-page .about-feature-card:hover::before,
+.about-page .about-feature-card:hover::after {
+  border-color: rgba(125, 211, 252, 0.78);
+  opacity: 1;
+}
+.about-page .about-timeline-track {
+  position: absolute;
+  z-index: 1;
+  top: 48px;
+  bottom: 48px;
+  left: 48px;
+  width: 2px;
+  overflow: hidden;
+  background: linear-gradient(to bottom, transparent, rgba(56, 189, 248, 0.38) 8%, rgba(45, 212, 191, 0.38) 92%, transparent);
+  pointer-events: none;
+}
+.about-page .about-timeline-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background: linear-gradient(to bottom, transparent, rgba(125, 211, 252, 0.9), transparent);
+  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.42));
+  animation: about-timeline-vertical 5.5s ease-in-out infinite alternate;
+}
+.about-page .about-timeline-observed .about-timeline-step {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 520ms ease, transform 520ms ease, background-color 300ms ease, border-color 300ms ease;
+}
+.about-page .about-timeline-observed .about-timeline-step.is-visible {
+  opacity: 1;
+  transform: none;
+}
 @keyframes about-glow-drift {
   from { transform: translate3d(-2%, -1.5%, 0) scale(0.98); opacity: 0.62; }
   to { transform: translate3d(2%, 1.5%, 0) scale(1.03); opacity: 0.96; }
@@ -350,6 +426,42 @@ button, a {
 @keyframes about-network-travel {
   to { stroke-dashoffset: -1200; }
 }
+@keyframes about-globe-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes about-orbit-flow {
+  to { stroke-dashoffset: -72; }
+}
+@keyframes about-satellite-glow {
+  from { opacity: 0.48; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+@keyframes about-timeline-vertical {
+  from { transform: translateY(0); }
+  to { transform: translateY(230%); }
+}
+@keyframes about-timeline-horizontal {
+  from { transform: translateX(0); }
+  to { transform: translateX(260%); }
+}
+@media (min-width: 768px) {
+  .about-page .about-timeline-track {
+    top: 51px;
+    right: calc(16.6667% - 8px);
+    bottom: auto;
+    left: calc(16.6667% - 8px);
+    width: auto;
+    height: 2px;
+    background: linear-gradient(to right, transparent, rgba(56, 189, 248, 0.38) 8%, rgba(45, 212, 191, 0.38) 92%, transparent);
+  }
+  .about-page .about-timeline-beam {
+    top: 0;
+    width: 28%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(125, 211, 252, 0.9), transparent);
+    animation-name: about-timeline-horizontal;
+  }
+}
 @media (max-width: 640px) {
   .about-page .about-particle:nth-child(n+7) { display: none; }
 }
@@ -358,7 +470,17 @@ button, a {
   .about-page .about-network circle,
   .about-page .about-network .about-network-flow,
   .about-page .about-particle,
-  .about-page .about-wave {
+  .about-page .about-wave,
+  .about-page .about-globe-rotation,
+  .about-page .about-globe-orbit,
+  .about-page .about-globe-satellite,
+  .about-page .about-timeline-beam {
     animation: none;
+  }
+  .about-page .about-timeline-observed .about-timeline-step,
+  .about-page .about-timeline-observed .about-timeline-step.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

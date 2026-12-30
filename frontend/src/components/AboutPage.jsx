@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import {
   ArrowLeft, ArrowRight, BriefcaseBusiness, CheckCircle2, Compass, Globe2,
   Layers, Mail, MessageCircle, QrCode, Route, Shield, ShieldAlert,
@@ -91,6 +92,32 @@ const steps = [
 const networkPath = 'M75 82L214 138L338 64L492 126L628 67L788 138L946 73L1082 127M128 294L255 226L412 309L552 230L708 306L858 224L1033 294M214 138L255 226M338 64L412 309M492 126L552 230M628 67L708 306M788 138L858 224M946 73L1033 294M40 488L186 414L330 522L482 438L632 542L785 452L940 526L1110 420M186 414L255 226M330 522L412 309M482 438L552 230M632 542L708 306M785 452L858 224M940 526L1033 294M80 782L242 684L390 796L544 694L702 806L856 702L1025 792L1135 688M242 684L330 522M390 796L482 438M544 694L632 542M702 806L785 452M856 702L940 526M1025 792L1110 420'
 
 export default function AboutPage({ onHome, onNavigate }) {
+  const timelineRef = useRef(null)
+
+  useEffect(() => {
+    const timeline = timelineRef.current
+    if (!timeline || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const stepsToReveal = [...timeline.querySelectorAll('.about-timeline-step')]
+    if (!stepsToReveal.length) return
+
+    timeline.classList.add('about-timeline-observed')
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.15 })
+
+    stepsToReveal.forEach((step) => observer.observe(step))
+    return () => {
+      observer.disconnect()
+      timeline.classList.remove('about-timeline-observed')
+    }
+  }, [])
+
   return (
     <div className="about-page min-h-screen text-white">
       <div className="about-wallpaper" aria-hidden="true">
@@ -168,19 +195,38 @@ export default function AboutPage({ onHome, onNavigate }) {
                 VerifyFirst helps people review suspicious links, messages, emails, and job or internship offers by highlighting potential warning signs.
               </p>
             </div>
-            <div className="about-hero-art relative z-10 hidden min-h-[330px] items-center justify-center md:flex" aria-hidden="true">
-              <svg viewBox="0 0 360 330" className="h-[300px] w-full max-w-[360px]">
-                <circle cx="180" cy="164" r="128" fill="none" stroke="#A7DCD1" strokeOpacity=".16" strokeWidth="1" strokeDasharray="3 8" />
-                <circle cx="180" cy="164" r="98" fill="none" stroke="#A7DCD1" strokeOpacity=".2" strokeWidth="1" />
-                <path d="M180 54L251 81V139C251 188 221 225 180 250C139 225 109 188 109 139V81L180 54Z" fill="#132B46" stroke="#8ED7C2" strokeWidth="2" />
-                <path d="M180 72L233 92V139C233 178 211 208 180 229C149 208 127 178 127 139V92L180 72Z" fill="#183B59" stroke="#4E9D8F" strokeOpacity=".8" />
-                <path d="M154 144L173 163L210 121" fill="none" stroke="#B6E9D8" strokeLinecap="round" strokeLinejoin="round" strokeWidth="7" />
-                <path d="M111 111L75 88M248 111L284 88M112 202L76 225M248 202L284 225" stroke="#78BDAE" strokeOpacity=".65" strokeWidth="1.5" />
-                <circle cx="69" cy="84" r="7" fill="#101D3A" stroke="#9BD9C7" strokeWidth="2" />
-                <circle cx="290" cy="84" r="7" fill="#101D3A" stroke="#9BD9C7" strokeWidth="2" />
-                <circle cx="69" cy="229" r="7" fill="#101D3A" stroke="#9BD9C7" strokeWidth="2" />
-                <circle cx="290" cy="229" r="7" fill="#101D3A" stroke="#9BD9C7" strokeWidth="2" />
-                <circle cx="180" cy="164" r="151" fill="none" stroke="#A7DCD1" strokeOpacity=".12" strokeWidth="1" />
+            <div className="about-hero-art relative z-10 flex min-h-[220px] items-center justify-center md:min-h-[330px]" aria-hidden="true">
+              <svg viewBox="0 0 360 330" className="h-[220px] w-full max-w-[320px] md:h-[300px] md:max-w-[360px]">
+                <defs>
+                  <radialGradient id="aboutGlobeFill" cx="30%" cy="25%" r="80%">
+                    <stop stopColor="#173D5D" />
+                    <stop offset="1" stopColor="#091A2D" />
+                  </radialGradient>
+                  <radialGradient id="aboutGlobeGlow">
+                    <stop stopColor="#37C8D0" stopOpacity=".17" />
+                    <stop offset="1" stopColor="#37C8D0" stopOpacity="0" />
+                  </radialGradient>
+                  <clipPath id="aboutGlobeClip">
+                    <circle cx="180" cy="158" r="99" />
+                  </clipPath>
+                </defs>
+                <circle cx="180" cy="158" r="145" fill="url(#aboutGlobeGlow)" />
+                <circle cx="180" cy="158" r="100" fill="url(#aboutGlobeFill)" stroke="#70D8D0" strokeOpacity=".75" strokeWidth="1.5" />
+                <g className="about-globe-rotation" clipPath="url(#aboutGlobeClip)" fill="none" stroke="#71C9D2" strokeOpacity=".56" strokeWidth="1">
+                  <ellipse cx="180" cy="158" rx="34" ry="99" />
+                  <ellipse cx="180" cy="158" rx="68" ry="99" />
+                  <ellipse cx="180" cy="158" rx="99" ry="34" />
+                  <ellipse cx="180" cy="158" rx="99" ry="68" />
+                  <path d="M85 130L125 109L163 133L206 103L255 126M93 185L134 166L174 188L221 164L269 181M125 109L134 166M163 133L174 188M206 103L221 164" />
+                  <circle cx="125" cy="109" r="3" fill="#8DE8DF" />
+                  <circle cx="163" cy="133" r="3" fill="#8DE8DF" />
+                  <circle cx="206" cy="103" r="3" fill="#8DE8DF" />
+                  <circle cx="134" cy="166" r="3" fill="#8DE8DF" />
+                  <circle cx="174" cy="188" r="3" fill="#8DE8DF" />
+                  <circle cx="221" cy="164" r="3" fill="#8DE8DF" />
+                </g>
+                <ellipse className="about-globe-orbit" cx="180" cy="158" rx="137" ry="40" transform="rotate(-18 180 158)" fill="none" stroke="#54B9D0" strokeOpacity=".52" strokeWidth="1.2" strokeDasharray="2 7" />
+                <circle className="about-globe-satellite" cx="310" cy="116" r="4" fill="#8DE8DF" />
               </svg>
             </div>
             <div className="pointer-events-none absolute -right-24 -top-32 h-72 w-72 rounded-full border border-white/10 md:hidden" />
@@ -223,17 +269,17 @@ export default function AboutPage({ onHome, onNavigate }) {
                 Six ways to review suspicious content, using the warning patterns available in each scanner.
               </p>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {capabilities.map(({ title, description, icon: Icon, accent }) => (
-                <article key={title} className="group flex min-h-[220px] flex-col rounded-2xl border border-sky-400/25 bg-[#111f33]/90 p-5 shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1 hover:bg-[#162842]">
+                <article key={title} className="about-feature-card group relative flex min-h-[250px] flex-col overflow-hidden rounded-2xl border border-sky-400/25 bg-[#111f33]/90 p-6 shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1 hover:border-sky-300/50 hover:bg-[#162842] hover:shadow-[0_0_26px_rgba(56,189,248,0.12)]">
                   <div className="flex items-start justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 text-sky-300">
-                      <Icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-105" aria-hidden="true" />
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-sky-400/25 bg-sky-400/10 text-sky-300">
+                      <Icon className="h-7 w-7 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3" aria-hidden="true" />
                     </span>
-                    <span className="mt-1 h-1 w-8 rounded-full" style={{ backgroundColor: accent }} aria-hidden="true" />
+                    <span className="mt-1 h-1 w-9 rounded-full" style={{ backgroundColor: accent }} aria-hidden="true" />
                   </div>
-                  <h3 className="mt-5 text-base font-bold leading-6 text-[#f8fafc]">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#cbd5e1]">{description}</p>
+                  <h3 className="mt-6 text-lg font-bold leading-6 text-[#f8fafc]">{title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-[#cbd5e1]">{description}</p>
                 </article>
               ))}
             </div>
@@ -278,16 +324,23 @@ export default function AboutPage({ onHome, onNavigate }) {
                 <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">How It Works</h2>
               </div>
             </div>
-            <div className="relative">
-              <div className="absolute left-[16%] right-[16%] top-7 hidden h-px bg-[#C7D5E8] md:block" aria-hidden="true" />
+            <div className="about-timeline relative" ref={timelineRef}>
+              <div className="about-timeline-track" aria-hidden="true">
+                <span className="about-timeline-beam" />
+              </div>
               <ol className="relative grid gap-4 md:grid-cols-3 md:gap-6">
                 {steps.map(({ number, title, detail, icon: Icon }) => (
-                  <li key={number} className="group relative rounded-2xl border border-sky-400/25 bg-[#111f33]/90 p-5 shadow-lg shadow-black/30 transition-all duration-300 hover:bg-[#162842] md:min-h-[205px] md:p-6">
-                    <div className="flex items-center gap-3">
-                      <span className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 text-sky-300">
-                        <Icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-105" />
+                  <li key={number} className="about-timeline-step group relative rounded-2xl border border-sky-400/25 bg-[#111f33]/90 p-5 shadow-lg shadow-black/30 transition-all duration-300 hover:bg-[#162842] md:min-h-[205px] md:p-6">
+                    <div className="about-timeline-node relative z-10 flex items-center gap-3 md:flex-col md:justify-center md:gap-2">
+                      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-sky-300/50 bg-sky-400/10 text-sm font-bold tracking-wider text-sky-200 shadow-[0_0_16px_rgba(56,189,248,0.12)]">
+                        {number}
                       </span>
-                      <span className="text-xs font-bold tracking-[.14em] text-[#80D6C1]">STEP {number}</span>
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 text-sky-300">
+                          <Icon className="h-6 w-6 transition-transform duration-300 group-hover:scale-110" />
+                        </span>
+                        <span className="text-xs font-bold tracking-[.14em] text-[#80D6C1]">STEP {number}</span>
+                      </div>
                     </div>
                     <h3 className="mt-5 text-base font-bold text-[#f8fafc]">{title}</h3>
                     <p className="mt-2 text-sm leading-6 text-[#cbd5e1]">{detail}</p>
