@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle, ArrowRight, BriefcaseBusiness, CheckCircle2,
   ExternalLink, Globe2, Loader2, LockKeyhole, Mail, Menu, MessageCircle,
-  ImagePlus, PhoneCall, QrCode, Siren, Shield, ShieldAlert, Sparkles, Smartphone, Trash2, X,
+  ClipboardPaste, ImagePlus, PhoneCall, QrCode, Siren, Shield, ShieldAlert, Sparkles, Smartphone, Trash2, X,
 } from 'lucide-react'
 import ResultCard from './components/ResultCard'
 import { fallbackAnalyze } from './fallbackAnalyzer'
@@ -77,6 +77,7 @@ export default function App() {
   const [history, setHistory] = useState(() => JSON.parse(localStorage.getItem('VerifyFirst_history') || '[]'))
   const [mobileNav, setMobileNav] = useState(false)
   const [reportDetails, setReportDetails] = useState('')
+  const [pasteFeedback, setPasteFeedback] = useState(null)
   const [sourceText, setSourceText] = useState('')
   const [scanPreview, setScanPreview] = useState('')
   const [scanStatus, setScanStatus] = useState('')
@@ -86,6 +87,25 @@ export default function App() {
 
   function update(field, value) {
     setForm((prev) => ({ ...prev, [field]: value }))
+  }
+
+  async function pasteUrl() {
+    if (!navigator.clipboard?.readText) {
+      setPasteFeedback({ type: 'error', message: 'Clipboard access is unavailable. Paste with Ctrl+V instead.' })
+      return
+    }
+
+    try {
+      const clipboardText = await navigator.clipboard.readText()
+      if (!clipboardText) {
+        setPasteFeedback({ type: 'error', message: 'Your clipboard is empty.' })
+        return
+      }
+      update('url', clipboardText)
+      setPasteFeedback({ type: 'success', message: 'Pasted!' })
+    } catch {
+      setPasteFeedback({ type: 'error', message: 'Clipboard permission denied. Paste with Ctrl+V instead.' })
+    }
   }
 
   function switchMode(next) {
@@ -414,7 +434,40 @@ export default function App() {
               </div>
 
               <div className="space-y-4">
-                {mode === 'url' && <Field label="Suspicious URL or domain" value={form.url} onChange={(v) => update('url', v)} placeholder={activeMode.placeholder} />}
+                {mode === 'url' && (
+                  <div>
+                    <label htmlFor="suspicious-url" className="mb-2 block text-sm font-semibold uppercase tracking-wider text-[#0B1F3A]/70">Suspicious URL or domain</label>
+                    <div className="relative">
+                      <input
+                        id="suspicious-url"
+                        value={form.url}
+                        onChange={(event) => {
+                          update('url', event.target.value)
+                          setPasteFeedback(null)
+                        }}
+                        placeholder={activeMode.placeholder}
+                        className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 pr-12 text-base text-[#1F2937] placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/10"
+                      />
+                      <button
+                        type="button"
+                        onClick={pasteUrl}
+                        aria-label="Paste URL from clipboard"
+                        title="Paste from clipboard"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-[#2563EB] transition hover:bg-blue-50 hover:text-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+                      >
+                        <ClipboardPaste className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                    {pasteFeedback && (
+                      <p
+                        role={pasteFeedback.type === 'error' ? 'alert' : 'status'}
+                        className={`mt-1.5 text-xs ${pasteFeedback.type === 'error' ? 'text-red-600' : 'text-[#1D4ED8]'}`}
+                      >
+                        {pasteFeedback.message}
+                      </p>
+                    )}
+                  </div>
+                )}
                 {mode === 'email' && (
                   <>
                     <div className="grid gap-4 md:grid-cols-2">
