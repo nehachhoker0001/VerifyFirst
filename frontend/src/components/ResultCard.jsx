@@ -19,8 +19,8 @@ export default function ResultCard({ result, mode, sourceText, modal = false, on
   const score = result.riskScore
   const color = score >= 70 ? 'var(--status-danger)' : score >= 35 ? 'var(--status-warn)' : 'var(--status-safe)'
   const riskLabel = score >= 70 ? 'SCAM / HIGH RISK' : score >= 35 ? 'SUSPICIOUS' : 'SAFE'
-  const riskBackground = score >= 70 ? '#FEF2F2' : score >= 35 ? '#EFF6FF' : '#F8FBFF'
-  const badgeBackground = score >= 70 ? '#FEE2E2' : score >= 35 ? '#DBEAFE' : '#EFF6FF'
+  const riskBackground = score >= 70 ? '#FEF2F2' : score >= 35 ? '#FFF4DE' : '#F0F9F2'
+  const badgeBackground = score >= 70 ? '#FEE2E2' : score >= 35 ? '#FFE7B0' : '#DCFCE7'
   const circumference = 2 * Math.PI * 54
   const dash = circumference * score / 100
 
@@ -51,7 +51,7 @@ export default function ResultCard({ result, mode, sourceText, modal = false, on
           style={{ maxWidth: '680px', maxHeight: '88vh', padding: '28px', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}
         >
           <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-            <h2 className="flex items-center gap-2 text-xl font-bold text-[#0F172A]"><ShieldAlert className="h-6 w-6 text-[#2563EB]" /> Analysis Report</h2>
+            <h2 className="flex items-center gap-2 text-xl font-bold text-[#101D3A]"><ShieldAlert className="h-6 w-6 text-[#2457D6]" /> Analysis Report</h2>
             <button type="button" onClick={onClose} aria-label="Close analysis report" className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-900"><X className="h-5 w-5" /></button>
           </div>
 
@@ -88,9 +88,9 @@ export default function ResultCard({ result, mode, sourceText, modal = false, on
                 </ul>
               </div>
               <div className="rounded-xl border border-slate-200 p-4">
-                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-[#2563EB]"><CheckCircle2 className="h-4 w-4" /> Recommended next steps</h3>
+                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-[#2457D6]"><CheckCircle2 className="h-4 w-4" /> Recommended next steps</h3>
                 <ul className="space-y-2">
-                  {result.recommendations.map((rec) => <li key={rec} className="flex gap-2 text-sm leading-5 text-[#1F2937]"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" />{rec}</li>)}
+                  {result.recommendations.map((rec) => <li key={rec} className="flex gap-2 text-sm leading-5 text-[#1F2937]"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2457D6]" />{rec}</li>)}
                 </ul>
               </div>
             </div>
@@ -98,7 +98,7 @@ export default function ResultCard({ result, mode, sourceText, modal = false, on
 
           <div className="mt-5 flex flex-col-reverse gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:justify-end">
             <button type="button" onClick={onClose} className="h-11 rounded-xl border border-slate-300 px-5 text-sm font-bold text-slate-700 hover:bg-slate-50">Close</button>
-            <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-5 text-sm font-bold text-white hover:bg-[#173da9]">
+            <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#2457D6] px-5 text-sm font-bold text-white transition hover:bg-[#1D46B8]">
               Report on cybercrime.gov.in <ExternalLink className="h-4 w-4" />
             </a>
           </div>

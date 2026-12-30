@@ -8,20 +8,20 @@
 
 :root {
   color-scheme: light;
-  --bg-page: #FFFFFF;
+  --bg-page: #F4F6FA;
   --bg-card: #FFFFFF;
-  --navy-primary: #0F172A;
-  --blue-cta: #2563EB;
-  --teal-accent: #2563EB;
-  --tint-blue: #EFF6FF;
+  --navy-primary: #101D3A;
+  --blue-cta: #2457D6;
+  --teal-accent: #087F70;
+  --tint-blue: #EAF1FF;
   --border-subtle: #E2E8F0;
-  --status-safe: #2563EB;
-  --status-warn: #3B82F6;
+  --status-safe: #15803D;
+  --status-warn: #E88918;
   --status-danger: #DC2626;
 }
 * { box-sizing: border-box; }
 html, body, #root { min-height: 100%; }
-body { margin: 0; background: var(--bg-page); color: #1F2937; min-width: 320px; }
+body { margin: 0; background: var(--bg-page); color: var(--navy-primary); min-width: 320px; }
 textarea, input { outline: none; }
 textarea::placeholder, input::placeholder { color: #94A3B8; }
 .live-bg-waves {
@@ -30,7 +30,7 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: #FFFFFF;
+  background: transparent;
 }
 .live-wave {
   position: absolute;
@@ -43,11 +43,11 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
 .live-wave path { stroke: none; }
 .live-wave-teal {
   top: -8%;
-  fill: #FFFFFF;
+  fill: #F4F6FA;
 }
 .live-wave-blue {
   bottom: -12%;
-  fill: #FFFFFF;
+  fill: #F4F6FA;
   animation-delay: -7s;
   animation-duration: 18s;
 }
@@ -92,7 +92,7 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
 .compact-report-body .compact-section {
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
-  background: #fff;
+  background: var(--bg-card);
   padding: 12px;
   font-size: 13px;
   line-height: 1.5;
@@ -100,6 +100,13 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
 .compact-report-body h3,
 .compact-report-body li {
   font-size: 13px;
+}
+button, a {
+  transition-duration: 180ms;
+}
+:focus-visible {
+  outline: 2px solid var(--blue-cta);
+  outline-offset: 2px;
 }
 @media (max-width: 960px) {
   .main-analysis-grid { grid-template-columns: 1fr; }

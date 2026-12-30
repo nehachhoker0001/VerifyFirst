@@ -10,11 +10,11 @@ import jsQR from 'jsqr'
 import { recognize } from 'tesseract.js'
 
 const modes = [
-  { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#1D4ED8', tint: '#EFF6FF', border: '#93C5FD', active: '#2563EB', placeholder: 'https://suspicious-example.com/login' },
-  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#1E40AF', tint: '#EFF6FF', border: '#93C5FD', active: '#1D4ED8', placeholder: 'Paste the email body here…' },
-  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#0369A1', tint: '#EFF9FF', border: '#7DD3FC', active: '#0284C7', placeholder: 'Paste forwarded message or invite text…' },
-  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#1E3A8A', tint: '#F0F7FF', border: '#BFDBFE', active: '#1E40AF', placeholder: 'Paste recruiter message or job offer…' },
-  { id: 'otp', label: 'OTP & SMS', icon: Smartphone, accent: '#2563EB', tint: '#EEF4FF', border: '#A5C6FA', active: '#2563EB', placeholder: 'Paste the incoming SMS text…' },
+  { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#2457D6', tint: '#EAF1FF', border: '#C9D8FA', active: '#C8D8FF', placeholder: 'https://suspicious-example.com/login' },
+  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#6846A5', tint: '#F3EDFF', border: '#DFD1FA', active: '#D9C8F6', placeholder: 'Paste the email body here…' },
+  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#16784E', tint: '#E8F7EF', border: '#BFE6CF', active: '#BFE8CF', placeholder: 'Paste forwarded message or invite text…' },
+  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#9A4F24', tint: '#FFF0E5', border: '#F4D2B8', active: '#FFD6B8', placeholder: 'Paste recruiter message or job offer…' },
+  { id: 'otp', label: 'OTP & SMS', icon: Smartphone, accent: '#2457D6', tint: '#EAF2FF', border: '#C9D8FA', active: '#C8D8FF', placeholder: 'Paste the incoming SMS text…' },
 ]
 
 const samples = [
@@ -53,11 +53,11 @@ function Field({ label, value, onChange, placeholder, multiline = false }) {
     value,
     onChange: (e) => onChange(e.target.value),
     placeholder,
-    className: 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-[#1F2937] placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/10',
+    className: 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-[#1F2937] placeholder:text-slate-400 focus:border-[#2457D6] focus:ring-2 focus:ring-[#2457D6]/15',
   }
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-semibold uppercase tracking-wider text-[#0B1F3A]/70">{label}</span>
+      <span className="mb-2 block text-sm font-semibold uppercase tracking-wider text-[#101D3A]/70">{label}</span>
       {multiline
         ? <textarea {...common} rows={5} className={`${common.className} resize-none scrollbar`} />
         : <input {...common} />}
@@ -268,7 +268,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#1F2937]">
+    <div className="min-h-screen bg-[var(--bg-page)] text-[#1F2937]">
       <div className="live-bg-waves" aria-hidden="true">
         <svg className="live-wave live-wave-teal" viewBox="0 0 1440 900" preserveAspectRatio="none">
           <path d="M-120,220 C240,40 520,420 860,210 C1120,48 1320,230 1560,120 L1560,520 C1260,650 1080,430 820,610 C470,850 220,470 -120,650 Z" />
@@ -277,15 +277,15 @@ export default function App() {
           <path d="M-160,520 C140,300 430,680 760,470 C1040,290 1260,520 1600,300 L1600,760 C1280,920 1040,650 730,820 C400,1000 130,670 -160,840 Z" />
         </svg>
       </div>
-      <div className="min-h-[52px] bg-[#060D1F] px-3 py-2 text-white sm:px-6">
+      <div className="min-h-[52px] bg-[#101D3A] px-3 py-2 text-white sm:px-6">
         <div className="mx-auto grid w-full max-w-[1160px] grid-cols-2 gap-2 sm:flex sm:h-full sm:items-center sm:justify-end">
           <a href="tel:112" onClick={() => showDialToast('112')} className="flex min-h-9 items-center justify-center gap-1.5 rounded-full bg-red-600 px-2 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-red-700 sm:h-9 sm:gap-2 sm:px-4 sm:py-0 sm:text-sm">
             <PhoneCall className="h-4 w-4" /> Emergency: 112
           </a>
-          <a href="tel:1930" onClick={() => showDialToast('1930')} className="flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-blue-400 bg-[#1D4ED8] px-2 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-blue-700 sm:h-9 sm:gap-2 sm:px-4 sm:py-0 sm:text-sm">
+          <a href="tel:1930" onClick={() => showDialToast('1930')} className="flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-blue-300 bg-[#2457D6] px-2 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-[#1D46B8] sm:h-9 sm:gap-2 sm:px-4 sm:py-0 sm:text-sm">
             <PhoneCall className="h-4 w-4" /> Cyber Crime Helpline: 1930
           </a>
-          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="col-span-2 flex min-h-9 items-center justify-center gap-2 rounded-full bg-[#2563EB] px-3 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-blue-700 sm:col-span-1 sm:h-9 sm:px-4 sm:py-0 sm:text-sm">
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="col-span-2 flex min-h-9 items-center justify-center gap-2 rounded-full bg-[#2457D6] px-3 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-[#1D46B8] sm:col-span-1 sm:h-9 sm:px-4 sm:py-0 sm:text-sm">
             Report at cybercrime.gov.in <ExternalLink className="h-4 w-4" />
           </a>
         </div>
@@ -296,31 +296,31 @@ export default function App() {
             <svg className="h-11 w-11 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VerifyFirst security logo">
               <defs>
                 <linearGradient id="shieldBorder" x1="10" y1="7" x2="54" y2="58" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#67E8F9" />
-                  <stop offset="0.48" stopColor="#2563EB" />
-                  <stop offset="1" stopColor="#FACC15" />
+                  <stop stopColor="#A7DCD1" />
+                  <stop offset="0.48" stopColor="#2457D6" />
+                  <stop offset="1" stopColor="#087F70" />
                 </linearGradient>
                 <radialGradient id="shieldFill" cx="0" cy="0" r="1" gradientTransform="translate(32 31) rotate(90) scale(25)">
-                  <stop stopColor="#1D4ED8" stopOpacity="0.95" />
-                  <stop offset="1" stopColor="#0F1E45" stopOpacity="0.98" />
+                  <stop stopColor="#2457D6" stopOpacity="0.95" />
+                  <stop offset="1" stopColor="#101D3A" stopOpacity="0.98" />
                 </radialGradient>
               </defs>
               <path d="M32 5L53 13V29C53 43 44.5 52.5 32 59C19.5 52.5 11 43 11 29V13L32 5Z" fill="url(#shieldFill)" stroke="url(#shieldBorder)" strokeWidth="2.2" />
-              <path d="M32 10L48.5 16.5V29C48.5 39.5 42.5 47.2 32 53C21.5 47.2 15.5 39.5 15.5 29V16.5L32 10Z" stroke="#67E8F9" strokeOpacity="0.75" strokeWidth="1" />
-              <circle cx="32" cy="31" r="14" fill="#1E3A8A" stroke="#67E8F9" strokeWidth="1.8" />
-              <path d="M32 14V20M32 42V49M15 31H21M43 31H49" stroke="#67E8F9" strokeOpacity="0.8" strokeWidth="1.2" />
-              <path d="M24.5 31.5L30.5 37.5L43.5 21.5" stroke="#67E8F9" strokeWidth="5.5" strokeLinecap="square" strokeLinejoin="round" />
-              <path d="M41 41L53 53" stroke="#FACC15" strokeWidth="3.2" strokeLinecap="round" />
-              <circle cx="52.5" cy="52.5" r="3.5" stroke="#67E8F9" strokeWidth="2" />
-              <path d="M23 22H21V25M41 20H43V23M23 42H21V39M41 44H43V41" stroke="#FACC15" strokeWidth="1.2" />
+              <path d="M32 10L48.5 16.5V29C48.5 39.5 42.5 47.2 32 53C21.5 47.2 15.5 39.5 15.5 29V16.5L32 10Z" stroke="#A7DCD1" strokeOpacity="0.75" strokeWidth="1" />
+              <circle cx="32" cy="31" r="14" fill="#153A70" stroke="#A7DCD1" strokeWidth="1.8" />
+              <path d="M32 14V20M32 42V49M15 31H21M43 31H49" stroke="#A7DCD1" strokeOpacity="0.8" strokeWidth="1.2" />
+              <path d="M24.5 31.5L30.5 37.5L43.5 21.5" stroke="#A7DCD1" strokeWidth="5.5" strokeLinecap="square" strokeLinejoin="round" />
+              <path d="M41 41L53 53" stroke="#4FC0A6" strokeWidth="3.2" strokeLinecap="round" />
+              <circle cx="52.5" cy="52.5" r="3.5" stroke="#A7DCD1" strokeWidth="2" />
+              <path d="M23 22H21V25M41 20H43V23M23 42H21V39M41 44H43V41" stroke="#4FC0A6" strokeWidth="1.2" />
             </svg>
             <div>
-              <div className="text-base font-bold tracking-tight text-[#0B1F3A]">Verify<span className="text-[#1D4ED8]">First</span></div>
+              <div className="text-base font-bold tracking-tight text-[#101D3A]">Verify<span className="text-[#2457D6]">First</span></div>
               <div className="text-[9px] font-semibold uppercase tracking-[.25em] text-slate-500">AI Risk Intelligence</div>
             </div>
           </div>
-          <nav className="hidden items-center gap-6 text-xs font-medium text-slate-600 md:flex" aria-label="Main navigation">
-            <a href="#analyzer" className="text-[#1D4ED8] hover:text-blue-700">Analyzer</a>
+          <nav className="hidden items-center gap-6 text-xs font-medium text-[#101D3A] md:flex" aria-label="Main navigation">
+            <a href="#analyzer" className="text-[#2457D6] hover:text-blue-700">Analyzer</a>
             <a href="#threat-intel" className="hover:text-blue-700">Threat Intel</a>
             <a href="#about" className="hover:text-blue-700">About</a>
             <label className="flex items-center gap-2 rounded-full bg-slate-100 px-3">
@@ -335,9 +335,9 @@ export default function App() {
         {mobileNav && (
           <div id="mobile-navigation" className="border-t border-slate-200 px-4 pb-4 md:hidden">
             <nav className="grid grid-cols-3 gap-1 py-2" aria-label="Mobile navigation">
-              <a href="#analyzer" onClick={() => setMobileNav(false)} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#1D4ED8] hover:bg-slate-100">Analyzer</a>
-              <a href="#threat-intel" onClick={() => setMobileNav(false)} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-slate-700 hover:bg-slate-100">Threat Intel</a>
-              <a href="#about" onClick={() => setMobileNav(false)} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-slate-700 hover:bg-slate-100">About</a>
+              <a href="#analyzer" onClick={() => setMobileNav(false)} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#2457D6] hover:bg-slate-100">Analyzer</a>
+              <a href="#threat-intel" onClick={() => setMobileNav(false)} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#101D3A] hover:bg-slate-100">Threat Intel</a>
+              <a href="#about" onClick={() => setMobileNav(false)} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#101D3A] hover:bg-slate-100">About</a>
             </nav>
             <label className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3">
               <Smartphone className="h-4 w-4 shrink-0 text-slate-500" />
@@ -348,8 +348,8 @@ export default function App() {
       </header>
 
       <main id="analyzer" className="mx-auto max-w-[1160px] scroll-mt-24 px-4 py-8 lg:px-6">
-        <div className="mb-8 rounded-[18px] px-12 py-11" style={{ background: 'linear-gradient(110deg, #09132B 0%, #153462 52%, #2563EB 100%)' }}>
-          <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[.2em] text-[#67E8F9]">
+        <div className="mb-8 rounded-[18px] px-5 py-8 shadow-sm md:px-12 md:py-11" style={{ background: 'linear-gradient(90deg, #101D3A 0%, #087F70 100%)' }}>
+          <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[.2em] text-[#D1FAE5]">
             ✦ MULTI-CHANNEL THREAT ANALYSIS
           </div>
           <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl" style={{ letterSpacing: '-0.02em' }}>Verify Before You Trust.</h1>
@@ -367,7 +367,7 @@ export default function App() {
                     className="flex min-w-0 items-center justify-center gap-2 rounded-[10px] border transition"
                     style={
                       active
-                        ? { backgroundColor: item.active, borderColor: item.active, color: '#FFFFFF', fontSize: '12.5px', padding: '8px 10px', lineHeight: '1.2', textAlign: 'center' }
+                        ? { backgroundColor: item.active, borderColor: item.active, color: item.accent, fontSize: '12.5px', padding: '8px 10px', lineHeight: '1.2', textAlign: 'center' }
                         : { backgroundColor: item.tint, borderColor: item.border, color: item.accent, fontSize: '12.5px', padding: '8px 10px', lineHeight: '1.2', textAlign: 'center' }
                     }
                   >
@@ -378,7 +378,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex min-w-0 items-center justify-center gap-2 rounded-[10px] border border-[#93C5FD] bg-[#F8FAFC] text-[#2563EB] transition hover:bg-blue-50"
+                className="flex min-w-0 items-center justify-center gap-2 rounded-[10px] border border-[#D5DEEB] bg-white text-[#2457D6] transition hover:bg-[#F4F7FC]"
               >
                 <span className="flex items-center gap-1"><QrCode className="h-4 w-4" /><ImagePlus className="h-4 w-4" /></span>
                 Scan QR / Screenshot
@@ -422,7 +422,7 @@ export default function App() {
             <div className="p-5 md:p-6">
               <div className="mb-5 flex items-center gap-2">
                 {(() => { const Icon = activeMode.icon; return <Icon className="h-5 w-5" style={{ color: activeMode.accent }} /> })()}
-                <h2 className="text-lg font-semibold text-[#0B1F3A]">{activeMode.label} Analyzer</h2>
+                <h2 className="text-lg font-semibold text-[#101D3A]">{activeMode.label} Analyzer</h2>
               </div>
 
               <div className="mb-4 flex flex-wrap gap-2">
@@ -436,7 +436,7 @@ export default function App() {
               <div className="space-y-4">
                 {mode === 'url' && (
                   <div>
-                    <label htmlFor="suspicious-url" className="mb-2 block text-sm font-semibold uppercase tracking-wider text-[#0B1F3A]/70">Suspicious URL or domain</label>
+                    <label htmlFor="suspicious-url" className="mb-2 block text-sm font-semibold uppercase tracking-wider text-[#101D3A]/70">Suspicious URL or domain</label>
                     <div className="relative">
                       <input
                         id="suspicious-url"
@@ -446,14 +446,14 @@ export default function App() {
                           setPasteFeedback(null)
                         }}
                         placeholder={activeMode.placeholder}
-                        className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 pr-12 text-base text-[#1F2937] placeholder:text-slate-400 focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/10"
+                        className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 pr-12 text-base text-[#1F2937] placeholder:text-slate-400 focus:border-[#2457D6] focus:ring-2 focus:ring-[#2457D6]/15"
                       />
                       <button
                         type="button"
                         onClick={pasteUrl}
                         aria-label="Paste URL from clipboard"
                         title="Paste from clipboard"
-                        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-[#2563EB] transition hover:bg-blue-50 hover:text-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/30"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-[#2457D6] transition hover:bg-blue-50 hover:text-[#1D46B8] focus:outline-none focus:ring-2 focus:ring-[#2457D6]/30"
                       >
                         <ClipboardPaste className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -461,7 +461,7 @@ export default function App() {
                     {pasteFeedback && (
                       <p
                         role={pasteFeedback.type === 'error' ? 'alert' : 'status'}
-                        className={`mt-1.5 text-xs ${pasteFeedback.type === 'error' ? 'text-red-600' : 'text-[#1D4ED8]'}`}
+                        className={`mt-1.5 text-xs ${pasteFeedback.type === 'error' ? 'text-red-600' : 'text-[#2457D6]'}`}
                       >
                         {pasteFeedback.message}
                       </p>
@@ -478,7 +478,7 @@ export default function App() {
                   </>
                 )}
                 {dialToast && (
-                  <div className="fixed bottom-5 left-1/2 z-[60] w-[calc(100%-32px)] max-w-md -translate-x-1/2 rounded-xl border border-slate-700 bg-[#060D1F] px-4 py-3 text-center text-sm font-semibold text-white shadow-2xl">
+                  <div className="fixed bottom-5 left-1/2 z-[60] w-[calc(100%-32px)] max-w-md -translate-x-1/2 rounded-xl border border-slate-700 bg-[#101D3A] px-4 py-3 text-center text-sm font-semibold text-white shadow-2xl">
                     {dialToast}
                   </div>
                 )}
@@ -495,7 +495,7 @@ export default function App() {
               {error && <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#B91C1C]">{error}</div>}
 
               <button onClick={analyze} disabled={loading}
-                className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-[var(--blue-cta)] text-base font-bold text-white shadow-lg shadow-blue-700/10 transition hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-60">
+                className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-[var(--blue-cta)] text-base font-bold text-white shadow-lg shadow-blue-700/10 transition hover:bg-[#1D46B8] disabled:cursor-not-allowed disabled:opacity-60">
                 {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Analyzing signals…</> : <>Analyze Risk <ArrowRight className="h-4 w-4" /></>}
               </button>
               <p id="about" className="mt-3 flex scroll-mt-24 items-center justify-center gap-1.5 text-center text-xs leading-5 text-slate-500">
@@ -506,29 +506,29 @@ export default function App() {
           </section>
 
           <aside id="threat-intel" className="scroll-mt-24" style={{ alignSelf: 'start' }}>
-            <div className="rounded-[16px] border border-[#BFDBFE] p-5" style={{ background: 'linear-gradient(180deg, #F8FBFF 0%, #EFF6FF 100%)', boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
+            <div className="rounded-[16px] border border-[#F0E4BD] p-5 shadow-sm" style={{ background: '#FFF9E8' }}>
               <div className="mb-3 h-1 w-12 rounded-full bg-[var(--navy-primary)]" />
-              <h3 className="flex items-center gap-2 text-lg font-semibold text-[#0B1F3A]"><Siren className="h-5 w-5 text-[#1D4ED8]" /> Report a Scam</h3>
+              <h3 className="flex items-center gap-2 text-lg font-semibold text-[#101D3A]"><Siren className="h-5 w-5 text-[#A86B12]" /> Report a Scam</h3>
               <p className="mt-2 text-base leading-6 text-[#1F2937]">Have you been targeted or lost money? Report the details to India's National Cyber Crime Reporting Portal.</p>
               <label className="mt-4 block">
-                <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#0B1F3A]/70">Brief incident details</span>
+                <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#101D3A]/70">Brief incident details</span>
                 <textarea
                   value={reportDetails}
                   onChange={(e) => setReportDetails(e.target.value)}
                   rows={3}
                   placeholder="What happened, when, and to whom?"
-                  className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-3 text-base text-[#1F2937] placeholder:text-slate-400 focus:border-[#1D4ED8]"
+                  className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-3 text-base text-[#1F2937] placeholder:text-slate-400 focus:border-[#2457D6] focus:ring-2 focus:ring-[#2457D6]/15"
                 />
               </label>
               <a
                 href="https://cybercrime.gov.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] text-sm font-bold text-white hover:bg-[#173da9]"
+                className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#2457D6] text-sm font-bold text-white transition hover:bg-[#1D46B8]"
               >
                 Open official reporting portal <ExternalLink className="h-3.5 w-3.5" />
               </a>
-              <a href="tel:1930" onClick={() => showDialToast('1930')} className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-blue-300 text-sm font-bold text-[#1D4ED8] hover:bg-white">
+              <a href="tel:1930" onClick={() => showDialToast('1930')} className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-blue-300 text-sm font-bold text-[#2457D6] hover:bg-white">
                 <PhoneCall className="h-3.5 w-3.5" /> Call Cyber Crime Helpline 1930
               </a>
             </div>
@@ -539,7 +539,7 @@ export default function App() {
       {result && <ResultCard result={result} mode={mode} sourceText={sourceText} modal onClose={() => setResult(null)} />}
       {smsToast && (
         <div className="fixed bottom-5 right-5 z-50 w-[calc(100%-40px)] rounded-2xl border border-blue-200 bg-white p-4 shadow-2xl sm:w-[380px]">
-          <div className="flex items-start gap-3"><Smartphone className="mt-1 h-5 w-5 text-[#1D4ED8]" /><div><div className="text-xs font-bold text-[#1D4ED8]">VerifyFirst · Live SMS Preview</div><p className="mt-2 text-sm leading-5 text-[#1F2937]">{smsToast.message}</p><div className="mt-2 text-[10px] text-slate-500">Sent to {smsToast.phone}</div></div><button onClick={() => setSmsToast(null)} className="ml-auto text-slate-400">×</button></div>
+          <div className="flex items-start gap-3"><Smartphone className="mt-1 h-5 w-5 text-[#2457D6]" /><div><div className="text-xs font-bold text-[#2457D6]">VerifyFirst · Live SMS Preview</div><p className="mt-2 text-sm leading-5 text-[#1F2937]">{smsToast.message}</p><div className="mt-2 text-[10px] text-slate-500">Sent to {smsToast.phone}</div></div><button onClick={() => setSmsToast(null)} className="ml-auto text-slate-400">×</button></div>
         </div>
       )}
     </div>
