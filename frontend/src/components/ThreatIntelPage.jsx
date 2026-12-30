@@ -187,7 +187,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             context.beginPath()
             context.moveTo(first.x, first.y)
             context.lineTo(second.x, second.y)
-            context.strokeStyle = `rgba(20, 184, 166, ${0.14 * (1 - distance / 140)})`
+            context.strokeStyle = `rgba(139, 92, 246, ${0.14 * (1 - distance / 140)})`
             context.lineWidth = 0.65
             context.stroke()
           }
@@ -202,7 +202,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             context.beginPath()
             context.moveTo(node.x, node.y)
             context.lineTo(pointer.x, pointer.y)
-            context.strokeStyle = `rgba(13, 148, 136, ${0.2 * (1 - distance / 140)})`
+            context.strokeStyle = `rgba(124, 58, 237, ${0.22 * (1 - distance / 140)})`
             context.lineWidth = 0.7
             context.stroke()
           }
@@ -212,7 +212,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
       for (const node of nodes) {
         context.beginPath()
         context.arc(node.x, node.y, node.radius, 0, Math.PI * 2)
-        context.fillStyle = 'rgba(13, 148, 136, 0.24)'
+        context.fillStyle = 'rgba(124, 58, 237, 0.24)'
         context.fill()
       }
 
@@ -235,39 +235,39 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-transparent text-slate-800">
-      <div className="pointer-events-none fixed inset-0 -z-20 bg-gradient-to-br from-[#f4fbfa] via-[#e6f6f4] to-[#d5f0ec]" aria-hidden="true" />
+      <div className="pointer-events-none fixed inset-0 -z-20 bg-gradient-to-br from-[#faf8ff] via-[#f3eeff] to-[#e9e0ff]" aria-hidden="true" />
       <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 h-full w-full -z-10" aria-hidden="true" />
 
-      <header className="sticky top-0 z-30 border-b border-teal-200/70 bg-[#f4fbfa]/85 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-violet-200/70 bg-[#faf8ff]/85 backdrop-blur-md">
         <div className="mx-auto max-w-[1160px] px-4 lg:px-6">
           <div className="grid min-h-16 grid-cols-[1fr_auto] items-center gap-3 py-2 md:grid-cols-[1fr_auto_1fr]">
             <a href="/" onClick={(event) => { event.preventDefault(); onHome() }} className="text-base font-bold tracking-tight text-slate-900">
-              Verify<span className="text-teal-600">First</span>
+              Verify<span className="text-violet-600">First</span>
             </a>
             <nav className="hidden md:block" aria-label="Main navigation">
-              <PrimaryNavigation activePage="threat-intel" onNavigate={onNavigate} variant="light-teal" />
+              <PrimaryNavigation activePage="threat-intel" onNavigate={onNavigate} variant="light-violet" />
             </nav>
-            <button type="button" onClick={onHome} className="inline-flex items-center justify-self-end gap-2 rounded-lg border border-teal-200 bg-white/80 px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-white">
+            <button type="button" onClick={onHome} className="inline-flex items-center justify-self-end gap-2 rounded-lg border border-violet-200 bg-white/80 px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-white">
               <ArrowLeft className="h-4 w-4" /> Back to homepage
             </button>
           </div>
           <nav className="pb-3 md:hidden" aria-label="Mobile navigation">
-            <PrimaryNavigation activePage="threat-intel" onNavigate={onNavigate} variant="light-teal" mobile />
+            <PrimaryNavigation activePage="threat-intel" onNavigate={onNavigate} variant="light-violet" mobile />
           </nav>
         </div>
       </header>
 
       <main className="relative z-10 mx-auto max-w-[1160px] px-4 py-10 lg:px-6 lg:py-14">
-        <section className="grid gap-5 border-b border-teal-200/80 pb-8 md:grid-cols-[.72fr_1.28fr] md:gap-10">
+        <section className="grid gap-5 border-b border-violet-200/80 pb-8 md:grid-cols-[.72fr_1.28fr] md:gap-10">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[.18em] text-teal-700">Threat Intelligence</p>
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-violet-700">Threat Intelligence</p>
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-slate-900">Threat Intel</h1>
           </div>
-          <div className="md:border-l md:border-teal-200/80 md:pl-8">
+          <div className="md:border-l md:border-violet-200/80 md:pl-8">
             <p className="max-w-3xl text-base leading-7 text-slate-600">
               Understand common scam patterns and recognize the signals before you act.
             </p>
-            <div className="mt-4 inline-flex rounded-full border border-teal-200/80 bg-teal-100/70 px-4 py-1.5 text-xs text-teal-950">
+            <div className="mt-4 inline-flex rounded-full border border-violet-200/80 bg-violet-100/75 px-4 py-1.5 text-xs text-violet-950">
               General awareness guidance—not a live or independently verified threat feed.
             </div>
           </div>
@@ -275,7 +275,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
 
         <section className="mt-10">
           <div className="mb-5">
-            <p className="text-xs font-bold uppercase tracking-[.18em] text-teal-700">Threat explorer</p>
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-violet-700">Threat explorer</p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Common Scams Right Now</h2>
           </div>
           <div className="grid gap-6 lg:grid-cols-12">
@@ -289,33 +289,33 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedIndex(index)}
-                    className={`flex w-full items-center gap-3 border-b border-teal-200/70 px-3 py-4 text-left transition ${
-                      active ? 'border-l-4 border-l-teal-600 bg-white/80' : 'border-l-4 border-l-transparent hover:bg-white/45'
+                    className={`flex w-full items-center gap-3 border-b border-violet-200/70 px-3 py-4 text-left transition ${
+                      active ? 'border-l-4 border-l-violet-600 bg-white/85' : 'border-l-4 border-l-transparent hover:bg-white/45'
                     }`}
                   >
-                    <Icon className="h-5 w-5 shrink-0 text-teal-700" />
+                    <Icon className="h-5 w-5 shrink-0 text-violet-700" />
                     <span className="flex-1 text-sm font-bold text-slate-900">{threat.name}</span>
-                    <span className={`h-2 w-2 shrink-0 rounded-full ${threat.risk === 'Critical' ? 'bg-red-600' : 'bg-teal-600'}`} title={`${threat.risk} risk`} />
+                    <span className={`h-2 w-2 shrink-0 rounded-full ${threat.risk === 'Critical' ? 'bg-red-600' : 'bg-violet-600'}`} title={`${threat.risk} risk`} />
                   </button>
                 )
               })}
             </nav>
 
-            <article className="rounded-3xl border border-teal-200/80 bg-white/80 p-6 shadow-[0_20px_50px_rgba(13,148,136,0.08)] backdrop-blur-md lg:col-span-8 md:p-8">
-              <div className="flex items-start gap-4 border-b border-teal-200/70 pb-5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-700">
+            <article className="rounded-3xl border border-violet-200/80 bg-white/80 p-6 shadow-[0_20px_50px_rgba(124,58,237,0.08)] backdrop-blur-md lg:col-span-8 md:p-8">
+              <div className="flex items-start gap-4 border-b border-violet-200/70 pb-5">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-violet-100 text-violet-700">
                   <SelectedIcon className="h-6 w-6" />
                 </span>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[.15em] text-teal-700">{selected.category}</p>
+                  <p className="text-xs font-bold uppercase tracking-[.15em] text-violet-700">{selected.category}</p>
                   <h3 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">{selected.name}</h3>
                 </div>
-                <span className={`ml-auto rounded-full px-2.5 py-1 text-xs font-bold ${selected.risk === 'Critical' ? 'bg-red-50 text-red-700' : 'bg-teal-50 text-teal-800'}`}>{selected.risk} Risk</span>
+                <span className={`ml-auto rounded-full px-2.5 py-1 text-xs font-bold ${selected.risk === 'Critical' ? 'bg-red-50 text-red-700' : 'bg-violet-50 text-violet-800'}`}>{selected.risk} Risk</span>
               </div>
 
               <div className="mt-6">
                 <p className="mb-2 text-xs font-bold uppercase tracking-[.14em] text-slate-500">Sample Bait Line</p>
-                <blockquote className="border-l-2 border-teal-500 pl-4 text-sm italic leading-6 text-slate-700">
+                <blockquote className="border-l-2 border-violet-500 pl-4 text-sm italic leading-6 text-slate-700">
                   “{selected.sender}: <HighlightedBait text={selected.bait} highlights={selected.highlights} />”
                 </blockquote>
               </div>
@@ -325,7 +325,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                   <h4 className="text-sm font-bold text-slate-900">How They Hook You</h4>
                   <ul className="mt-3 space-y-2.5">
                     {selected.hooks.map((item) => (
-                      <li key={item} className="flex gap-2 text-sm leading-5 text-slate-600"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" />{item}</li>
+                      <li key={item} className="flex gap-2 text-sm leading-5 text-slate-600"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-600" />{item}</li>
                     ))}
                   </ul>
                 </div>
@@ -339,28 +339,28 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                 </div>
               </div>
 
-              <button type="button" onClick={() => onTestSample?.(selected.sampleId)} className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700">
+              <button type="button" onClick={() => onTestSample?.(selected.sampleId)} className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-violet-600/20 transition hover:from-violet-700 hover:to-purple-700">
                 Test Sample in Analyzer <ArrowRight className="h-4 w-4" />
               </button>
             </article>
           </div>
         </section>
 
-        <section className="mt-14 border-t border-teal-200/80 pt-9">
-          <p className="text-xs font-bold uppercase tracking-[.18em] text-teal-700">What the scanner checks</p>
+        <section className="mt-14 border-t border-violet-200/80 pt-9">
+          <p className="text-xs font-bold uppercase tracking-[.18em] text-violet-700">What the scanner checks</p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Red Flags We Check</h2>
           <div className="mt-6 grid md:grid-cols-2">
             {scannerChecks.map(({ title, detail, icon: Icon }, index) => (
-              <article key={title} className={`flex gap-3 py-5 md:px-5 ${index % 2 === 0 ? 'md:border-r md:border-teal-200/60' : ''} ${index < scannerChecks.length - 2 ? 'border-b border-teal-200/60' : 'border-b border-teal-200/60 md:border-b-0'}`}>
-                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" />
+              <article key={title} className={`flex gap-3 py-5 md:px-5 ${index % 2 === 0 ? 'md:border-r md:border-violet-200/60' : ''} ${index < scannerChecks.length - 2 ? 'border-b border-violet-200/60' : 'border-b border-violet-200/60 md:border-b-0'}`}>
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-violet-700" />
                 <div><h3 className="text-sm font-bold text-slate-900">{title}</h3><p className="mt-1 text-sm leading-5 text-slate-600">{detail}</p></div>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="mt-10 border-t border-teal-200/80 pt-9">
-          <p className="text-xs font-bold uppercase tracking-[.18em] text-teal-700">How it works</p>
+        <section className="mt-10 border-t border-violet-200/80 pt-9">
+          <p className="text-xs font-bold uppercase tracking-[.18em] text-violet-700">How it works</p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">How VerifyFirst Detects Threats</h2>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             {[
@@ -368,8 +368,8 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
               ['02', 'Review warning signals', 'Built-in rules compare urgency, domains, credentials, and payment patterns.'],
               ['03', 'Make an informed decision', 'Review the score and verify important claims through official channels.'],
             ].map(([number, title, detail]) => (
-              <article key={number} className="border-t-2 border-teal-500 pt-4">
-                <span className="text-xs font-bold text-teal-700">{number}</span>
+              <article key={number} className="border-t-2 border-violet-500 pt-4">
+                <span className="text-xs font-bold text-violet-700">{number}</span>
                 <h3 className="mt-2 text-base font-bold text-slate-900">{title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{detail}</p>
               </article>
