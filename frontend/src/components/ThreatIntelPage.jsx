@@ -158,42 +158,48 @@ function HighlightedBait({ text, highlights, highlightTraps, activeTrigger, onTr
 }
 
 function ThreatRadar() {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 })
+
+  function handleMouseMove(event) {
+    const rect = event.currentTarget.getBoundingClientRect()
+    const x = (event.clientX - rect.left) / rect.width - 0.5
+    const y = (event.clientY - rect.top) / rect.height - 0.5
+    setTilt({ x: y * -8, y: x * 10 })
+  }
+
+  function handleMouseLeave() {
+    setTilt({ x: 0, y: 0 })
+  }
+
   return (
-    <div className="relative flex min-h-[250px] items-center justify-center md:min-h-[330px]" aria-hidden="true">
-      <svg viewBox="0 0 360 330" className="h-[250px] w-full max-w-[360px] md:h-[310px]">
-        <defs>
-          <radialGradient id="radarGlow">
-            <stop stopColor="#0d746e" stopOpacity=".12" />
-            <stop offset=".62" stopColor="#0d746e" stopOpacity=".04" />
-            <stop offset="1" stopColor="#0d746e" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="radarRing" x1="80" y1="40" x2="280" y2="290">
-            <stop stopColor="#0d746e" stopOpacity=".8" />
-            <stop offset=".55" stopColor="#0f4c4c" stopOpacity=".55" />
-            <stop offset="1" stopColor="#5eaaa2" stopOpacity=".65" />
-          </linearGradient>
-        </defs>
-        <circle cx="180" cy="165" r="145" fill="url(#radarGlow)" />
-        <circle cx="180" cy="165" r="118" fill="none" stroke="#0d746e" strokeOpacity=".12" strokeWidth="1" strokeDasharray="4 8" />
-        <circle cx="180" cy="165" r="88" fill="none" stroke="url(#radarRing)" strokeOpacity=".55" strokeWidth="1.5" />
-        <circle cx="180" cy="165" r="58" fill="#ffffff" fillOpacity=".72" stroke="#0d746e" strokeOpacity=".25" />
-        <path d="M180 165L180 47A118 118 0 0 1 275 85Z" fill="#0d746e" fillOpacity=".06" stroke="#0d746e" strokeOpacity=".22" />
-        <path d="M180 165L180 47" stroke="#0d746e" strokeOpacity=".65" strokeWidth="1.5">
-          <animateTransform attributeName="transform" type="rotate" from="0 180 165" to="360 180 165" dur="8s" repeatCount="indefinite" />
-        </path>
-        <circle cx="180" cy="165" r="18" fill="#ffffff" fillOpacity=".9" stroke="#0d746e" strokeWidth="2" />
-        <path d="M170 166l7 7 15-18" fill="none" stroke="#0d746e" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        {[
-          [94,110],[262,95],[270,218],[96,240],[180,47],
-        ].map(([cx, cy], index) => (
-          <g key={`${cx}-${cy}`}>
-            <circle cx={cx} cy={cy} r="8" fill="#ffffff" stroke="#0d746e" strokeOpacity=".24" />
-            <circle cx={cx} cy={cy} r="3" fill="#0d746e" fillOpacity=".7">
-              {index === 0 && <animate attributeName="opacity" values=".35;.9;.35" dur="3s" repeatCount="indefinite" />}
-            </circle>
-          </g>
-        ))}
-      </svg>
+    <div
+      className="radar-tilt-zone relative flex min-h-[250px] items-center justify-center md:min-h-[330px]"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      <div
+        className="radar-assembly"
+        style={{ '--tilt-x': `${tilt.x}deg`, '--tilt-y': `${tilt.y}deg` }}
+      >
+        <div className="radar-core-glow" />
+        <div className="radar-orbit radar-orbit-one">
+          <span className="radar-node radar-node-one" />
+        </div>
+        <div className="radar-orbit radar-orbit-two">
+          <span className="radar-node radar-node-two" />
+        </div>
+        <div className="radar-orbit radar-orbit-three">
+          <span className="radar-node radar-node-three" />
+        </div>
+        <div className="radar-sphere">
+          <div className="radar-sphere-grid" />
+          <div className="radar-sweep-cone" />
+        </div>
+        <div className="radar-shield">
+          <Shield className="h-10 w-10 text-[#0d746e] md:h-12 md:w-12" strokeWidth={1.8} />
+          <CheckCircle2 className="radar-check absolute h-5 w-5 text-[#14b8a6] md:h-6 md:w-6" strokeWidth={2.4} />
+        </div>
+      </div>
     </div>
   )
 }
@@ -379,7 +385,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                 ['Signal Matrix Active', '#0f4c4c'],
                 ['Educational Guide', '#5eaaa2'],
               ].map(([label, color]) => (
-                <div key={label} className="flex items-center gap-2 rounded-full border border-[#0d746e]/20 bg-white/85 px-3 py-2 text-[10px] font-bold uppercase tracking-[.08em] text-slate-700 shadow-sm backdrop-blur-md">
+                <div key={label} className="threat-radar-chip flex items-center gap-2 rounded-full border border-[#0d746e]/20 bg-white/85 px-3 py-2 text-[10px] font-bold uppercase tracking-[.08em] text-slate-700 shadow-sm backdrop-blur-md">
                   <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />
                   {label}
                 </div>
