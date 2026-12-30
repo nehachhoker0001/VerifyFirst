@@ -189,7 +189,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-8 lg:px-6">
+      <main className="mx-auto max-w-[1280px] px-4 py-8 lg:px-6">
         <div className="mb-8 rounded-2xl px-6 py-8 md:px-10 md:py-10" style={{ background: 'radial-gradient(circle at 20% 20%, #EFF6FF 0%, #F0FDFA 45%, #F8FAFC 100%)' }}>
           <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[.2em] text-[var(--teal-accent)]">
             <Sparkles className="h-4 w-4" /> Multi-channel threat analysis
@@ -198,16 +198,16 @@ export default function App() {
           <p className="mt-3 max-w-3xl text-base leading-7 text-[#475569] md:text-lg">Paste suspicious content for instant, easy-to-understand risk analysis.</p>
         </div>
 
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_420px]">
+        <div className="main-analysis-grid">
           <section className="h-auto overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)]" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
-            <div className="grid grid-cols-2 border-b border-[var(--border-subtle)] md:grid-cols-5">
+            <div className="channel-tabs border-b border-[var(--border-subtle)]">
               {modes.map((item) => {
                 const Icon = item.icon
                 const active = mode === item.id
                 return (
                   <button key={item.id} onClick={() => switchMode(item.id)}
-                    className={`flex items-center justify-center gap-2 border-b-2 px-3 py-4 text-sm font-semibold transition md:border-b-0 md:border-r md:last:border-r-0 ${active ? 'bg-white text-[var(--navy-primary)]' : 'border-transparent text-slate-600 hover:bg-[var(--tint-blue)] hover:text-[#1F2937]'}`}
-                    style={active ? { borderBottomColor: item.accent } : undefined}>
+                    className={`flex min-w-0 items-center justify-center gap-2 rounded-[10px] border px-2 py-2.5 text-sm font-bold transition ${active ? 'text-white' : 'text-slate-600 hover:bg-[var(--tint-blue)] hover:text-[#1F2937]'}`}
+                    style={active ? { backgroundColor: item.accent, borderColor: item.accent } : { backgroundColor: item.tint, borderColor: item.accent }}>
                     <Icon className="h-4 w-4" style={active ? { color: item.accent } : undefined} /> {item.label}
                   </button>
                 )
