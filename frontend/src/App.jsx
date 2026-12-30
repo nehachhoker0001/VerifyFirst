@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle, ArrowRight, BriefcaseBusiness, CheckCircle2,
   ExternalLink, Globe2, Loader2, LockKeyhole, Mail, Menu, MessageCircle,
-  ClipboardPaste, ImagePlus, PhoneCall, QrCode, Siren, Shield, ShieldAlert, Sparkles, Smartphone, Trash2, X,
+  ClipboardPaste, ImagePlus, PhoneCall, QrCode, Shield, ShieldAlert, Sparkles, Smartphone, Trash2, X,
 } from 'lucide-react'
 import ResultCard from './components/ResultCard'
+import ReportScamPage from './components/ReportScamPage'
 import { fallbackAnalyze } from './fallbackAnalyzer'
 import jsQR from 'jsqr'
 import { recognize } from 'tesseract.js'
@@ -120,7 +121,7 @@ export default function App() {
   const [dialToast, setDialToast] = useState(null)
   const [history, setHistory] = useState(() => JSON.parse(localStorage.getItem('VerifyFirst_history') || '[]'))
   const [mobileNav, setMobileNav] = useState(false)
-  const [reportDetails, setReportDetails] = useState('')
+  const [showReportForm, setShowReportForm] = useState(false)
   const [pasteFeedback, setPasteFeedback] = useState(null)
   const [sourceText, setSourceText] = useState('')
   const [scanPreview, setScanPreview] = useState('')
@@ -313,6 +314,10 @@ export default function App() {
       triggerAlert(data)
     }
     setLoading(false)
+  }
+
+  if (showReportForm) {
+    return <ReportScamPage onClose={() => setShowReportForm(false)} />
   }
 
   return (
@@ -570,30 +575,21 @@ export default function App() {
 
           <aside id="threat-intel" className="scroll-mt-24" style={{ alignSelf: 'start' }}>
             <div className="rounded-[16px] border border-[#F0E4BD] p-5 shadow-sm" style={{ background: '#FFF9E8' }}>
-              <div className="mb-3 h-1 w-12 rounded-full bg-[var(--navy-primary)]" />
-              <h3 className="flex items-center gap-2 text-lg font-semibold text-[#101D3A]"><Siren className="h-5 w-5 text-[#A86B12]" /> Report a Scam</h3>
-              <p className="mt-2 text-base leading-6 text-[#1F2937]">Have you been targeted or lost money? Report the details to India's National Cyber Crime Reporting Portal.</p>
-              <label className="mt-4 block">
-                <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#101D3A]/70">Brief incident details</span>
-                <textarea
-                  value={reportDetails}
-                  onChange={(e) => setReportDetails(e.target.value)}
-                  rows={3}
-                  placeholder="What happened, when, and to whom?"
-                  className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-3 text-base text-[#1F2937] placeholder:text-slate-400 focus:border-[#2457D6] focus:ring-2 focus:ring-[#2457D6]/15"
-                />
-              </label>
-              <a
-                href="https://cybercrime.gov.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#2457D6] text-sm font-bold text-white transition hover:bg-[#1D46B8]"
+              <h3 className="flex items-center gap-2 text-lg font-semibold text-[#101D3A]">
+                <ShieldAlert className="h-5 w-5 shrink-0 text-[#A86B12]" />
+                Help Us Detect More Scams
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-[#1F2937]">
+                Encountered a suspicious link, message or fraudulent opportunity? Share your experience and help us improve scam detection.
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowReportForm(true)}
+                className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#2457D6] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#1D46B8]"
               >
-                Open official reporting portal <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-              <a href="tel:1930" onClick={() => showDialToast('1930')} className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-blue-300 text-sm font-bold text-[#2457D6] hover:bg-white">
-                <PhoneCall className="h-3.5 w-3.5" /> Call Cyber Crime Helpline 1930
-              </a>
+                Report a Scam <ArrowRight className="h-4 w-4" />
+              </button>
+              <p className="mt-3 text-xs text-slate-600">Your report can help protect others.</p>
             </div>
           </aside>
         </div>
