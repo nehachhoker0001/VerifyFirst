@@ -20,9 +20,40 @@
 body { margin: 0; background: var(--bg-page); color: #1F2937; min-width: 320px; }
 textarea, input { outline: none; }
 textarea::placeholder, input::placeholder { color: #94A3B8; }
-.grid-bg {
-  background-image: linear-gradient(rgba(148,163,184,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.10) 1px, transparent 1px);
-  background-size: 32px 32px;
+.live-bg-waves {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: #F4F7FB;
+}
+.live-wave {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  height: 100%;
+  will-change: transform;
+  animation: liveAuroraMove 14s ease-in-out infinite alternate;
+}
+.live-wave path { stroke: none; }
+.live-wave-teal {
+  top: -8%;
+  fill: rgba(13, 148, 136, 0.14);
+}
+.live-wave-blue {
+  bottom: -12%;
+  fill: rgba(37, 99, 235, 0.12);
+  animation-delay: -7s;
+  animation-duration: 18s;
+}
+@keyframes liveAuroraMove {
+  0% { transform: translate3d(-3%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.04); }
+  100% { transform: translate3d(-1%, 7%, 0) scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-wave { animation: none; }
 }
 .scrollbar::-webkit-scrollbar { width: 8px; }
 .scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }

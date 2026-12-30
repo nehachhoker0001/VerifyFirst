@@ -168,7 +168,15 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen grid-bg bg-[#F4F7FB] text-[#1F2937]">
+    <div className="min-h-screen bg-[#F4F7FB] text-[#1F2937]">
+      <div className="live-bg-waves" aria-hidden="true">
+        <svg className="live-wave live-wave-teal" viewBox="0 0 1440 900" preserveAspectRatio="none">
+          <path d="M-120,220 C240,40 520,420 860,210 C1120,48 1320,230 1560,120 L1560,520 C1260,650 1080,430 820,610 C470,850 220,470 -120,650 Z" />
+        </svg>
+        <svg className="live-wave live-wave-blue" viewBox="0 0 1440 900" preserveAspectRatio="none">
+          <path d="M-160,520 C140,300 430,680 760,470 C1040,290 1260,520 1600,300 L1600,760 C1280,920 1040,650 730,820 C400,1000 130,670 -160,840 Z" />
+        </svg>
+      </div>
       <div className="h-[52px] bg-[#060D1F] px-6 text-white">
         <div className="mx-auto flex h-full max-w-[1160px] items-center justify-end gap-2">
           <a href="tel:112" onClick={() => showDialToast('112')} className="flex h-9 items-center gap-2 rounded-full bg-[#DC2626] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-red-700">
