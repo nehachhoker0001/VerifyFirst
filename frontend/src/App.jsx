@@ -283,11 +283,11 @@ export default function App() {
           <a href="tel:112" onClick={() => showDialToast('112')} className="flex min-h-9 items-center justify-center gap-1.5 rounded-full bg-red-600 px-2 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-red-700 sm:h-9 sm:gap-2 sm:px-4 sm:py-0 sm:text-sm">
             <PhoneCall className="h-4 w-4" /> Emergency: 112
           </a>
-          <a href="tel:1930" onClick={() => showDialToast('1930')} className="flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-blue-300 bg-[#2457D6] px-2 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-[#1D46B8] sm:h-9 sm:gap-2 sm:px-4 sm:py-0 sm:text-sm">
-            <PhoneCall className="h-4 w-4" /> Cyber Crime Helpline: 1930
+          <a href="tel:1930" onClick={() => showDialToast('1930')} className="col-span-2 flex h-10 w-full items-center justify-center gap-2 rounded-full border border-[#A9D7C8] bg-[#D9EFE6] px-3 py-2 text-center text-xs font-bold text-[#176B58] shadow-sm transition-colors duration-200 hover:bg-[#BFE3D4] sm:col-span-1 sm:h-9 sm:w-[250px] sm:px-4 sm:py-0 sm:text-sm">
+            <PhoneCall className="h-4 w-4 text-[#176B58]" /> Cyber Crime Helpline: 1930
           </a>
-          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="col-span-2 flex min-h-9 items-center justify-center gap-2 rounded-full bg-[#2457D6] px-3 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-[#1D46B8] sm:col-span-1 sm:h-9 sm:px-4 sm:py-0 sm:text-sm">
-            Report at cybercrime.gov.in <ExternalLink className="h-4 w-4" />
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="col-span-2 flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#2457D6] px-3 py-2 text-center text-xs font-bold text-white shadow-sm transition-colors duration-200 hover:bg-[#1D46B8] sm:col-span-1 sm:h-9 sm:w-[250px] sm:px-4 sm:py-0 sm:text-sm">
+            Report at cybercrime.gov.in <ExternalLink className="h-4 w-4 text-white" />
           </a>
         </div>
       </div>
