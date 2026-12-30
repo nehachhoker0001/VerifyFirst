@@ -90,6 +90,11 @@ const samples = [
 ]
 
 const emptyForm = { url: '', sender: '', subject: '', body: '' }
+const REPORT_PATH = '/report'
+
+function isReportPath() {
+  return window.location.pathname.replace(/\/+$/, '') === REPORT_PATH
+}
 
 function Field({ label, value, onChange, placeholder, multiline = false, accent, focusRing }) {
   const common = {
@@ -121,7 +126,7 @@ export default function App() {
   const [dialToast, setDialToast] = useState(null)
   const [history, setHistory] = useState(() => JSON.parse(localStorage.getItem('VerifyFirst_history') || '[]'))
   const [mobileNav, setMobileNav] = useState(false)
-  const [showReportForm, setShowReportForm] = useState(false)
+  const [showReportForm, setShowReportForm] = useState(isReportPath)
   const [pasteFeedback, setPasteFeedback] = useState(null)
   const [sourceText, setSourceText] = useState('')
   const [scanPreview, setScanPreview] = useState('')
@@ -130,6 +135,20 @@ export default function App() {
   const fileInputRef = useRef(null)
   const activeMode = useMemo(() => modes.find((m) => m.id === mode), [mode])
   const availableSamples = samples.filter((sample) => sample.mode === mode)
+
+  useEffect(() => {
+    if (isReportPath() && !window.history.state?.verifyFirstReportPage) {
+      window.history.replaceState({ verifyFirstScannerPage: true }, '', '/')
+      window.history.pushState({ verifyFirstReportPage: true }, '', REPORT_PATH)
+    }
+
+    function syncReportRoute() {
+      setShowReportForm(isReportPath())
+    }
+
+    window.addEventListener('popstate', syncReportRoute)
+    return () => window.removeEventListener('popstate', syncReportRoute)
+  }, [])
 
   function update(field, value) {
     setSelectedSample('')
@@ -160,6 +179,23 @@ export default function App() {
     setSelectedSample('')
     setResult(null)
     setError('')
+  }
+
+  function openReportForm() {
+    if (!isReportPath()) {
+      window.history.pushState({ verifyFirstReportPage: true }, '', REPORT_PATH)
+    }
+    setShowReportForm(true)
+  }
+
+  function returnToScanner() {
+    if (window.history.state?.verifyFirstReportPage) {
+      window.history.back()
+      return
+    }
+
+    window.history.replaceState({ verifyFirstScannerPage: true }, '', '/')
+    setShowReportForm(false)
   }
 
   function applySample(sample) {
@@ -317,7 +353,7 @@ export default function App() {
   }
 
   if (showReportForm) {
-    return <ReportScamPage onClose={() => setShowReportForm(false)} />
+    return <ReportScamPage onClose={returnToScanner} />
   }
 
   return (
@@ -584,7 +620,7 @@ export default function App() {
               </p>
               <button
                 type="button"
-                onClick={() => setShowReportForm(true)}
+                onClick={openReportForm}
                 className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#2457D6] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#1D46B8]"
               >
                 Report a Scam <ArrowRight className="h-4 w-4" />
