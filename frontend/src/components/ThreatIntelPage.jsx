@@ -110,7 +110,6 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
     const context = canvas.getContext('2d')
     if (!context) return undefined
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const pointer = { x: -1000, y: -1000, active: false }
     let width = window.innerWidth
     let height = window.innerHeight
@@ -119,13 +118,13 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
 
     function createNode() {
       const angle = Math.random() * Math.PI * 2
-      const speed = 0.08 + Math.random() * 0.16
+      const speed = 0.4 + Math.random() * 0.5
       return {
         x: Math.random() * width,
         y: Math.random() * height,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        radius: 2 + Math.random() * 1.5,
+        radius: 2.5 + Math.random() * 1.5,
         phase: Math.random() * Math.PI * 2,
         phaseSpeed: 0.006 + Math.random() * 0.008,
       }
@@ -137,14 +136,14 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
       width = window.innerWidth
       height = window.innerHeight
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      canvas.width = Math.round(width * dpr)
-      canvas.height = Math.round(height * dpr)
+      canvas.width = window.innerWidth * dpr
+      canvas.height = window.innerHeight * dpr
       canvas.style.width = `${width}px`
       canvas.style.height = `${height}px`
       context.setTransform(dpr, 0, 0, dpr, 0, 0)
 
       if (!nodes.length) {
-        nodes = Array.from({ length: 62 }, createNode)
+        nodes = Array.from({ length: 65 }, createNode)
       } else if (previousWidth && previousHeight) {
         nodes.forEach((node) => {
           node.x = (node.x / previousWidth) * width
@@ -167,16 +166,14 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
       context.clearRect(0, 0, width, height)
 
       for (const node of nodes) {
-        if (!reducedMotion) {
-          node.phase += node.phaseSpeed
-          node.x += node.vx + Math.sin(node.phase) * 0.055
-          node.y += node.vy + Math.cos(node.phase * 0.83) * 0.055
+        node.phase += node.phaseSpeed
+        node.x += node.vx + Math.sin(node.phase) * 0.18
+        node.y += node.vy + Math.cos(node.phase * 0.83) * 0.18
 
-          if (node.x < -8) node.x = width + 8
-          if (node.x > width + 8) node.x = -8
-          if (node.y < -8) node.y = height + 8
-          if (node.y > height + 8) node.y = -8
-        }
+        if (node.x < -8) node.x = width + 8
+        if (node.x > width + 8) node.x = -8
+        if (node.y < -8) node.y = height + 8
+        if (node.y > height + 8) node.y = -8
       }
 
       for (let i = 0; i < nodes.length; i += 1) {
@@ -186,11 +183,11 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
           const dx = first.x - second.x
           const dy = first.y - second.y
           const distance = Math.sqrt(dx * dx + dy * dy)
-          if (distance < 150) {
+          if (distance < 160) {
             context.beginPath()
             context.moveTo(first.x, first.y)
             context.lineTo(second.x, second.y)
-            context.strokeStyle = `rgba(249, 115, 22, ${0.28 * (1 - distance / 150)})`
+            context.strokeStyle = `rgba(249, 115, 22, ${0.32 * (1 - distance / 160)})`
             context.lineWidth = 1.1
             context.stroke()
           }
@@ -201,11 +198,11 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
           const dx = node.x - pointer.x
           const dy = node.y - pointer.y
           const distance = Math.sqrt(dx * dx + dy * dy)
-          if (distance < 150) {
+          if (distance < 160) {
             context.beginPath()
             context.moveTo(node.x, node.y)
             context.lineTo(pointer.x, pointer.y)
-            context.strokeStyle = `rgba(234, 88, 12, ${0.35 * (1 - distance / 150)})`
+            context.strokeStyle = `rgba(234, 88, 12, ${0.35 * (1 - distance / 160)})`
             context.lineWidth = 1.1
             context.stroke()
           }
@@ -220,13 +217,11 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
 
         context.beginPath()
         context.arc(node.x, node.y, node.radius, 0, Math.PI * 2)
-        context.fillStyle = 'rgba(234, 88, 12, 0.42)'
+        context.fillStyle = 'rgba(234, 88, 12, 0.55)'
         context.fill()
       }
 
-      if (!reducedMotion) {
-        animationFrame = window.requestAnimationFrame(draw)
-      }
+      animationFrame = window.requestAnimationFrame(draw)
     }
 
     resize()
@@ -244,8 +239,9 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
   }, [])
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#fffbf7] via-[#fff2e6] to-[#ffe6cc] text-slate-800">
-      <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-0" aria-hidden="true" />
+    <div className="relative min-h-screen overflow-hidden bg-transparent text-slate-800">
+      <div className="pointer-events-none fixed inset-0 -z-20 bg-gradient-to-br from-[#fffaf5] via-[#ffefe0] to-[#ffe2c6]" aria-hidden="true" />
+      <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 h-full w-full -z-10" aria-hidden="true" />
 
       <header className="sticky top-0 z-30 border-b border-orange-200/70 bg-[#fffbf7]/85 backdrop-blur-md">
         <div className="mx-auto max-w-[1160px] px-4 lg:px-6">
