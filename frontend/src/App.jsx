@@ -604,7 +604,7 @@ export default function App() {
               </button>
               <p id="about" className="mt-3 flex scroll-mt-24 items-center justify-center gap-1.5 text-center text-xs leading-5 text-slate-500">
                 <LockKeyhole className="h-3.5 w-3.5 text-[var(--teal-accent)]" />
-                Your privacy matters: Your personal information is not used or shared for AI training without your consent. Submitted data may help improve scam detection.
+                Your Privacy Matters: Submitted content is processed to assess scam risk and may be sent to our AI analysis provider. Avoid including sensitive personal information.
               </p>
             </div>
           </section>
