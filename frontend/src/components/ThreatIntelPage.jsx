@@ -118,13 +118,13 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
 
     function createNode() {
       const angle = Math.random() * Math.PI * 2
-      const speed = 0.4 + Math.random() * 0.5
+      const speed = 0.25 + Math.random() * 0.2
       return {
         x: Math.random() * width,
         y: Math.random() * height,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        radius: 2.5 + Math.random() * 1.5,
+        radius: 1.4 + Math.random() * 0.4,
         phase: Math.random() * Math.PI * 2,
         phaseSpeed: 0.006 + Math.random() * 0.008,
       }
@@ -167,8 +167,8 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
 
       for (const node of nodes) {
         node.phase += node.phaseSpeed
-        node.x += node.vx + Math.sin(node.phase) * 0.18
-        node.y += node.vy + Math.cos(node.phase * 0.83) * 0.18
+        node.x += node.vx + Math.sin(node.phase) * 0.08
+        node.y += node.vy + Math.cos(node.phase * 0.83) * 0.08
 
         if (node.x < -8) node.x = width + 8
         if (node.x > width + 8) node.x = -8
@@ -183,12 +183,12 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
           const dx = first.x - second.x
           const dy = first.y - second.y
           const distance = Math.sqrt(dx * dx + dy * dy)
-          if (distance < 160) {
+          if (distance < 135) {
             context.beginPath()
             context.moveTo(first.x, first.y)
             context.lineTo(second.x, second.y)
-            context.strokeStyle = `rgba(249, 115, 22, ${0.32 * (1 - distance / 160)})`
-            context.lineWidth = 1.1
+            context.strokeStyle = `rgba(251, 146, 60, ${0.13 * (1 - distance / 135)})`
+            context.lineWidth = 0.65
             context.stroke()
           }
         }
@@ -198,12 +198,12 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
           const dx = node.x - pointer.x
           const dy = node.y - pointer.y
           const distance = Math.sqrt(dx * dx + dy * dy)
-          if (distance < 160) {
+          if (distance < 135) {
             context.beginPath()
             context.moveTo(node.x, node.y)
             context.lineTo(pointer.x, pointer.y)
-            context.strokeStyle = `rgba(234, 88, 12, ${0.35 * (1 - distance / 160)})`
-            context.lineWidth = 1.1
+            context.strokeStyle = `rgba(234, 88, 12, ${0.18 * (1 - distance / 135)})`
+            context.lineWidth = 0.7
             context.stroke()
           }
         }
@@ -211,13 +211,8 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
 
       for (const node of nodes) {
         context.beginPath()
-        context.arc(node.x, node.y, node.radius + 4.5, 0, Math.PI * 2)
-        context.fillStyle = 'rgba(251, 146, 60, 0.18)'
-        context.fill()
-
-        context.beginPath()
         context.arc(node.x, node.y, node.radius, 0, Math.PI * 2)
-        context.fillStyle = 'rgba(234, 88, 12, 0.55)'
+        context.fillStyle = 'rgba(234, 88, 12, 0.22)'
         context.fill()
       }
 
