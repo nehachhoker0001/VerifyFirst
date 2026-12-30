@@ -144,7 +144,7 @@ function HighlightedBait({ text, highlights, highlightTraps, activeTrigger, onTr
     highlightTraps && highlights.some((item) => item.toLowerCase() === part.toLowerCase())
       ? (
           <button type="button" key={`${part}-${index}`} onClick={() => onTrigger(part)} onMouseEnter={() => onTrigger(part)}
-            aria-pressed={activeTrigger === part} className="rounded border-b-2 border-rose-400 bg-rose-500/20 px-1.5 py-0.5 font-semibold text-rose-200">
+            aria-pressed={activeTrigger === part} className="rounded border-b-2 border-rose-500 bg-rose-100 px-1.5 py-0.5 font-semibold text-rose-900">
             {part}
           </button>
         )
@@ -265,7 +265,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             context.beginPath()
             context.moveTo(nodes[i].x, nodes[i].y)
             context.lineTo(nodes[j].x, nodes[j].y)
-            context.strokeStyle = `rgba(56, 189, 248, ${0.13 * (1 - distance / 145)})`
+            context.strokeStyle = `rgba(0, 243, 255, ${0.13 * (1 - distance / 145)})`
             context.lineWidth = 0.65
             context.stroke()
           }
@@ -278,7 +278,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             context.beginPath()
             context.moveTo(nodes[i].x, nodes[i].y)
             context.lineTo(pointer.x, pointer.y)
-            context.strokeStyle = `rgba(56, 189, 248, ${0.18 * (1 - distance / 145)})`
+            context.strokeStyle = `rgba(0, 243, 255, ${0.18 * (1 - distance / 145)})`
             context.lineWidth = 0.7
             context.stroke()
           }
@@ -287,7 +287,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
       nodes.forEach((node) => {
         context.beginPath()
         context.arc(node.x, node.y, node.radius, 0, Math.PI * 2)
-        context.fillStyle = 'rgba(56, 189, 248, 0.28)'
+        context.fillStyle = 'rgba(0, 255, 136, 0.28)'
         context.fill()
       })
       animationFrame = window.requestAnimationFrame(draw)
@@ -313,11 +313,11 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#060d18] text-slate-300">
+    <div className="relative min-h-screen overflow-hidden bg-[#050a14] text-slate-300">
       <div className="threat-cyber-grid" aria-hidden="true" />
       <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-0 h-full w-full" aria-hidden="true" />
 
-      <header className="sticky top-0 z-30 border-b border-cyan-400/15 bg-[#060d18]/85 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-cyan-400/15 bg-[#050a14]/85 backdrop-blur-md">
         <div className="mx-auto max-w-[1160px] px-4 lg:px-6">
           <div className="grid min-h-16 grid-cols-[1fr_auto] items-center gap-3 py-2 md:grid-cols-[1fr_auto_1fr]">
             <a href="/" onClick={(event) => { event.preventDefault(); onHome() }} className="text-base font-bold tracking-tight text-white">
@@ -343,7 +343,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
               <Shield className="h-4 w-4" />
               Threat Intelligence &amp; Scam Patterns
             </p>
-            <h1 className="mt-5 text-4xl font-bold tracking-tight text-white lg:text-5xl">Recognize the pattern.</h1>
+            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white lg:text-5xl">Recognize the pattern.</h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-slate-300">
               Understand common scam signals and pause before trust becomes a costly decision.
             </p>
@@ -355,7 +355,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                   onClick={() => chooseQuickFilter(filter)}
                   className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${
                     quickFilter === filter
-                      ? 'border-cyan-400/50 bg-cyan-400/10 text-cyan-300 shadow-[0_0_16px_rgba(56,189,248,.12)]'
+                      ? 'border-[#00f3ff]/50 bg-[#00f3ff]/15 text-[#00f3ff] shadow-[0_0_16px_rgba(0,243,255,.12)]'
                       : 'border-cyan-400/15 bg-white/5 text-slate-300 hover:border-cyan-400/35 hover:text-white'
                   }`}
                 >
@@ -367,7 +367,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
           <div className="relative z-10">
             <ThreatRadar />
             <div className="absolute right-0 top-8 hidden flex-col gap-2 md:flex">
-              {['6 Scam Archetypes', 'Signal Matrix Active', 'Live Pattern Guide'].map((label, index) => (
+              {['6 Scam Archetypes', 'Signal Matrix Active', 'Educational Guide'].map((label, index) => (
                 <div key={label} className="flex items-center gap-2 rounded-full border border-cyan-400/20 bg-[#0A1222]/75 px-3 py-2 text-[10px] font-bold uppercase tracking-[.08em] text-slate-200 shadow-sm backdrop-blur-md">
                   <span className={`h-1.5 w-1.5 rounded-full ${index === 1 ? 'bg-[#00ff88]' : 'bg-[#00f3ff]'}`} />
                   {label}
@@ -407,7 +407,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                   onClick={() => setSelectedIndex(globalIndex)}
                   className={`flex min-w-[178px] snap-start items-center gap-2.5 rounded-full px-3 py-2.5 text-left text-xs font-bold transition ${
                     active
-                      ? 'border border-cyan-400/50 bg-[#111f33] text-white shadow-lg shadow-cyan-950/40'
+                      ? 'border border-[#00f3ff]/50 bg-[#00f3ff]/15 text-[#00f3ff] shadow-[0_0_16px_rgba(0,243,255,.12)]'
                       : 'border border-cyan-400/15 bg-[#0A1222]/70 text-slate-300 hover:border-cyan-400/35 hover:text-white'
                   }`}>
                   <Icon className="h-4 w-4 shrink-0 text-[#00f3ff]" />
@@ -420,14 +420,14 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
 
           <div className="grid items-start gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <article className="overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#0c1626]/90 shadow-xl">
+              <article className="overflow-hidden rounded-3xl border border-cyan-400/25 bg-[#0A1222]/75 shadow-[0_20px_50px_rgba(0,243,255,.06)] backdrop-blur-md">
                 <div className="border-b border-cyan-400/15 bg-[#0A1222]/90 px-4 py-3">
                   <div className="flex items-center justify-between gap-3">
                     <div><p className="text-xs font-bold text-white">{selected.sender}</p><p className="mt-0.5 text-[10px] text-slate-400">Today • 10:24 AM</p></div>
                     <button type="button" aria-pressed={highlightTraps} onClick={() => setHighlightTraps((value) => !value)} className="flex items-center gap-2 text-[11px] font-bold text-slate-300">
                       Highlight Traps
                       <span className={`relative h-5 w-9 rounded-full transition ${highlightTraps ? 'bg-[#00f3ff]' : 'bg-slate-700'}`}>
-                        <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-[#060d18] shadow transition ${highlightTraps ? 'left-[18px]' : 'left-0.5'}`} />
+                        <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-[#050a14] shadow transition ${highlightTraps ? 'left-[18px]' : 'left-0.5'}`} />
                       </span>
                     </button>
                   </div>
@@ -448,15 +448,13 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             </div>
 
             <article className="lg:col-span-6">
-              <p className="text-xs font-bold uppercase tracking-[.15em] text-cyan-300">{selected.category}</p>
+              <p className="text-xs font-bold uppercase tracking-[.15em] text-[#00ff88]">{selected.category}</p>
               <div className="mt-2 flex flex-wrap items-center gap-3">
                 <h3 className="text-3xl font-bold tracking-tight text-white">{selected.name}</h3>
                 <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold ${
-                  selected.risk === 'Critical'
-                    ? 'border-rose-500/30 bg-rose-500/15 text-rose-300'
-                    : 'border-amber-500/30 bg-amber-500/15 text-amber-300'
+                  selected.risk === 'Critical' ? 'border-rose-400/30 bg-rose-500/10 text-rose-300' : 'border-amber-400/30 bg-amber-500/10 text-amber-300'
                 }`}>
-                  <span className={`h-1.5 w-1.5 rounded-full ${selected.risk === 'Critical' ? 'bg-rose-400' : 'bg-amber-400'}`} />{selected.risk}
+                  <span className={`h-1.5 w-1.5 rounded-full ${selected.risk === 'Critical' ? 'bg-rose-500' : 'bg-amber-500'}`} />{selected.risk}
                 </span>
               </div>
               <p className="mt-3 text-base leading-7 text-slate-300">{selected.summary}</p>
@@ -479,7 +477,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                 </div>
               </div>
               <button type="button" onClick={() => onTestSample?.(selected.sampleId)}
-                className="mt-8 w-full rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_0_24px_rgba(56,189,248,.18)] transition hover:from-cyan-400 hover:to-blue-500">
+                className="mt-8 w-full rounded-xl bg-gradient-to-r from-cyan-500 to-[#00b8a6] px-6 py-3.5 text-sm font-semibold text-[#050a14] shadow-[0_0_24px_rgba(0,243,255,.16)] transition hover:brightness-110">
                 Test Sample in Analyzer <ArrowRight className="ml-1 inline h-4 w-4" />
               </button>
             </article>
