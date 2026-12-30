@@ -198,8 +198,8 @@ export default function App() {
           <p className="mt-3 max-w-3xl text-base leading-7 text-[#475569] md:text-lg">Paste suspicious content for instant, easy-to-understand risk analysis.</p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
-          <section className="overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)]" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_420px]">
+          <section className="h-auto overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)]" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
             <div className="grid grid-cols-2 border-b border-[var(--border-subtle)] md:grid-cols-5">
               {modes.map((item) => {
                 const Icon = item.icon
@@ -262,7 +262,8 @@ export default function App() {
             </div>
           </section>
 
-          <aside className="space-y-6">
+          <aside className="space-y-6" style={{ alignSelf: 'start' }}>
+            {result && <ResultCard result={result} mode={mode} sourceText={sourceText} compact />}
             <div className="rounded-[16px] border border-[#FDE68A] bg-[#FFFBEB] p-5" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
               <div className="mb-3 h-1 w-12 rounded-full bg-[var(--navy-primary)]" />
               <h3 className="flex items-center gap-2 text-lg font-semibold text-[#0B1F3A]"><Siren className="h-5 w-5 text-[#1D4ED8]" /> Report a Scam</h3>
@@ -328,7 +329,6 @@ export default function App() {
           </div>
         </section>
 
-        <ResultCard result={result} mode={mode} sourceText={sourceText} />
       </main>
       {smsToast && (
         <div className="fixed bottom-5 right-5 z-50 w-[calc(100%-40px)] rounded-2xl border border-blue-200 bg-white p-4 shadow-2xl sm:w-[380px]">

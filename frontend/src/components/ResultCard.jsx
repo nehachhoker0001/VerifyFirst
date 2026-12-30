@@ -13,7 +13,7 @@ function HighlightedMessage({ text }) {
   )
 }
 
-export default function ResultCard({ result, mode, sourceText }) {
+export default function ResultCard({ result, mode, sourceText, compact = false }) {
   if (!result) return null
   const score = result.riskScore
   const color = score >= 70 ? 'var(--status-danger)' : score >= 35 ? 'var(--status-warn)' : 'var(--status-safe)'
@@ -27,15 +27,15 @@ export default function ResultCard({ result, mode, sourceText }) {
       <div className="border-b border-slate-200 px-5 py-4">
         <h2 className="flex items-center gap-2 text-xl font-bold text-[#0B1F3A]"><ShieldAlert className="h-6 w-6 text-[#1D4ED8]" /> Analysis Report</h2>
       </div>
-      <div className="grid gap-8 p-5 md:grid-cols-[260px_1fr] md:p-8">
-        <div className="flex flex-col items-center rounded-2xl border border-slate-200 p-5 md:border-y-0 md:border-l-0 md:border-r md:p-6 md:pr-8" style={{ backgroundColor: riskBackground }}>
-          <div className="relative h-44 w-44">
+      <div className={`grid gap-6 p-5 ${compact ? 'grid-cols-1' : 'md:grid-cols-[260px_1fr] md:p-8'}`}>
+        <div className="flex flex-col items-center rounded-2xl border border-slate-200 p-5" style={{ backgroundColor: riskBackground, alignSelf: 'start' }}>
+          <div className={compact ? 'relative h-36 w-36' : 'relative h-44 w-44'}>
             <svg viewBox="0 0 120 120" className="-rotate-90">
               <circle cx="60" cy="60" r="54" fill="none" stroke="#E2E8F0" strokeWidth="8" />
               <circle cx="60" cy="60" r="54" fill="none" stroke={color} strokeWidth="8" strokeLinecap="round" strokeDasharray={`${dash} ${circumference - dash}`} />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-6xl font-black" style={{ color }}>{score}</span><span className="mt-1 text-sm font-bold uppercase tracking-widest text-slate-500">/ 100</span>
+              <span className={compact ? 'text-5xl font-black' : 'text-6xl font-black'} style={{ color }}>{score}</span><span className="mt-1 text-sm font-bold uppercase tracking-widest text-slate-500">/ 100</span>
             </div>
           </div>
           <span className="mt-3 rounded-full px-5 py-2 text-base font-black" style={{ color, backgroundColor: badgeBackground }}>{riskLabel}</span>
@@ -49,7 +49,7 @@ export default function ResultCard({ result, mode, sourceText }) {
           )}
           <p className="text-base leading-7 text-[#1F2937]">{result.summary}</p>
           {result.aiAssessment && <div className="mt-4 rounded-lg border border-blue-200 bg-blue-50 p-4 text-base leading-6 text-[#1F2937]"><b className="text-[#0B1F3A]">AI assessment:</b> {result.aiAssessment}</div>}
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <div className={compact ? 'mt-5 space-y-5' : 'mt-6 grid gap-6 md:grid-cols-2'}>
             <div>
               <h3 className="mb-3 flex items-center gap-2 text-base font-bold text-[#B91C1C]"><AlertTriangle className="h-5 w-5" /> Red flags detected</h3>
               <ul className="space-y-3">{result.redFlags.map((flag) => <li key={flag} className="flex gap-2 text-base leading-6 text-[#1F2937]"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#B91C1C]" /><b>{flag}</b></li>)}</ul>
