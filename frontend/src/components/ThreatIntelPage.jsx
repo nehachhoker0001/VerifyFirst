@@ -9,6 +9,7 @@ import PrimaryNavigation from './PrimaryNavigation'
 const threats = [
   {
     name: 'Fake Job & Internship Offers',
+    tabLabel: 'Fake Jobs',
     category: 'Jobs & Internships',
     risk: 'High',
     icon: BriefcaseBusiness,
@@ -19,9 +20,15 @@ const threats = [
     highlights: ['₹500 registration fee', 'selected'],
     hooks: ['Promising selection without an interview', 'Creating urgency around a small registration fee', 'Moving the conversation into WhatsApp'],
     flags: ['Upfront fee', 'Unrealistic pay', 'Personal messaging channel'],
+    safeSteps: ['Verify the recruiter through the company’s official careers page', 'Never pay to apply or confirm a job'],
+    trapExplanations: {
+      '₹500 registration fee': 'A real employer does not normally require an upfront fee to reserve or confirm a job.',
+      selected: 'Instant selection without a credible interview is designed to create urgency and lower your guard.',
+    },
   },
   {
     name: 'Fake KYC and Bank Alerts',
+    tabLabel: 'KYC & Bank',
     category: 'Banking & Bills',
     risk: 'Critical',
     icon: Banknote,
@@ -32,9 +39,16 @@ const threats = [
     highlights: ['URGENT', 'blocked', 'Share the OTP'],
     hooks: ['Imitating an official bank or KYC notice', 'Threatening immediate account loss', 'Requesting a one-time verification code'],
     flags: ['Account-block threat', 'OTP request', 'Link outside official app'],
+    safeSteps: ['Open the bank app directly or call the number printed on your card', 'Banks and support staff should never ask you to share an OTP'],
+    trapExplanations: {
+      URGENT: 'The countdown language pressures you to act before verifying the message.',
+      blocked: 'A threat of account loss creates fear and discourages careful review.',
+      'Share the OTP': 'Sharing an OTP can let another person authorize a transaction or account change.',
+    },
   },
   {
     name: 'Electricity Bill Scams',
+    tabLabel: 'Electricity Bill',
     category: 'Banking & Bills',
     risk: 'High',
     icon: Zap,
@@ -45,9 +59,16 @@ const threats = [
     highlights: ['Power cut', '30 minutes', 'scanning this QR'],
     hooks: ['Threatening an essential service disruption', 'Using a very short payment deadline', 'Routing payment through an unusual QR'],
     flags: ['Disconnection threat', 'Short deadline', 'Unknown QR or URL'],
+    safeSteps: ['Check the bill through the utility’s official app or website', 'Never scan an unsolicited QR code for a utility payment'],
+    trapExplanations: {
+      'Power cut': 'A disconnection threat creates fear and pushes you toward an immediate payment.',
+      '30 minutes': 'A very short deadline reduces time for independent verification.',
+      'scanning this QR': 'A QR code can open a payment request rather than a verified utility account.',
+    },
   },
   {
     name: 'Phishing Websites',
+    tabLabel: 'Phishing',
     category: 'Web & Phishing',
     risk: 'Critical',
     icon: Globe2,
@@ -58,9 +79,16 @@ const threats = [
     highlights: ['verify your account', '10 minutes', 'northstarbank-verify.example'],
     hooks: ['Copying familiar account and security language', 'Shortening the time for careful review', 'Sending a misspelled or look-alike domain'],
     flags: ['Look-alike domain', 'Verification lure', 'Unexpected link'],
+    safeSteps: ['Type the official organisation address into your browser yourself', 'Check the domain carefully before entering credentials'],
+    trapExplanations: {
+      'verify your account': 'Account-verification language disguises an attempt to collect sensitive details.',
+      '10 minutes': 'Artificial urgency leaves less time to inspect the domain or offer.',
+      'northstarbank-verify.example': 'A misspelled or unfamiliar domain may imitate a trusted brand.',
+    },
   },
   {
     name: 'WhatsApp Giveaway Scams',
+    tabLabel: 'WhatsApp Giveaway',
     category: 'Messaging & Investment',
     risk: 'High',
     icon: Gift,
@@ -71,9 +99,16 @@ const threats = [
     highlights: ['You won', 'pay a small claim fee', 'before midnight'],
     hooks: ['Inventing an unexpected prize', 'Asking for a fee before release', 'Pressuring the user to forward the message'],
     flags: ['Unrequested prize', 'Claim fee', 'Forwarding pressure'],
+    safeSteps: ['Verify prizes directly with the official organiser', 'Do not pay a claim fee or share a verification code'],
+    trapExplanations: {
+      'You won': 'An unexpected prize creates excitement and makes careful checking less likely.',
+      'pay a small claim fee': 'A fee is used to turn a fake prize claim into a real payment.',
+      'before midnight': 'The deadline discourages you from checking the claim independently.',
+    },
   },
   {
     name: 'Fake Investment Opportunities',
+    tabLabel: 'Fake Investment',
     category: 'Messaging & Investment',
     risk: 'Critical',
     icon: TrendingUp,
@@ -84,6 +119,12 @@ const threats = [
     highlights: ['Guaranteed', '25% weekly', 'Deposit today'],
     hooks: ['Promising profits that cannot be guaranteed', 'Fabricating scarcity with limited spots', 'Pressing for a fast transfer'],
     flags: ['Guaranteed return', 'Urgent deposit', 'Private payment channel'],
+    safeSteps: ['Verify the firm and registration through an official regulator', 'Never send money after a guaranteed-return promise'],
+    trapExplanations: {
+      Guaranteed: 'Promises of guaranteed returns are a strong warning sign in investments.',
+      '25% weekly': 'Fixed unusually high percentages are used to make a fake opportunity feel credible.',
+      'Deposit today': 'Urgency pushes you to transfer money before checking the operator.',
+    },
   },
 ]
 
@@ -96,61 +137,84 @@ const scannerSignals = [
   { title: 'Suspicious website behaviour', detail: 'Evaluates submitted URL text only; it does not browse or verify a live site.', icon: Globe2 },
 ]
 
-function HighlightedBait({ text, highlights }) {
+function HighlightedBait({ text, highlights, highlightTraps, activeTrigger, onTrigger }) {
   const pattern = new RegExp(`(${highlights.map((item) => item.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi')
   return text.split(pattern).map((part, index) =>
-    highlights.some((item) => item.toLowerCase() === part.toLowerCase())
-      ? <mark key={`${part}-${index}`} className="rounded bg-rose-100 px-1.5 font-semibold text-rose-800">{part}</mark>
+    highlightTraps && highlights.some((item) => item.toLowerCase() === part.toLowerCase())
+      ? (
+          <button
+            type="button"
+            key={`${part}-${index}`}
+            onClick={() => onTrigger(part)}
+            onMouseEnter={() => onTrigger(part)}
+            aria-pressed={activeTrigger === part}
+            className="rounded border-b-2 border-rose-500 bg-rose-100 px-1.5 py-0.5 font-semibold text-rose-900"
+          >
+            {part}
+          </button>
+        )
       : <span key={`${part}-${index}`}>{part}</span>
   )
 }
 
 function ThreatRadar() {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 })
+
+  function handleMouseMove(event) {
+    const rect = event.currentTarget.getBoundingClientRect()
+    const x = (event.clientX - rect.left) / rect.width - 0.5
+    const y = (event.clientY - rect.top) / rect.height - 0.5
+    setTilt({ x: y * -8, y: x * 10 })
+  }
+
+  function handleMouseLeave() {
+    setTilt({ x: 0, y: 0 })
+  }
+
   return (
-    <div className="relative flex min-h-[250px] items-center justify-center md:min-h-[330px]" aria-hidden="true">
-      <svg viewBox="0 0 360 330" className="h-[250px] w-full max-w-[360px] md:h-[310px]">
-        <defs>
-          <radialGradient id="radarGlow">
-            <stop stopColor="#0d746e" stopOpacity=".12" />
-            <stop offset=".62" stopColor="#0d746e" stopOpacity=".04" />
-            <stop offset="1" stopColor="#0d746e" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="radarRing" x1="80" y1="40" x2="280" y2="290">
-            <stop stopColor="#0d746e" stopOpacity=".8" />
-            <stop offset=".55" stopColor="#0f4c4c" stopOpacity=".55" />
-            <stop offset="1" stopColor="#5eaaa2" stopOpacity=".65" />
-          </linearGradient>
-        </defs>
-        <circle cx="180" cy="165" r="145" fill="url(#radarGlow)" />
-        <circle cx="180" cy="165" r="118" fill="none" stroke="#0d746e" strokeOpacity=".12" strokeWidth="1" strokeDasharray="4 8" />
-        <circle cx="180" cy="165" r="88" fill="none" stroke="url(#radarRing)" strokeOpacity=".55" strokeWidth="1.5" />
-        <circle cx="180" cy="165" r="58" fill="#ffffff" fillOpacity=".72" stroke="#0d746e" strokeOpacity=".25" />
-        <path d="M180 165L180 47A118 118 0 0 1 275 85Z" fill="#0d746e" fillOpacity=".06" stroke="#0d746e" strokeOpacity=".22" />
-        <path d="M180 165L180 47" stroke="#0d746e" strokeOpacity=".65" strokeWidth="1.5">
-          <animateTransform attributeName="transform" type="rotate" from="0 180 165" to="360 180 165" dur="8s" repeatCount="indefinite" />
-        </path>
-        <circle cx="180" cy="165" r="18" fill="#ffffff" fillOpacity=".9" stroke="#0d746e" strokeWidth="2" />
-        <path d="M170 166l7 7 15-18" fill="none" stroke="#0d746e" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        {[
-          [94,110],[262,95],[270,218],[96,240],[180,47],
-        ].map(([cx, cy], index) => (
-          <g key={`${cx}-${cy}`}>
-            <circle cx={cx} cy={cy} r="8" fill="#ffffff" stroke="#0d746e" strokeOpacity=".24" />
-            <circle cx={cx} cy={cy} r="3" fill="#0d746e" fillOpacity=".7">
-              {index === 0 && <animate attributeName="opacity" values=".35;.9;.35" dur="3s" repeatCount="indefinite" />}
-            </circle>
-          </g>
-        ))}
-      </svg>
+    <div
+      className="radar-tilt-zone relative flex min-h-[250px] items-center justify-center md:min-h-[330px]"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      <div
+        className="radar-assembly"
+        style={{ '--tilt-x': `${tilt.x}deg`, '--tilt-y': `${tilt.y}deg` }}
+      >
+        <div className="radar-core-glow" />
+        <div className="radar-orbit radar-orbit-one">
+          <span className="radar-node radar-node-one" />
+        </div>
+        <div className="radar-orbit radar-orbit-two">
+          <span className="radar-node radar-node-two" />
+        </div>
+        <div className="radar-orbit radar-orbit-three">
+          <span className="radar-node radar-node-three" />
+        </div>
+        <div className="radar-sphere">
+          <div className="radar-sphere-grid" />
+          <div className="radar-sweep-cone" />
+        </div>
+        <div className="radar-shield">
+          <Shield className="h-10 w-10 text-[#0d746e] md:h-12 md:w-12" strokeWidth={1.8} />
+          <CheckCircle2 className="radar-check absolute h-5 w-5 text-[#14b8a6] md:h-6 md:w-6" strokeWidth={2.4} />
+        </div>
+      </div>
     </div>
   )
 }
 
 export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
   const [selectedIndex, setSelectedIndex] = useState(0)
+  const [highlightTraps, setHighlightTraps] = useState(true)
+  const [activeTrigger, setActiveTrigger] = useState(null)
   const canvasRef = useRef(null)
   const selected = threats[selectedIndex]
   const SelectedIcon = selected.icon
+
+  useEffect(() => {
+    setActiveTrigger(selected.highlights[0] || null)
+  }, [selectedIndex, selected.highlights])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -321,7 +385,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                 ['Signal Matrix Active', '#0f4c4c'],
                 ['Educational Guide', '#5eaaa2'],
               ].map(([label, color]) => (
-                <div key={label} className="flex items-center gap-2 rounded-full border border-[#0d746e]/20 bg-white/85 px-3 py-2 text-[10px] font-bold uppercase tracking-[.08em] text-slate-700 shadow-sm backdrop-blur-md">
+                <div key={label} className="threat-radar-chip flex items-center gap-2 rounded-full border border-[#0d746e]/20 bg-white/85 px-3 py-2 text-[10px] font-bold uppercase tracking-[.08em] text-slate-700 shadow-sm backdrop-blur-md">
                   <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />
                   {label}
                 </div>
@@ -345,7 +409,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
           </div>
         </section>
 
-        <section className="mt-12 rounded-3xl border border-[#0d746e]/15 bg-white/60 p-6 shadow-[0_20px_50px_rgba(15,76,76,0.06)] backdrop-blur-md lg:p-10">
+        <section className="mt-12">
           <div className="mb-7 flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-bold uppercase tracking-[.18em] text-[#0d746e]">Active Threat Patterns</p>
@@ -354,82 +418,113 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             <p className="text-sm text-slate-600">Select a scam type to inspect its bait, hooks, and instant warning signals.</p>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-12">
-            <nav className="lg:col-span-4" aria-label="Scam types">
-              {threats.map((threat, index) => {
-                const Icon = threat.icon
-                const active = selectedIndex === index
-                return (
-                  <button
-                    key={threat.name}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setSelectedIndex(index)}
-                    className={`relative flex w-full items-center gap-3 rounded-lg px-3 py-4 text-left transition ${
-                      active
-                        ? 'border border-[#0d746e]/25 bg-white shadow-md'
-                        : 'border border-transparent hover:bg-white/50'
-                    }`}
-                  >
-                    {active && <span className="absolute right-3 top-3 h-0.5 w-6 bg-[#0d746e]" />}
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#0d746e]/15 bg-[#0d746e]/10 text-[#0d746e]">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-bold leading-5 text-slate-900">{threat.name}</span>
-                      <span className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold ${threat.risk === 'Critical' ? 'bg-red-50 text-red-700' : 'bg-[#0d746e]/10 text-[#0f4c4c]'}`}>
-                        {threat.risk}
+          <div className="scrollbar mb-6 flex snap-x gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Scam categories">
+            {threats.map((threat, index) => {
+              const Icon = threat.icon
+              const active = selectedIndex === index
+              return (
+                <button
+                  key={threat.name}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedIndex(index)}
+                  className={`flex min-w-[178px] snap-start items-center gap-2.5 rounded-full px-3 py-2.5 text-left text-xs font-bold transition ${
+                    active
+                      ? 'border border-[#0d746e] bg-white text-[#0f4c4c] shadow-md'
+                      : 'border border-[#0d746e]/15 bg-white/70 text-slate-600 hover:bg-white'
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0 text-[#0d746e]" />
+                  <span className="flex-1">{threat.tabLabel}</span>
+                  <span className={`h-2 w-2 shrink-0 rounded-full ${threat.risk === 'Critical' ? 'bg-rose-500' : 'bg-amber-500'}`} />
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="grid items-start gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <article className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xl shadow-[#0f4c4c]/10">
+                <div className="border-b border-slate-200/90 bg-slate-50/90 px-4 py-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-bold text-slate-800">{selected.sender}</p>
+                      <p className="mt-0.5 text-[10px] text-slate-500">Today • 10:24 AM</p>
+                    </div>
+                    <button
+                      type="button"
+                      aria-pressed={highlightTraps}
+                      onClick={() => setHighlightTraps((value) => !value)}
+                      className="flex items-center gap-2 text-[11px] font-bold text-slate-600"
+                    >
+                      Highlight Traps
+                      <span className={`relative h-5 w-9 rounded-full transition ${highlightTraps ? 'bg-[#0d746e]' : 'bg-slate-300'}`}>
+                        <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition ${highlightTraps ? 'left-[18px]' : 'left-0.5'}`} />
                       </span>
-                    </span>
-                  </button>
-                )
-              })}
-            </nav>
-
-            <article className="rounded-2xl border border-[#0d746e]/15 bg-white/95 p-7 lg:col-span-8">
-              <div className="flex items-start gap-4 border-b border-[#0d746e]/15 pb-5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f4c4c] to-[#0d746e] text-white shadow-sm">
-                  <SelectedIcon className="h-6 w-6" />
-                </span>
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[.15em] text-[#0d746e]">{selected.category}</p>
-                  <h3 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">{selected.name}</h3>
-                  <p className="mt-2 text-sm leading-5 text-slate-600">{selected.summary}</p>
+                    </button>
+                  </div>
                 </div>
-              </div>
+                <div className="bg-[#f7fbfa] p-4">
+                  <div className="max-w-[88%] rounded-2xl rounded-tl-md border border-slate-200/90 bg-white px-4 py-3 text-sm leading-6 text-slate-700 shadow-sm">
+                    <HighlightedBait
+                      text={selected.bait}
+                      highlights={selected.highlights}
+                      highlightTraps={highlightTraps}
+                      activeTrigger={activeTrigger}
+                      onTrigger={setActiveTrigger}
+                    />
+                  </div>
+                </div>
+                <div className="min-h-[82px] border-t border-slate-200/90 bg-white px-4 py-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#0d746e]">Why This Is A Trap</p>
+                  <p className="mt-1.5 text-sm leading-5 text-slate-700">
+                    {activeTrigger ? selected.trapExplanations[activeTrigger] : 'Turn on trap highlights, then select a highlighted phrase.'}
+                  </p>
+                </div>
+              </article>
+            </div>
 
-              <div className="mt-5 rounded-xl border border-[#0d746e]/15 bg-[#f4f9f8] p-4">
-                <p className="mb-2 text-[10px] font-bold uppercase tracking-[.14em] text-slate-500">Sample bait • {selected.sender}</p>
-                <blockquote className="border-l-2 border-[#0d746e] pl-4 text-sm italic leading-6 text-slate-700">
-                  “<HighlightedBait text={selected.bait} highlights={selected.highlights} />”
-                </blockquote>
+            <article className="lg:col-span-6">
+              <p className="text-xs font-bold uppercase tracking-[.15em] text-[#0d746e]">{selected.category}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-3">
+                <h3 className="text-3xl font-bold tracking-tight text-slate-900">{selected.name}</h3>
+                <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold ${
+                  selected.risk === 'Critical'
+                    ? 'border-rose-200 bg-rose-50 text-rose-700'
+                    : 'border-amber-200 bg-amber-50 text-amber-800'
+                }`}>
+                  <span className={`h-1.5 w-1.5 rounded-full ${selected.risk === 'Critical' ? 'bg-rose-500' : 'bg-amber-500'}`} />
+                  {selected.risk}
+                </span>
               </div>
+              <p className="mt-3 text-base leading-7 text-slate-600">{selected.summary}</p>
 
-              <div className="mt-7 grid gap-7 md:grid-cols-2">
-                <div>
-                  <h4 className="text-sm font-bold text-slate-900">How They Hook You</h4>
+              <div className="mt-7 grid gap-6 sm:grid-cols-2">
+                <div className="border-t border-[#0d746e]/15 pt-4">
+                  <h4 className="text-sm font-bold text-slate-900">The Psychological Hook</h4>
                   <ul className="mt-3 space-y-2.5">
-                    {selected.hooks.map((item) => (
+                    {selected.hooks.slice(0, 3).map((item) => (
                       <li key={item} className="flex gap-2 text-sm leading-5 text-slate-600">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0d746e]" />{item}
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div>
-                  <h4 className="text-sm font-bold text-slate-900">Instant Red Flags</h4>
+                <div className="border-t border-[#0d746e]/15 pt-4">
+                  <h4 className="text-sm font-bold text-slate-900">Safe Verification Step</h4>
                   <ul className="mt-3 space-y-2.5">
-                    {selected.flags.map((item) => (
+                    {selected.safeSteps.map((item) => (
                       <li key={item} className="flex gap-2 text-sm leading-5 text-slate-600">
-                        <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-red-500" />{item}
+                        <Shield className="mt-0.5 h-4 w-4 shrink-0 text-[#0d746e]" />{item}
                       </li>
                     ))}
                   </ul>
                 </div>
               </div>
 
-              <button type="button" onClick={() => onTestSample?.(selected.sampleId)} className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0f4c4c] to-[#0d746e] py-3 text-sm font-semibold text-white shadow-sm transition hover:from-[#0b3b3b] hover:to-[#0a5e59]">
-                Test Sample in Analyzer <ArrowRight className="h-4 w-4" />
+              <button type="button" onClick={() => onTestSample?.(selected.sampleId)} className="mt-8 w-full rounded-xl bg-gradient-to-r from-[#0f4c4c] to-[#0d746e] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#0f4c4c]/20 transition hover:from-[#0b3b3b] hover:to-[#0a5e59]">
+                Test Sample in Analyzer <ArrowRight className="ml-1 inline h-4 w-4" />
               </button>
             </article>
           </div>
