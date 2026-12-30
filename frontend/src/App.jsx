@@ -472,15 +472,8 @@ export default function App() {
           <nav className="hidden items-center gap-6 text-xs font-medium text-[#101D3A] md:flex" aria-label="Main navigation">
             <a href="#analyzer" className="text-[#2457D6] hover:text-blue-700">Analyzer</a>
             <a href={THREAT_INTEL_PATH} onClick={openThreatIntel} className="hover:text-blue-700">Threat Intel</a>
-<<<<<<< HEAD
             <button type="button" onClick={openReportForm} className="hover:text-blue-700">How to Report</button>
-=======
             <a href={ABOUT_PATH} onClick={openAbout} className="hover:text-blue-700">About</a>
-            <label className="flex items-center gap-2 rounded-full bg-slate-100 px-3">
-              <Smartphone className="h-3.5 w-3.5 text-slate-500" />
-              <input value={phone} onChange={(e) => savePhone(e.target.value)} placeholder="Alert SMS number" className="w-36 bg-transparent py-2.5 text-xs text-slate-700" />
-            </label>
->>>>>>> 2f6f5df1660af6a44d889c879c93cfbb425746fe
           </nav>
           <button onClick={() => setMobileNav(!mobileNav)} aria-expanded={mobileNav} aria-controls="mobile-navigation" aria-label={mobileNav ? 'Close navigation menu' : 'Open navigation menu'} className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 md:hidden">
             {mobileNav ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -491,11 +484,8 @@ export default function App() {
             <nav className="grid grid-cols-3 gap-1 py-2" aria-label="Mobile navigation">
               <a href="#analyzer" onClick={() => setMobileNav(false)} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#2457D6] hover:bg-slate-100">Analyzer</a>
               <a href={THREAT_INTEL_PATH} onClick={openThreatIntel} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#101D3A] hover:bg-slate-100">Threat Intel</a>
-<<<<<<< HEAD
               <button type="button" onClick={() => { setMobileNav(false); openReportForm() }} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#101D3A] hover:bg-slate-100">How to Report</button>
-=======
               <a href={ABOUT_PATH} onClick={openAbout} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#101D3A] hover:bg-slate-100">About</a>
->>>>>>> 2f6f5df1660af6a44d889c879c93cfbb425746fe
             </nav>
           </div>
         )}
