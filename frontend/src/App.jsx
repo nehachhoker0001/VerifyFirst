@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle, ArrowRight, BriefcaseBusiness, CheckCircle2,
   ExternalLink, Globe2, Loader2, LockKeyhole, Mail, Menu, MessageCircle,
-  ClipboardPaste, ImagePlus, PhoneCall, QrCode, Shield, ShieldAlert, Sparkles, Smartphone, Trash2, X,
+  ClipboardPaste, ImagePlus, Minus, PhoneCall, Plus, QrCode, Shield, ShieldAlert, Sparkles, Smartphone, Trash2, X,
 } from 'lucide-react'
 import ResultCard from './components/ResultCard'
 import ReportScamPage from './components/ReportScamPage'
@@ -96,6 +96,95 @@ const emptyForm = { url: '', sender: '', subject: '', body: '' }
 const REPORT_PATH = '/report'
 const THREAT_INTEL_PATH = '/threat-intel'
 const ABOUT_PATH = '/about'
+const faqItems = [
+  {
+    question: 'What is VerifyFirst?',
+    answer: 'VerifyFirst reviews links, messages, emails and offers for potential scam warning signs, then provides an indicative risk assessment.',
+  },
+  {
+    question: 'How does URL scanning work?',
+    answer: 'It checks the submitted URL text for configured warning patterns, such as shorteners, insecure transport and some look-alike domains. A low-risk result does not guarantee a site is safe.',
+  },
+  {
+    question: 'Can VerifyFirst detect every scam?',
+    answer: 'No. Scams change constantly, and automated checks can miss threats or flag legitimate content. Treat results as guidance and verify independently.',
+  },
+  {
+    question: 'What can I scan?',
+    answer: 'You can analyze URLs, emails, WhatsApp messages, job or internship offers, OTP/SMS messages, and QR codes or screenshots.',
+  },
+  {
+    question: 'What happens to the content I submit?',
+    answer: 'Submitted content is processed to assess scam risk and may be sent to the configured AI analysis provider. Avoid including sensitive personal information.',
+  },
+  {
+    question: 'What should I do if something looks suspicious?',
+    answer: 'Avoid clicking links, paying fees or sharing passwords and OTPs. Contact the organization through a trusted official channel and report suspected fraud to the appropriate authority.',
+  },
+]
+
+function FAQSection({ id, mobile = false }) {
+  const [isOpen, setIsOpen] = useState(false)
+  const [openQuestion, setOpenQuestion] = useState(null)
+
+  return (
+    <div className={`faq-nav-root ${mobile ? 'faq-nav-root-mobile' : ''}`}>
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={`${id}-panel`}
+        onClick={() => setIsOpen((open) => !open)}
+        className="faq-nav-trigger"
+      >
+        <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+        {mobile ? 'Frequently Asked Questions' : 'FAQs'}
+        <span className="ml-auto text-[10px] text-slate-400">{isOpen ? 'CLOSE' : 'HELP'}</span>
+      </button>
+      <section
+        id={`${id}-panel`}
+        className={`faq-nav-panel ${isOpen ? '' : 'faq-nav-panel-closed'}`}
+        aria-label="Frequently Asked Questions"
+        aria-hidden={!isOpen}
+      >
+        <h2 className="mb-3 text-sm font-bold tracking-wide text-white">Frequently Asked Questions</h2>
+        <div className="space-y-2">
+          {faqItems.map((item, index) => {
+            const expanded = openQuestion === index
+            const questionId = `${id}-question-${index}`
+            const answerId = `${id}-answer-${index}`
+            const ToggleIcon = expanded ? Minus : Plus
+            return (
+              <div key={item.question} className={`faq-accordion-item ${expanded ? 'faq-accordion-item-open' : ''}`}>
+                <button
+                  id={questionId}
+                  type="button"
+                  aria-expanded={expanded}
+                  aria-controls={answerId}
+                  onClick={() => setOpenQuestion(expanded ? null : index)}
+                  className="faq-accordion-question"
+                >
+                  <span>{item.question}</span>
+                  <ToggleIcon className="h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
+                </button>
+                <div
+                  id={answerId}
+                  role="region"
+                  aria-labelledby={questionId}
+                  aria-hidden={!expanded}
+                  className={`faq-accordion-panel ${expanded ? 'faq-accordion-panel-open' : ''}`}
+                >
+                  <div className="faq-accordion-answer">
+                    <p>{item.answer}</p>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </section>
+    </div>
+  )
+}
 
 function isReportPath() {
   return window.location.pathname.replace(/\/+$/, '') === REPORT_PATH
@@ -134,8 +223,6 @@ export default function App() {
   const [result, setResult] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [phone, setPhone] = useState(() => localStorage.getItem('VerifyFirst_phone') || '')
-  const [smsToast, setSmsToast] = useState(null)
   const [dialToast, setDialToast] = useState(null)
   const [history, setHistory] = useState(() => JSON.parse(localStorage.getItem('VerifyFirst_history') || '[]'))
   const [mobileNav, setMobileNav] = useState(false)
@@ -275,11 +362,6 @@ export default function App() {
     navigatePrimaryPage('analyzer')
   }
 
-  function savePhone(value) {
-    setPhone(value)
-    localStorage.setItem('VerifyFirst_phone', value)
-  }
-
   function showDialToast(number) {
     const message = number === '112'
       ? 'Dialing 112 (Emergency)...'
@@ -370,19 +452,6 @@ export default function App() {
     localStorage.setItem('VerifyFirst_history', JSON.stringify(next))
   }
 
-  async function triggerAlert(data) {
-    if (!phone) return
-    const otpDanger = data.mode === 'otp' && data.redFlags?.some((f) => /OTP|authentication/i.test(f))
-    const message = otpDanger
-      ? 'VerifyFirst ALERT: High-risk OTP/Link scam detected! Do NOT click or share OTP.'
-      : `VerifyFirst ALERT: High-risk scam detected (${data.riskScore}/100). Do not click, pay, or share sensitive information.`
-    try {
-      const response = await fetch('/api/send-alert', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone, message, riskScore: data.riskScore, mode: data.mode }) })
-      await response.json()
-    } catch (_) {}
-    setSmsToast({ message, phone })
-  }
-
   async function analyze() {
     setLoading(true)
     setError('')
@@ -411,9 +480,6 @@ export default function App() {
     }
     setResult(data)
     saveHistory(data, snippet)
-    if (data.riskScore >= 70 || (mode === 'otp' && /OTP|authentication/i.test(data.redFlags?.join(' ') || ''))) {
-      triggerAlert(data)
-    }
     setLoading(false)
   }
 
@@ -489,10 +555,7 @@ export default function App() {
           </div>
           <nav className="hidden items-center gap-5 md:flex" aria-label="Main navigation">
             <PrimaryNavigation activePage={activeNavigationPage} onNavigate={navigatePrimaryPage} />
-            <label className="flex items-center gap-2 rounded-full border border-[#26364A] bg-[#111B2B] px-3">
-              <Smartphone className="h-3.5 w-3.5 text-slate-500" />
-              <input value={phone} onChange={(e) => savePhone(e.target.value)} placeholder="Alert SMS number" className="w-36 bg-transparent py-2.5 text-xs text-slate-200 placeholder:text-slate-400" />
-            </label>
+            <FAQSection id="desktop-faq" />
           </nav>
           <button onClick={() => setMobileNav(!mobileNav)} aria-expanded={mobileNav} aria-controls="mobile-navigation" aria-label={mobileNav ? 'Close navigation menu' : 'Open navigation menu'} className="rounded-lg p-2 text-slate-300 transition hover:bg-[#142438] hover:text-white md:hidden">
             {mobileNav ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -503,10 +566,7 @@ export default function App() {
             <nav className="py-2" aria-label="Mobile navigation">
               <PrimaryNavigation activePage={activeNavigationPage} onNavigate={navigatePrimaryPage} mobile />
             </nav>
-            <label className="flex items-center gap-2 rounded-lg border border-[#26364A] bg-[#111B2B] px-3">
-              <Smartphone className="h-4 w-4 shrink-0 text-slate-400" />
-              <input value={phone} onChange={(e) => savePhone(e.target.value)} placeholder="Alert SMS number" aria-label="Alert SMS number" className="min-w-0 flex-1 bg-transparent py-3 text-sm text-slate-200 placeholder:text-slate-400" />
-            </label>
+            <FAQSection id="mobile-faq" mobile />
           </div>
         )}
       </header>
@@ -726,11 +786,6 @@ export default function App() {
 
       </main>
       {result && <ResultCard result={result} mode={mode} sourceText={sourceText} modal onClose={() => setResult(null)} />}
-      {smsToast && (
-        <div className="fixed bottom-5 right-5 z-50 w-[calc(100%-40px)] rounded-2xl border border-blue-200 bg-white p-4 shadow-2xl sm:w-[380px]">
-          <div className="flex items-start gap-3"><Smartphone className="mt-1 h-5 w-5 text-[#2457D6]" /><div><div className="text-xs font-bold text-[#2457D6]">VerifyFirst · Live SMS Preview</div><p className="mt-2 text-sm leading-5 text-[#1F2937]">{smsToast.message}</p><div className="mt-2 text-[10px] text-slate-500">Sent to {smsToast.phone}</div></div><button onClick={() => setSmsToast(null)} className="ml-auto text-slate-400">×</button></div>
-        </div>
-      )}
     </div>
   )
 }
