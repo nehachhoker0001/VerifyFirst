@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import {
   AlertTriangle, ArrowRight, BriefcaseBusiness, CheckCircle2,
-  ExternalLink, Globe2, Loader2, LockKeyhole, Mail, Menu, MessageCircle,
+  ExternalLink, Globe2, Loader2, LockKeyhole, Mail, MessageCircle,
   PhoneCall, Siren, Shield, ShieldAlert, Sparkles, Smartphone, Trash2,
 } from 'lucide-react'
 import ResultCard from './components/ResultCard'
@@ -45,6 +45,7 @@ const samples = [
 ]
 
 const emptyForm = { url: '', sender: '', subject: '', body: '' }
+const emergencyPhoneLink = 'tel:112'
 
 function Field({ label, value, onChange, placeholder, multiline = false }) {
   const common = {
@@ -72,7 +73,6 @@ export default function App() {
   const [phone, setPhone] = useState(() => localStorage.getItem('VerifyFirst_phone') || '')
   const [smsToast, setSmsToast] = useState(null)
   const [history, setHistory] = useState(() => JSON.parse(localStorage.getItem('VerifyFirst_history') || '[]'))
-  const [mobileNav, setMobileNav] = useState(false)
   const [reportDetails, setReportDetails] = useState('')
   const [sourceText, setSourceText] = useState('')
   const activeMode = useMemo(() => modes.find((m) => m.id === mode), [mode])
@@ -173,7 +173,7 @@ export default function App() {
       </div>
       <div className="relative z-10 bg-[var(--navy-primary)] px-3 py-2 text-white sm:px-6 sm:py-3">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 text-xs font-bold sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:text-sm md:justify-end">
-          <a href="tel:112" className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#DC2626] px-3 py-2 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-white sm:w-auto sm:rounded-full sm:px-4">
+          <a href={emergencyPhoneLink} aria-label="Call emergency services at 112" className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#DC2626] px-3 py-2 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-white sm:w-auto sm:rounded-full sm:px-4">
             <PhoneCall className="h-4 w-4 shrink-0" /> Emergency: 112
           </a>
           <a href="tel:1930" className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#D97706] px-3 py-2 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#B45309] focus:outline-none focus:ring-2 focus:ring-white sm:w-auto sm:rounded-full sm:px-4">
@@ -185,14 +185,14 @@ export default function App() {
         </div>
       </div>
       <header className="relative z-20 sticky top-0 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 lg:px-6">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 items-center gap-y-2 px-4 py-3 md:flex md:h-16 md:justify-between md:gap-y-0 md:py-0 lg:px-6">
+          <div className="col-span-2 flex items-center justify-center gap-3 md:col-span-1 md:justify-start">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-blue-50">
               <Shield className="h-5 w-5 text-[#1D4ED8]" />
             </div>
             <div>
               <div className="text-base font-bold tracking-tight text-[#0B1F3A]">Verify<span className="text-[#1D4ED8]">First</span></div>
-              <div className="hidden text-[9px] font-semibold uppercase tracking-[.25em] text-slate-500 sm:block">AI Risk Intelligence</div>
+              <div className="text-[8px] font-semibold uppercase tracking-[.15em] text-slate-500 sm:text-[9px] sm:tracking-[.25em]">AI Risk Intelligence</div>
             </div>
           </div>
           <div className="hidden items-center gap-6 text-xs font-medium text-slate-600 md:flex">
@@ -202,45 +202,15 @@ export default function App() {
               <input value={phone} onChange={(e) => savePhone(e.target.value)} placeholder="Alert SMS number" className="w-36 bg-transparent py-2 text-xs text-slate-800" />
             </label>
           </div>
-          <div className="flex items-center gap-1 md:hidden">
-            <a
-              href="tel:112"
-              aria-label="Call emergency services at 112"
-              className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#DC2626] px-2.5 text-xs font-bold text-white shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-300"
-            >
-              <PhoneCall className="h-4 w-4 shrink-0" />
-              Emergency 112
-            </a>
-            <button
-              type="button"
-              aria-label={mobileNav ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileNav}
-              onClick={() => setMobileNav(!mobileNav)}
-              className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"
-            >
-              <Menu className="h-5 w-5" />
-            </button>
-          </div>
+          <a
+            href={emergencyPhoneLink}
+            aria-label="Call emergency services at 112"
+            className="col-start-2 flex min-h-11 items-center justify-center gap-1.5 justify-self-end whitespace-nowrap rounded-lg bg-[#DC2626] px-3 text-xs font-bold text-white shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-300 md:hidden"
+          >
+            <PhoneCall className="h-4 w-4 shrink-0" />
+            Emergency 112
+          </a>
         </div>
-        {mobileNav && (
-          <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
-            <nav className="mx-auto flex max-w-7xl flex-col gap-1 text-sm font-semibold text-slate-700">
-              <button type="button" onClick={() => setMobileNav(false)} className="rounded-lg px-3 py-3 text-left text-[#1D4ED8] hover:bg-blue-50">Analyzer</button>
-              <button type="button" onClick={() => setMobileNav(false)} className="rounded-lg px-3 py-3 text-left hover:bg-slate-50">Threat Intel</button>
-              <button type="button" onClick={() => setMobileNav(false)} className="rounded-lg px-3 py-3 text-left hover:bg-slate-50">About</button>
-              <label className="mt-2 flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-3">
-                <Smartphone className="h-4 w-4 text-[#1D4ED8]" />
-                <input
-                  value={phone}
-                  onChange={(e) => savePhone(e.target.value)}
-                  placeholder="Alert SMS number"
-                  inputMode="tel"
-                  className="min-w-0 flex-1 bg-transparent py-3 text-base text-slate-800"
-                />
-              </label>
-            </nav>
-          </div>
-        )}
       </header>
 
       <main className="relative z-10 mx-auto max-w-7xl px-3 py-5 sm:px-4 sm:py-8 lg:px-6">
