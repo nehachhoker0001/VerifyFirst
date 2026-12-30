@@ -10,10 +10,10 @@ import jsQR from 'jsqr'
 import { recognize } from 'tesseract.js'
 
 const modes = [
-  { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#3568C8', tabColor: '#3568C8', border: 'rgba(53, 104, 200, 0.35)', active: '#2A54A0', hover: '#244887', focusRing: 'rgba(53, 104, 200, 0.18)', placeholder: 'https://suspicious-example.com/login' },
-  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#8060B5', tabColor: '#8060B5', border: 'rgba(128, 96, 181, 0.35)', active: '#674A91', hover: '#563C7C', focusRing: 'rgba(128, 96, 181, 0.18)', placeholder: 'Paste the email body here…' },
-  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#27866F', tabColor: '#216F5C', border: 'rgba(39, 134, 111, 0.35)', active: '#1B5C4D', hover: '#164A3E', focusRing: 'rgba(39, 134, 111, 0.18)', placeholder: 'Paste forwarded message or invite text…' },
-  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#C8793D', tabColor: '#A85E2D', border: 'rgba(200, 121, 61, 0.4)', active: '#925126', hover: '#78411D', focusRing: 'rgba(200, 121, 61, 0.2)', placeholder: 'Paste recruiter message or job offer…' },
+  { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#3568C8', tabColor: '#DCE8FA', border: '#BDD0EE', active: '#3568C8', hover: '#244887', focusRing: 'rgba(53, 104, 200, 0.18)', placeholder: 'https://suspicious-example.com/login' },
+  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#8060B5', tabColor: '#E9DFF5', border: '#D2C2E5', active: '#8060B5', hover: '#563C7C', focusRing: 'rgba(128, 96, 181, 0.18)', placeholder: 'Paste the email body here…' },
+  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#27866F', tabColor: '#D9EFE6', border: '#B8D9CC', active: '#27866F', hover: '#164A3E', focusRing: 'rgba(39, 134, 111, 0.18)', placeholder: 'Paste forwarded message or invite text…' },
+  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#C8793D', tabColor: '#F7E2D2', border: '#E4C4AA', active: '#C8793D', hover: '#78411D', focusRing: 'rgba(200, 121, 61, 0.2)', placeholder: 'Paste recruiter message or job offer…' },
   { id: 'otp', label: 'OTP & SMS', icon: Smartphone, accent: '#2457D6', tabColor: '#EAF2FF', border: '#C9D8FA', active: '#C8D8FF', placeholder: 'Paste the incoming SMS text…' },
 ]
 
@@ -365,11 +365,11 @@ export default function App() {
                 const active = mode === item.id
                 return (
                   <button key={item.id} onClick={() => switchMode(item.id)}
-                    className={`flex min-w-0 items-center justify-center gap-2 rounded-[10px] border transition duration-200 hover:brightness-95 ${item.id === 'otp' ? '' : 'shadow-sm'}`}
+                    className={`flex min-w-0 items-center justify-center gap-2 rounded-[10px] border transition duration-200 hover:shadow-md ${item.id === 'otp' ? '' : 'shadow-sm'}`}
                     style={
                       active
                         ? { backgroundColor: item.active, borderColor: item.active, color: item.id === 'otp' ? item.accent : '#FFFFFF', boxShadow: item.id === 'otp' ? undefined : '0 3px 8px rgba(16, 29, 58, 0.16)', fontSize: '12.5px', padding: '8px 10px', lineHeight: '1.2', textAlign: 'center' }
-                        : { backgroundColor: item.tabColor, borderColor: item.border, color: item.id === 'otp' ? item.accent : '#FFFFFF', fontSize: '12.5px', padding: '8px 10px', lineHeight: '1.2', textAlign: 'center' }
+                        : { backgroundColor: item.tabColor, borderColor: item.border, color: item.accent, fontSize: '12.5px', padding: '8px 10px', lineHeight: '1.2', textAlign: 'center' }
                     }
                   >
                     <Icon className="h-4 w-4" /> {item.label}
