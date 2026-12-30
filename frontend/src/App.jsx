@@ -295,8 +295,7 @@ export default function App() {
             </div>
           </section>
 
-          <aside className="space-y-6" style={{ alignSelf: 'start' }}>
-            {result && <ResultCard result={result} mode={mode} sourceText={sourceText} compact />}
+          <aside style={{ alignSelf: 'start' }}>
             <div className="rounded-[16px] border border-[#FDE68A] p-5" style={{ background: 'linear-gradient(180deg, #FFFDF5 0%, #FEF3C7 100%)', boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
               <div className="mb-3 h-1 w-12 rounded-full bg-[var(--navy-primary)]" />
               <h3 className="flex items-center gap-2 text-lg font-semibold text-[#0B1F3A]"><Siren className="h-5 w-5 text-[#1D4ED8]" /> Report a Scam</h3>
@@ -323,46 +322,11 @@ export default function App() {
                 <PhoneCall className="h-3.5 w-3.5" /> Call Cyber Crime Helpline 1930
               </a>
             </div>
-            <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
-              <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-lg font-semibold text-[#0B1F3A]">Recent Threat Log</h3>
-                {history.length > 0 && <button onClick={() => { setHistory([]); localStorage.removeItem('VerifyFirst_history') }} className="text-slate-500 hover:text-[#B91C1C]" title="Clear history"><Trash2 className="h-4 w-4" /></button>}
-              </div>
-              {history.length === 0 ? <p className="text-xs text-slate-500">No recent scans.</p> : <div className="space-y-2">{history.map((item) => (
-                <button key={item.id} onClick={() => { setMode(item.category); setResult(item.result); window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }) }} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-left hover:border-blue-300">
-                  <div className="flex justify-between text-xs text-slate-500"><span>{item.category.toUpperCase()}</span><b className={item.riskScore >= 70 ? 'text-[#B91C1C]' : item.riskScore >= 35 ? 'text-[#F59E0B]' : 'text-[#15803D]'}>{item.riskScore}/100</b></div>
-                  <p className="mt-1 truncate text-sm text-slate-700">{item.snippet}</p>
-                </button>
-              ))}</div>}
-            </div>
-            <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
-              <div className="flex items-start gap-3">
-                <LockKeyhole className="mt-0.5 h-5 w-5 text-[#15803D]" />
-                <div><h3 className="text-lg font-semibold text-[#0B1F3A]">Privacy first</h3><p className="mt-1 text-base leading-6 text-[#1F2937]">Content is analyzed for this request. Do not submit passwords or authentication secrets.</p></div>
-              </div>
-            </div>
           </aside>
         </div>
 
-        <section className="mt-8 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-5 py-6 md:px-8" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }} aria-label="How VerifyFirst Protects You">
-          <h2 className="mb-5 text-center text-lg font-bold text-[var(--navy-primary)]">How VerifyFirst Protects You</h2>
-          <div className="grid gap-5 md:grid-cols-3 md:divide-x md:divide-slate-200">
-            <div className="flex items-start gap-3 md:px-5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--tint-blue)] text-[var(--blue-cta)]"><Sparkles className="h-5 w-5" /></div>
-              <div><h3 className="font-semibold text-[var(--navy-primary)]">Real-Time Heuristic &amp; AI Scanning</h3><p className="mt-1 text-sm leading-5 text-slate-600">Suspicious signals are analyzed instantly across channels.</p></div>
-            </div>
-            <div className="flex items-start gap-3 md:px-5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[var(--teal-accent)]"><LockKeyhole className="h-5 w-5" /></div>
-              <div><h3 className="font-semibold text-[var(--navy-primary)]">Zero Data Retention</h3><p className="mt-1 text-sm leading-5 text-slate-600">Submitted messages and links are not stored.</p></div>
-            </div>
-            <div className="flex items-start gap-3 md:px-5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700"><PhoneCall className="h-5 w-5" /></div>
-              <div><h3 className="font-semibold text-[var(--navy-primary)]">Official 1930 Cyber Helpline Integration</h3><p className="mt-1 text-sm leading-5 text-slate-600">Direct access to trusted cyber crime reporting support.</p></div>
-            </div>
-          </div>
-        </section>
-
       </main>
+      {result && <ResultCard result={result} mode={mode} sourceText={sourceText} modal onClose={() => setResult(null)} />}
       {smsToast && (
         <div className="fixed bottom-5 right-5 z-50 w-[calc(100%-40px)] rounded-2xl border border-blue-200 bg-white p-4 shadow-2xl sm:w-[380px]">
           <div className="flex items-start gap-3"><Smartphone className="mt-1 h-5 w-5 text-[#1D4ED8]" /><div><div className="text-xs font-bold text-[#1D4ED8]">VerifyFirst · Live SMS Preview</div><p className="mt-2 text-sm leading-5 text-[#1F2937]">{smsToast.message}</p><div className="mt-2 text-[10px] text-slate-500">Sent to {smsToast.phone}</div></div><button onClick={() => setSmsToast(null)} className="ml-auto text-slate-400">×</button></div>
