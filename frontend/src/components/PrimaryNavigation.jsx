@@ -16,7 +16,27 @@ export default function PrimaryNavigation({ activePage, onNavigate, mobile = fal
     <div className={layoutClass}>
       {navigationItems.map(({ id, label, href }) => {
         const active = activePage === id
-        const stateClass = variant === 'light'
+        const stateClass = variant === 'light-emerald-teal'
+          ? active
+            ? 'border-[#0d746e] bg-gradient-to-r from-[#0f4c4c] to-[#0d746e] text-white shadow-sm'
+            : 'border-transparent text-slate-600 hover:border-[#0d746e]/20 hover:bg-[#0d746e]/10 hover:text-[#0d746e]'
+          : variant === 'light-sky-navy'
+          ? active
+            ? 'border-blue-900 bg-blue-900 text-white shadow-sm'
+            : 'border-transparent text-slate-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-900'
+          : variant === 'light-navy'
+          ? active
+            ? 'border-[#0f172a] bg-[#0f172a] text-white shadow-sm'
+            : 'border-transparent text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-[#0f172a]'
+          : variant === 'light-violet'
+          ? active
+            ? 'border-violet-600 bg-violet-600 text-white shadow-sm'
+            : 'border-transparent text-slate-600 hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700'
+          : variant === 'light-teal'
+          ? active
+            ? 'border-teal-600 bg-teal-600 text-white shadow-sm'
+            : 'border-transparent text-slate-600 hover:border-teal-200 hover:bg-teal-50 hover:text-teal-700'
+          : variant === 'light'
           ? active
             ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
             : 'border-transparent text-slate-600 hover:border-slate-200 hover:bg-slate-50 hover:text-blue-700'
