@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle, ArrowRight, BriefcaseBusiness, CheckCircle2,
   ExternalLink, Globe2, Loader2, LockKeyhole, Mail, Menu, MessageCircle,
-  PhoneCall, Siren, Shield, ShieldAlert, Sparkles, Smartphone, Trash2,
+  ImagePlus, PhoneCall, QrCode, Siren, Shield, ShieldAlert, Sparkles, Smartphone, Trash2,
 } from 'lucide-react'
 import ResultCard from './components/ResultCard'
 import { fallbackAnalyze } from './fallbackAnalyzer'
@@ -364,9 +364,15 @@ export default function App() {
 
               {!scanPreview ? (
                 <div className="mt-4 flex items-center justify-between gap-3 rounded-[12px] border border-dashed border-[#93C5FD] bg-[#F8FAFC] px-3.5 py-2.5">
-                  <div className="flex min-w-0 items-center gap-2 text-xs font-medium text-slate-600">
-                    <Smartphone className="h-4 w-4 shrink-0 text-[#2563EB]" />
-                    <span className="truncate">📷 Upload or Paste (Cmd+V / Ctrl+V) a Screenshot or QR Code</span>
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <span className="rounded-lg bg-blue-100 p-1.5"><QrCode className="h-4 w-4 text-blue-600" /></span>
+                      <span className="rounded-lg bg-emerald-100 p-1.5"><ImagePlus className="h-4 w-4 text-emerald-600" /></span>
+                    </div>
+                    <div className="min-w-0">
+                      <div className="truncate text-xs font-bold text-slate-800">Scan QR Code or Screenshot</div>
+                      <div className="mt-0.5 truncate text-[11px] text-slate-500">Upload or press Cmd+V / Ctrl+V to paste</div>
+                    </div>
                   </div>
                   <button type="button" onClick={() => fileInputRef.current?.click()} className="shrink-0 rounded-lg border border-blue-200 bg-white px-3 py-2 text-xs font-bold text-[#2563EB] hover:bg-blue-50">
                     Choose Image
