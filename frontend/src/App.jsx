@@ -172,14 +172,14 @@ export default function App() {
         </svg>
       </div>
       <div className="relative z-10 bg-[var(--navy-primary)] px-3 py-2 text-white sm:px-6 sm:py-3">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-2 text-xs font-bold sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:text-sm md:justify-end">
-          <a href="tel:112" className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#DC2626] px-2 py-2 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-white sm:rounded-full sm:px-4">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 text-xs font-bold sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:text-sm md:justify-end">
+          <a href="tel:112" className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#DC2626] px-3 py-2 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-white sm:w-auto sm:rounded-full sm:px-4">
             <PhoneCall className="h-4 w-4 shrink-0" /> Emergency: 112
           </a>
-          <a href="tel:1930" className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#D97706] px-2 py-2 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#B45309] focus:outline-none focus:ring-2 focus:ring-white sm:rounded-full sm:px-4">
-            <PhoneCall className="h-4 w-4 shrink-0" /> Cyber Helpline: 1930
+          <a href="tel:1930" className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#D97706] px-3 py-2 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#B45309] focus:outline-none focus:ring-2 focus:ring-white sm:w-auto sm:rounded-full sm:px-4">
+            <PhoneCall className="h-4 w-4 shrink-0" /> Cyber Crime Helpline: 1930
           </a>
-          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="col-span-2 flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-3 py-2 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0D9488] focus:outline-none focus:ring-2 focus:ring-white sm:col-span-1 sm:rounded-full sm:px-4">
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-3 py-2 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0D9488] focus:outline-none focus:ring-2 focus:ring-white sm:w-auto sm:rounded-full sm:px-4">
             Report at cybercrime.gov.in <ExternalLink className="h-4 w-4" />
           </a>
         </div>
