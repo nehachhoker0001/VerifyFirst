@@ -133,6 +133,42 @@ textarea::placeholder, input::placeholder { color: #64748B; opacity: 1; }
   transform-origin: 180px 165px;
   animation: threatRadarSweep 5s linear infinite;
 }
+.about-light-network {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.about-light-grid {
+  position: absolute;
+  inset: -60px;
+  background-image:
+    linear-gradient(rgba(14, 116, 110, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: aboutLightGridDrift 24s linear infinite alternate;
+}
+.about-light-node {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(14, 116, 110, 0.22);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.12);
+  animation: aboutLightNodeFloat 10s ease-in-out infinite alternate;
+}
+.about-light-node-one { left: 18%; top: 22%; }
+.about-light-node-two { right: 18%; top: 38%; animation-delay: -4s; }
+.about-light-node-three { left: 62%; bottom: 18%; animation-delay: -7s; }
+@keyframes aboutLightGridDrift {
+  from { transform: translate3d(-8px, 0, 0); }
+  to { transform: translate3d(18px, -12px, 0); }
+}
+@keyframes aboutLightNodeFloat {
+  from { transform: translate3d(-8px, -6px, 0); }
+  to { transform: translate3d(12px, 10px, 0); }
+}
 @keyframes threatRadarSweep {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -156,6 +192,8 @@ textarea::placeholder, input::placeholder { color: #64748B; opacity: 1; }
     animation: none;
   }
   .threat-radar-sweep { animation: none; }
+  .about-light-grid,
+  .about-light-node { animation: none; }
 }
 .main-analysis-grid {
   display: grid;
