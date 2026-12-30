@@ -8,19 +8,20 @@
 
 :root {
   color-scheme: light;
-  --bg-page: #F8FAFC;
+  --bg-page: #2563EB;
   --bg-card: #FFFFFF;
   --navy-primary: #0F172A;
   --blue-cta: #2563EB;
-  --teal-accent: #0D9488;
+  --teal-accent: #2563EB;
   --tint-blue: #EFF6FF;
   --border-subtle: #E2E8F0;
-  --status-safe: #16A34A;
-  --status-warn: #D97706;
+  --status-safe: #2563EB;
+  --status-warn: #3B82F6;
   --status-danger: #DC2626;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg-page); color: #1F2937; min-width: 320px; }
+html, body, #root { min-height: 100%; background: #2563EB; }
+body { margin: 0; background: #2563EB; color: #1F2937; min-width: 320px; }
 textarea, input { outline: none; }
 textarea::placeholder, input::placeholder { color: #94A3B8; }
 .live-bg-waves {
@@ -29,7 +30,7 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: #F4F7FB;
+  background: #2563EB;
 }
 .live-wave {
   position: absolute;
@@ -42,7 +43,7 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
 .live-wave path { stroke: none; }
 .live-wave-teal {
   top: -8%;
-  fill: rgba(13, 148, 136, 0.14);
+  fill: rgba(37, 99, 235, 0.14);
 }
 .live-wave-blue {
   bottom: -12%;

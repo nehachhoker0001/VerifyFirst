@@ -11,10 +11,10 @@ import { recognize } from 'tesseract.js'
 
 const modes = [
   { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#1D4ED8', tint: '#EFF6FF', border: '#93C5FD', active: '#2563EB', placeholder: 'https://suspicious-example.com/login' },
-  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#4338CA', tint: '#EEF2FF', border: '#A5B4FC', active: '#4F46E5', placeholder: 'Paste the email body here…' },
-  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#047857', tint: '#ECFDF5', border: '#6EE7B7', active: '#059669', placeholder: 'Paste forwarded message or invite text…' },
-  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#B45309', tint: '#FFFBEB', border: '#FCD34D', active: '#D97706', placeholder: 'Paste recruiter message or job offer…' },
-  { id: 'otp', label: 'OTP & SMS', icon: Smartphone, accent: '#6D28D9', tint: '#F5F3FF', border: '#C4B5FD', active: '#7C3AED', placeholder: 'Paste the incoming SMS text…' },
+  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#1E40AF', tint: '#EFF6FF', border: '#93C5FD', active: '#1D4ED8', placeholder: 'Paste the email body here…' },
+  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#0369A1', tint: '#EFF9FF', border: '#7DD3FC', active: '#0284C7', placeholder: 'Paste forwarded message or invite text…' },
+  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#1E3A8A', tint: '#F0F7FF', border: '#BFDBFE', active: '#1E40AF', placeholder: 'Paste recruiter message or job offer…' },
+  { id: 'otp', label: 'OTP & SMS', icon: Smartphone, accent: '#2563EB', tint: '#EEF4FF', border: '#A5C6FA', active: '#2563EB', placeholder: 'Paste the incoming SMS text…' },
 ]
 
 const samples = [
@@ -248,7 +248,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F7FB] text-[#1F2937]">
+    <div className="min-h-screen bg-[#2563EB] text-[#1F2937]" style={{ backgroundColor: '#2563EB' }}>
       <div className="live-bg-waves" aria-hidden="true">
         <svg className="live-wave live-wave-teal" viewBox="0 0 1440 900" preserveAspectRatio="none">
           <path d="M-120,220 C240,40 520,420 860,210 C1120,48 1320,230 1560,120 L1560,520 C1260,650 1080,430 820,610 C470,850 220,470 -120,650 Z" />
@@ -259,10 +259,10 @@ export default function App() {
       </div>
       <div className="min-h-[52px] bg-[#060D1F] px-3 py-2 text-white sm:px-6">
         <div className="mx-auto grid w-full max-w-[1160px] grid-cols-2 gap-2 sm:flex sm:h-full sm:items-center sm:justify-end">
-          <a href="tel:112" onClick={() => showDialToast('112')} className="flex min-h-9 items-center justify-center gap-1.5 rounded-full bg-[#DC2626] px-2 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-red-700 sm:h-9 sm:gap-2 sm:px-4 sm:py-0 sm:text-sm">
+          <a href="tel:112" onClick={() => showDialToast('112')} className="flex min-h-9 items-center justify-center gap-1.5 rounded-full bg-[#2563EB] px-2 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-blue-700 sm:h-9 sm:gap-2 sm:px-4 sm:py-0 sm:text-sm">
             <PhoneCall className="h-4 w-4" /> Emergency: 112
           </a>
-          <a href="tel:1930" onClick={() => showDialToast('1930')} className="flex min-h-9 items-center justify-center gap-1.5 rounded-full bg-[#F59E0B] px-2 py-2 text-center text-xs font-bold text-[#060D1F] shadow-sm transition hover:bg-amber-400 sm:h-9 sm:gap-2 sm:px-4 sm:py-0 sm:text-sm">
+          <a href="tel:1930" onClick={() => showDialToast('1930')} className="flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-blue-400 bg-[#1D4ED8] px-2 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-blue-700 sm:h-9 sm:gap-2 sm:px-4 sm:py-0 sm:text-sm">
             <PhoneCall className="h-4 w-4" /> Cyber Crime Helpline: 1930
           </a>
           <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="col-span-2 flex min-h-9 items-center justify-center gap-2 rounded-full bg-[#2563EB] px-3 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-blue-700 sm:col-span-1 sm:h-9 sm:px-4 sm:py-0 sm:text-sm">
@@ -310,7 +310,7 @@ export default function App() {
       </header>
 
       <main id="analyzer" className="mx-auto max-w-[1160px] scroll-mt-24 px-4 py-8 lg:px-6">
-        <div className="mb-8 rounded-[18px] px-12 py-11" style={{ background: 'linear-gradient(110deg, #09132B 0%, #153462 52%, #0F766E 100%)' }}>
+        <div className="mb-8 rounded-[18px] px-12 py-11" style={{ background: 'linear-gradient(110deg, #09132B 0%, #153462 52%, #2563EB 100%)' }}>
           <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[.2em] text-[#67E8F9]">
             ✦ MULTI-CHANNEL THREAT ANALYSIS
           </div>
@@ -384,7 +384,7 @@ export default function App() {
                   <div className="flex min-w-0 items-center gap-3">
                     <div className="flex shrink-0 items-center gap-1.5">
                       <span className="rounded-lg bg-blue-100 p-1.5"><QrCode className="h-4 w-4 text-blue-600" /></span>
-                      <span className="rounded-lg bg-emerald-100 p-1.5"><ImagePlus className="h-4 w-4 text-emerald-600" /></span>
+                      <span className="rounded-lg bg-blue-100 p-1.5"><ImagePlus className="h-4 w-4 text-blue-600" /></span>
                     </div>
                     <div className="min-w-0">
                       <div className="truncate text-xs font-bold text-slate-800">Scan QR Code or Screenshot</div>
@@ -443,7 +443,7 @@ export default function App() {
           </section>
 
           <aside id="threat-intel" className="scroll-mt-24" style={{ alignSelf: 'start' }}>
-            <div className="rounded-[16px] border border-[#FDE68A] p-5" style={{ background: 'linear-gradient(180deg, #FFFDF5 0%, #FEF3C7 100%)', boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
+            <div className="rounded-[16px] border border-[#BFDBFE] p-5" style={{ background: 'linear-gradient(180deg, #F8FBFF 0%, #EFF6FF 100%)', boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
               <div className="mb-3 h-1 w-12 rounded-full bg-[var(--navy-primary)]" />
               <h3 className="flex items-center gap-2 text-lg font-semibold text-[#0B1F3A]"><Siren className="h-5 w-5 text-[#1D4ED8]" /> Report a Scam</h3>
               <p className="mt-2 text-base leading-6 text-[#1F2937]">Have you been targeted or lost money? Report the details to India's National Cyber Crime Reporting Portal.</p>

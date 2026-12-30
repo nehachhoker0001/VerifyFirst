@@ -19,8 +19,8 @@ export default function ResultCard({ result, mode, sourceText, modal = false, on
   const score = result.riskScore
   const color = score >= 70 ? 'var(--status-danger)' : score >= 35 ? 'var(--status-warn)' : 'var(--status-safe)'
   const riskLabel = score >= 70 ? 'SCAM / HIGH RISK' : score >= 35 ? 'SUSPICIOUS' : 'SAFE'
-  const riskBackground = score >= 70 ? '#FEF2F2' : score >= 35 ? '#FFFBEB' : '#F0FDF4'
-  const badgeBackground = score >= 70 ? '#FEE2E2' : score >= 35 ? '#FEF3C7' : '#DCFCE7'
+  const riskBackground = score >= 70 ? '#FEF2F2' : score >= 35 ? '#EFF6FF' : '#F8FBFF'
+  const badgeBackground = score >= 70 ? '#FEE2E2' : score >= 35 ? '#DBEAFE' : '#EFF6FF'
   const circumference = 2 * Math.PI * 54
   const dash = circumference * score / 100
 
@@ -88,9 +88,9 @@ export default function ResultCard({ result, mode, sourceText, modal = false, on
                 </ul>
               </div>
               <div className="rounded-xl border border-slate-200 p-4">
-                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-[#15803D]"><CheckCircle2 className="h-4 w-4" /> Recommended next steps</h3>
+                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-[#2563EB]"><CheckCircle2 className="h-4 w-4" /> Recommended next steps</h3>
                 <ul className="space-y-2">
-                  {result.recommendations.map((rec) => <li key={rec} className="flex gap-2 text-sm leading-5 text-[#1F2937]"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#15803D]" />{rec}</li>)}
+                  {result.recommendations.map((rec) => <li key={rec} className="flex gap-2 text-sm leading-5 text-[#1F2937]"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" />{rec}</li>)}
                 </ul>
               </div>
             </div>
