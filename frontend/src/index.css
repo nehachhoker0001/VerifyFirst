@@ -20,8 +20,8 @@
   --status-danger: #DC2626;
 }
 * { box-sizing: border-box; }
-html, body, #root { min-height: 100%; }
-body { margin: 0; background: var(--bg-page); color: var(--navy-primary); min-width: 320px; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg-page); color: #1F2937; min-width: 320px; }
 textarea, input { outline: none; }
 textarea::placeholder, input::placeholder { color: #64748B; opacity: 1; }
 .live-bg-waves {
@@ -59,8 +59,84 @@ textarea::placeholder, input::placeholder { color: #64748B; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .live-wave { animation: none; }
 }
+.about-cyber-section {
+  min-height: calc(100vh - 64px);
+  background: #050a14;
+}
+.about-cyber-motion {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.about-cyber-grid {
+  position: absolute;
+  inset: -80px 0;
+  background-image:
+    linear-gradient(rgba(0, 243, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: aboutGridDrift 18s linear infinite;
+}
+.about-cyber-orb {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 999px;
+  filter: blur(70px);
+  will-change: transform;
+}
+.about-cyber-orb-cyan {
+  top: 8%;
+  left: 8%;
+  background: rgba(0, 243, 255, 0.18);
+  animation: aboutOrbCyan 16s ease-in-out infinite alternate;
+}
+.about-cyber-orb-green {
+  right: 5%;
+  bottom: 12%;
+  background: rgba(0, 255, 136, 0.16);
+  animation: aboutOrbGreen 19s ease-in-out infinite alternate;
+}
+.about-glass-panel,
+.about-glass-card {
+  border: 1px solid rgba(0, 243, 255, 0.25);
+  background: rgba(10, 18, 34, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+@keyframes aboutGridDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(48px, -48px, 0); }
+}
+@keyframes aboutOrbCyan {
+  0% { transform: translate3d(-20px, -10px, 0) scale(1); }
+  100% { transform: translate3d(90px, 70px, 0) scale(1.12); }
+}
+@keyframes aboutOrbGreen {
+  0% { transform: translate3d(30px, 20px, 0) scale(1.08); }
+  100% { transform: translate3d(-110px, -80px, 0) scale(0.95); }
+}
 .scrollbar::-webkit-scrollbar { width: 8px; }
 .scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+.tutorial-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms ease;
+}
+.tutorial-panel-open {
+  grid-template-rows: 1fr;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tutorial-panel { transition: none; }
+  .about-cyber-grid,
+  .about-cyber-orb-cyan,
+  .about-cyber-orb-green {
+    animation: none;
+  }
+}
 .main-analysis-grid {
   display: grid;
   grid-template-columns: 1.85fr 1fr;
