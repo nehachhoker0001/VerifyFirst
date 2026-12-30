@@ -198,35 +198,76 @@ export default function AboutPage({ onHome, onNavigate }) {
             <div className="about-hero-art relative z-10 flex min-h-[220px] items-center justify-center md:min-h-[330px]" aria-hidden="true">
               <svg viewBox="0 0 360 330" className="h-[220px] w-full max-w-[320px] md:h-[300px] md:max-w-[360px]">
                 <defs>
-                  <radialGradient id="aboutGlobeFill" cx="30%" cy="25%" r="80%">
-                    <stop stopColor="#173D5D" />
-                    <stop offset="1" stopColor="#091A2D" />
+                  <radialGradient id="aboutGlobeFill" cx="31%" cy="27%" r="78%">
+                    <stop stopColor="#1B4D72" />
+                    <stop offset=".48" stopColor="#0C2945" />
+                    <stop offset="1" stopColor="#050D19" />
                   </radialGradient>
                   <radialGradient id="aboutGlobeGlow">
-                    <stop stopColor="#37C8D0" stopOpacity=".17" />
-                    <stop offset="1" stopColor="#37C8D0" stopOpacity="0" />
+                    <stop stopColor="#35D6E8" stopOpacity=".2" />
+                    <stop offset=".5" stopColor="#2878FF" stopOpacity=".08" />
+                    <stop offset="1" stopColor="#2878FF" stopOpacity="0" />
                   </radialGradient>
+                  <radialGradient id="aboutGlobeSheen" cx="28%" cy="18%" r="85%">
+                    <stop stopColor="#B8F4FF" stopOpacity=".16" />
+                    <stop offset=".46" stopColor="#35D6E8" stopOpacity=".035" />
+                    <stop offset="1" stopColor="#060D18" stopOpacity=".3" />
+                  </radialGradient>
+                  <linearGradient id="aboutGlobeRim" x1="86" y1="100" x2="273" y2="224" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#B8F4FF" stopOpacity=".75" />
+                    <stop offset=".48" stopColor="#35D6E8" stopOpacity=".42" />
+                    <stop offset="1" stopColor="#2878FF" stopOpacity=".62" />
+                  </linearGradient>
+                  <filter id="aboutGlobeAtmosphere" x="-35%" y="-35%" width="170%" height="170%">
+                    <feGaussianBlur stdDeviation="11" />
+                  </filter>
+                  <filter id="aboutGlobeNodeGlow" x="-200%" y="-200%" width="500%" height="500%">
+                    <feGaussianBlur stdDeviation="2.1" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
                   <clipPath id="aboutGlobeClip">
-                    <circle cx="180" cy="158" r="99" />
+                    <circle cx="180" cy="158" r="96" />
                   </clipPath>
                 </defs>
-                <circle cx="180" cy="158" r="145" fill="url(#aboutGlobeGlow)" />
-                <circle cx="180" cy="158" r="100" fill="url(#aboutGlobeFill)" stroke="#70D8D0" strokeOpacity=".75" strokeWidth="1.5" />
-                <g className="about-globe-rotation" clipPath="url(#aboutGlobeClip)" fill="none" stroke="#71C9D2" strokeOpacity=".56" strokeWidth="1">
-                  <ellipse cx="180" cy="158" rx="34" ry="99" />
-                  <ellipse cx="180" cy="158" rx="68" ry="99" />
-                  <ellipse cx="180" cy="158" rx="99" ry="34" />
-                  <ellipse cx="180" cy="158" rx="99" ry="68" />
-                  <path d="M85 130L125 109L163 133L206 103L255 126M93 185L134 166L174 188L221 164L269 181M125 109L134 166M163 133L174 188M206 103L221 164" />
-                  <circle cx="125" cy="109" r="3" fill="#8DE8DF" />
-                  <circle cx="163" cy="133" r="3" fill="#8DE8DF" />
-                  <circle cx="206" cy="103" r="3" fill="#8DE8DF" />
-                  <circle cx="134" cy="166" r="3" fill="#8DE8DF" />
-                  <circle cx="174" cy="188" r="3" fill="#8DE8DF" />
-                  <circle cx="221" cy="164" r="3" fill="#8DE8DF" />
+                <ellipse cx="180" cy="268" rx="72" ry="12" fill="#020914" opacity=".56" filter="url(#aboutGlobeAtmosphere)" />
+                <circle cx="180" cy="158" r="127" fill="url(#aboutGlobeGlow)" filter="url(#aboutGlobeAtmosphere)" />
+                <ellipse className="about-globe-orbit-outer" cx="180" cy="158" rx="145" ry="51" transform="rotate(18 180 158)" fill="none" stroke="#2878FF" strokeOpacity=".3" strokeWidth="1" />
+                <ellipse className="about-globe-orbit-back" cx="180" cy="158" rx="128" ry="38" transform="rotate(-22 180 158)" fill="none" stroke="#35D6E8" strokeOpacity=".32" strokeWidth="1" strokeDasharray="1 9" />
+                <circle cx="180" cy="158" r="97" fill="url(#aboutGlobeFill)" stroke="url(#aboutGlobeRim)" strokeWidth="1.7" />
+                <g className="about-globe-rotation" clipPath="url(#aboutGlobeClip)" fill="none" stroke="#35D6E8" strokeOpacity=".42" strokeWidth=".8">
+                  <ellipse cx="180" cy="158" rx="25" ry="96" />
+                  <ellipse cx="180" cy="158" rx="51" ry="96" />
+                  <ellipse cx="180" cy="158" rx="77" ry="96" />
+                  <ellipse cx="180" cy="158" rx="96" ry="24" />
+                  <ellipse cx="180" cy="158" rx="96" ry="49" />
+                  <ellipse cx="180" cy="158" rx="96" ry="74" />
+                  <path className="about-globe-connections" d="M91 125L119 108L145 125L171 101L202 117L235 98L267 119M92 166L121 151L149 169L180 148L210 168L239 149L270 164M106 204L137 190L166 208L195 187L224 205L253 191M119 108L121 151M145 125L149 169M171 101L180 148L166 208M202 117L210 168L195 187M235 98L239 149L224 205M121 151L137 190M239 149L253 191" />
+                  <path className="about-globe-signal" d="M91 125L119 108L145 125L171 101L202 117L235 98L267 119M92 166L121 151L149 169L180 148L210 168L239 149L270 164M106 204L137 190L166 208L195 187L224 205L253 191" />
+                  <circle className="about-globe-node about-globe-node-pulse" cx="119" cy="108" r="2.6" fill="#B8F4FF" filter="url(#aboutGlobeNodeGlow)" />
+                  <circle className="about-globe-node" cx="145" cy="125" r="1.8" fill="#35D6E8" />
+                  <circle className="about-globe-node about-globe-node-pulse" cx="171" cy="101" r="3.1" fill="#B8F4FF" filter="url(#aboutGlobeNodeGlow)" />
+                  <circle className="about-globe-node" cx="202" cy="117" r="2" fill="#35D6E8" />
+                  <circle className="about-globe-node about-globe-node-pulse" cx="235" cy="98" r="2.5" fill="#B8F4FF" filter="url(#aboutGlobeNodeGlow)" />
+                  <circle className="about-globe-node" cx="121" cy="151" r="2.1" fill="#35D6E8" />
+                  <circle className="about-globe-node about-globe-node-pulse" cx="149" cy="169" r="3.3" fill="#B8F4FF" filter="url(#aboutGlobeNodeGlow)" />
+                  <circle className="about-globe-node" cx="180" cy="148" r="2.3" fill="#35D6E8" />
+                  <circle className="about-globe-node about-globe-node-pulse" cx="210" cy="168" r="2.8" fill="#B8F4FF" filter="url(#aboutGlobeNodeGlow)" />
+                  <circle className="about-globe-node" cx="239" cy="149" r="1.8" fill="#35D6E8" />
+                  <circle className="about-globe-node" cx="137" cy="190" r="2" fill="#35D6E8" />
+                  <circle className="about-globe-node about-globe-node-pulse" cx="195" cy="187" r="2.6" fill="#B8F4FF" filter="url(#aboutGlobeNodeGlow)" />
+                  <circle className="about-globe-node" cx="224" cy="205" r="1.8" fill="#35D6E8" />
                 </g>
-                <ellipse className="about-globe-orbit" cx="180" cy="158" rx="137" ry="40" transform="rotate(-18 180 158)" fill="none" stroke="#54B9D0" strokeOpacity=".52" strokeWidth="1.2" strokeDasharray="2 7" />
-                <circle className="about-globe-satellite" cx="310" cy="116" r="4" fill="#8DE8DF" />
+                <circle cx="180" cy="158" r="96" fill="url(#aboutGlobeSheen)" stroke="#B8F4FF" strokeOpacity=".2" strokeWidth=".7" />
+                <path d="M112 98A96 96 0 0 1 232 89" fill="none" stroke="#B8F4FF" strokeOpacity=".3" strokeWidth="1.2" />
+                <ellipse className="about-globe-orbit about-globe-orbit-rotate" cx="180" cy="158" rx="137" ry="40" transform="rotate(-18 180 158)" fill="none" stroke="#35D6E8" strokeOpacity=".56" strokeWidth="1.2" strokeDasharray="2 7" />
+                <ellipse className="about-globe-orbit-two" cx="180" cy="158" rx="148" ry="58" transform="rotate(21 180 158)" fill="none" stroke="#2878FF" strokeOpacity=".32" strokeWidth="1" strokeDasharray="20 12 2 12" />
+                <circle className="about-globe-satellite" cx="310" cy="116" r="3.5" fill="#B8F4FF" filter="url(#aboutGlobeNodeGlow)" />
+                <circle className="about-globe-particle about-globe-particle-one" cx="73" cy="120" r="1.8" fill="#35D6E8" />
+                <circle className="about-globe-particle about-globe-particle-two" cx="270" cy="236" r="1.5" fill="#B8F4FF" />
+                <circle className="about-globe-particle about-globe-particle-three" cx="99" cy="239" r="1.4" fill="#2878FF" />
               </svg>
             </div>
             <div className="pointer-events-none absolute -right-24 -top-32 h-72 w-72 rounded-full border border-white/10 md:hidden" />

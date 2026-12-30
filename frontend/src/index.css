@@ -334,17 +334,61 @@ button, a {
 .about-page .about-globe-rotation {
   transform-box: fill-box;
   transform-origin: center;
-  animation: about-globe-spin 72s linear infinite;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  animation: about-globe-spin 58s linear infinite;
 }
 .about-page .about-globe-orbit {
   stroke-dasharray: 2 7;
   animation: about-orbit-flow 24s linear infinite;
+}
+.about-page .about-globe-orbit-outer,
+.about-page .about-globe-orbit-back,
+.about-page .about-globe-orbit-rotate,
+.about-page .about-globe-orbit-two {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.about-page .about-globe-orbit-outer {
+  animation: about-globe-orbit-rotate 88s linear infinite reverse;
+}
+.about-page .about-globe-orbit-back {
+  animation: about-globe-orbit-rotate 72s linear infinite;
+}
+.about-page .about-globe-orbit-rotate {
+  animation: about-globe-orbit-rotate 64s linear infinite;
+}
+.about-page .about-globe-orbit-two {
+  animation: about-globe-orbit-rotate 96s linear infinite reverse, about-orbit-flow 30s linear infinite;
+}
+.about-page .about-globe-signal {
+  stroke: #35D6E8;
+  stroke-dasharray: 1 38;
+  stroke-dashoffset: 0;
+  stroke-opacity: 0.88;
+  stroke-width: 1.15;
+  animation: about-globe-signal-travel 16s linear infinite;
+}
+.about-page .about-globe-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: about-globe-node-pulse 3.6s ease-in-out infinite;
+}
+.about-page .about-globe-node-pulse:nth-of-type(3n) {
+  animation-delay: -1.8s;
 }
 .about-page .about-globe-satellite {
   transform-box: fill-box;
   transform-origin: center;
   animation: about-satellite-glow 5s ease-in-out infinite alternate;
 }
+.about-page .about-globe-particle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: about-globe-particle-drift 8s ease-in-out infinite alternate;
+}
+.about-page .about-globe-particle-two { animation-delay: -3s; }
+.about-page .about-globe-particle-three { animation-delay: -5.5s; }
 .about-page .about-feature-card::before,
 .about-page .about-feature-card::after {
   position: absolute;
@@ -427,14 +471,29 @@ button, a {
   to { stroke-dashoffset: -1200; }
 }
 @keyframes about-globe-spin {
-  to { transform: rotate(360deg); }
+  from { transform: perspective(560px) rotateY(0deg) rotateZ(-7deg); }
+  to { transform: perspective(560px) rotateY(360deg) rotateZ(-7deg); }
 }
 @keyframes about-orbit-flow {
   to { stroke-dashoffset: -72; }
 }
+@keyframes about-globe-orbit-rotate {
+  to { transform: rotate(360deg); }
+}
+@keyframes about-globe-signal-travel {
+  to { stroke-dashoffset: -390; }
+}
+@keyframes about-globe-node-pulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.82); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
 @keyframes about-satellite-glow {
   from { opacity: 0.48; transform: scale(0.9); }
   to { opacity: 1; transform: scale(1.15); }
+}
+@keyframes about-globe-particle-drift {
+  from { opacity: 0.45; transform: translate3d(-2px, 3px, 0); }
+  to { opacity: 0.9; transform: translate3d(4px, -5px, 0); }
 }
 @keyframes about-timeline-vertical {
   from { transform: translateY(0); }
@@ -473,7 +532,14 @@ button, a {
   .about-page .about-wave,
   .about-page .about-globe-rotation,
   .about-page .about-globe-orbit,
+  .about-page .about-globe-orbit-outer,
+  .about-page .about-globe-orbit-back,
+  .about-page .about-globe-orbit-rotate,
+  .about-page .about-globe-orbit-two,
+  .about-page .about-globe-signal,
+  .about-page .about-globe-node-pulse,
   .about-page .about-globe-satellite,
+  .about-page .about-globe-particle,
   .about-page .about-timeline-beam {
     animation: none;
   }
