@@ -137,47 +137,6 @@ textarea::placeholder, input::placeholder { color: #64748B; opacity: 1; }
     animation: none;
   }
 }
-.threat-constellation {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.55) 70%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.55) 70%, transparent);
-}
-.threat-constellation svg {
-  width: 100%;
-  height: 100%;
-  min-height: 900px;
-  transform-origin: center;
-  animation: threatConstellationDrift 28s ease-in-out infinite alternate;
-}
-.threat-constellation .threat-network-lines path {
-  fill: none;
-  stroke: rgba(251, 146, 60, 0.16);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-.threat-constellation circle {
-  fill: rgba(249, 115, 22, 0.25);
-  filter: drop-shadow(0 0 4px rgba(251, 146, 60, 0.18));
-  animation: threatNodePulse 5s ease-in-out infinite alternate;
-}
-@keyframes threatConstellationDrift {
-  0% { transform: translate3d(-8px, -4px, 0) scale(1); }
-  100% { transform: translate3d(12px, 10px, 0) scale(1.025); }
-}
-@keyframes threatNodePulse {
-  0% { opacity: .38; }
-  100% { opacity: .82; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .threat-constellation svg,
-  .threat-constellation circle {
-    animation: none;
-  }
-}
 .main-analysis-grid {
   display: grid;
   grid-template-columns: 1.85fr 1fr;

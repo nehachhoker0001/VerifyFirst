@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft, ArrowRight, Banknote, BriefcaseBusiness, CircleAlert,
   Gift, Globe2, KeyRound, Link2, ShieldAlert, TrendingUp, Wallet, Zap,
@@ -100,24 +100,152 @@ function HighlightedBait({ text, highlights }) {
 
 export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
   const [selectedIndex, setSelectedIndex] = useState(0)
+  const canvasRef = useRef(null)
   const selected = threats[selectedIndex]
   const SelectedIcon = selected.icon
 
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return undefined
+    const context = canvas.getContext('2d')
+    if (!context) return undefined
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const pointer = { x: -1000, y: -1000, active: false }
+    let width = window.innerWidth
+    let height = window.innerHeight
+    let animationFrame = 0
+    let nodes = []
+
+    function createNode() {
+      const angle = Math.random() * Math.PI * 2
+      const speed = 0.08 + Math.random() * 0.16
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        radius: 2 + Math.random() * 1.5,
+        phase: Math.random() * Math.PI * 2,
+        phaseSpeed: 0.006 + Math.random() * 0.008,
+      }
+    }
+
+    function resize() {
+      const previousWidth = width
+      const previousHeight = height
+      width = window.innerWidth
+      height = window.innerHeight
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      canvas.width = Math.round(width * dpr)
+      canvas.height = Math.round(height * dpr)
+      canvas.style.width = `${width}px`
+      canvas.style.height = `${height}px`
+      context.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+      if (!nodes.length) {
+        nodes = Array.from({ length: 62 }, createNode)
+      } else if (previousWidth && previousHeight) {
+        nodes.forEach((node) => {
+          node.x = (node.x / previousWidth) * width
+          node.y = (node.y / previousHeight) * height
+        })
+      }
+    }
+
+    function handlePointerMove(event) {
+      pointer.x = event.clientX
+      pointer.y = event.clientY
+      pointer.active = true
+    }
+
+    function handlePointerLeave() {
+      pointer.active = false
+    }
+
+    function draw(time = 0) {
+      context.clearRect(0, 0, width, height)
+
+      for (const node of nodes) {
+        if (!reducedMotion) {
+          node.phase += node.phaseSpeed
+          node.x += node.vx + Math.sin(node.phase) * 0.055
+          node.y += node.vy + Math.cos(node.phase * 0.83) * 0.055
+
+          if (node.x < -8) node.x = width + 8
+          if (node.x > width + 8) node.x = -8
+          if (node.y < -8) node.y = height + 8
+          if (node.y > height + 8) node.y = -8
+        }
+      }
+
+      for (let i = 0; i < nodes.length; i += 1) {
+        for (let j = i + 1; j < nodes.length; j += 1) {
+          const first = nodes[i]
+          const second = nodes[j]
+          const dx = first.x - second.x
+          const dy = first.y - second.y
+          const distance = Math.sqrt(dx * dx + dy * dy)
+          if (distance < 150) {
+            context.beginPath()
+            context.moveTo(first.x, first.y)
+            context.lineTo(second.x, second.y)
+            context.strokeStyle = `rgba(249, 115, 22, ${0.28 * (1 - distance / 150)})`
+            context.lineWidth = 1.1
+            context.stroke()
+          }
+        }
+
+        if (pointer.active) {
+          const node = nodes[i]
+          const dx = node.x - pointer.x
+          const dy = node.y - pointer.y
+          const distance = Math.sqrt(dx * dx + dy * dy)
+          if (distance < 150) {
+            context.beginPath()
+            context.moveTo(node.x, node.y)
+            context.lineTo(pointer.x, pointer.y)
+            context.strokeStyle = `rgba(234, 88, 12, ${0.35 * (1 - distance / 150)})`
+            context.lineWidth = 1.1
+            context.stroke()
+          }
+        }
+      }
+
+      for (const node of nodes) {
+        context.beginPath()
+        context.arc(node.x, node.y, node.radius + 4.5, 0, Math.PI * 2)
+        context.fillStyle = 'rgba(251, 146, 60, 0.18)'
+        context.fill()
+
+        context.beginPath()
+        context.arc(node.x, node.y, node.radius, 0, Math.PI * 2)
+        context.fillStyle = 'rgba(234, 88, 12, 0.42)'
+        context.fill()
+      }
+
+      if (!reducedMotion) {
+        animationFrame = window.requestAnimationFrame(draw)
+      }
+    }
+
+    resize()
+    draw()
+    window.addEventListener('resize', resize)
+    window.addEventListener('pointermove', handlePointerMove)
+    document.documentElement.addEventListener('pointerleave', handlePointerLeave)
+
+    return () => {
+      window.cancelAnimationFrame(animationFrame)
+      window.removeEventListener('resize', resize)
+      window.removeEventListener('pointermove', handlePointerMove)
+      document.documentElement.removeEventListener('pointerleave', handlePointerLeave)
+    }
+  }, [])
+
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#fffbf7] via-[#fff3e6] to-[#ffedd5] text-slate-800">
-      <div className="threat-constellation" aria-hidden="true">
-        <svg viewBox="0 0 1160 900" preserveAspectRatio="none">
-          <g className="threat-network-lines">
-            <path d="M75 82L214 138L338 64L492 126L628 67L788 138L946 73L1082 127M128 294L255 226L412 309L552 230L708 306L858 224L1033 294M214 138L255 226M338 64L412 309M492 126L552 230M628 67L708 306M788 138L858 224M946 73L1033 294M40 488L186 414L330 522L482 438L632 542L785 452L940 526L1110 420M186 414L255 226M330 522L412 309M482 438L552 230M632 542L708 306M785 452L858 224M940 526L1033 294M80 782L242 684L390 796L544 694L702 806L856 702L1025 792" />
-          </g>
-          {[
-            [75,82],[214,138],[338,64],[492,126],[628,67],[788,138],[946,73],[1082,127],
-            [128,294],[255,226],[412,309],[552,230],[708,306],[858,224],[1033,294],
-            [40,488],[186,414],[330,522],[482,438],[632,542],[785,452],[940,526],[1110,420],
-            [80,782],[242,684],[390,796],[544,694],[702,806],[856,702],[1025,792],
-          ].map(([cx, cy]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="3" />)}
-        </svg>
-      </div>
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#fffbf7] via-[#fff2e6] to-[#ffe6cc] text-slate-800">
+      <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 z-0" aria-hidden="true" />
 
       <header className="sticky top-0 z-30 border-b border-orange-200/70 bg-[#fffbf7]/85 backdrop-blur-md">
         <div className="mx-auto max-w-[1160px] px-4 lg:px-6">
