@@ -1,6 +1,7 @@
 import {
-  ArrowLeft, ArrowRight, BriefcaseBusiness, CheckCircle2, Globe2,
-  Mail, MessageCircle, QrCode, Shield, ShieldAlert, Smartphone, Wallet,
+  ArrowLeft, ArrowRight, BriefcaseBusiness, CheckCircle2, Compass, Globe2,
+  Layers, Mail, MessageCircle, QrCode, Route, Shield, ShieldAlert,
+  ShieldCheck, Smartphone, Wallet,
 } from 'lucide-react'
 import PrimaryNavigation from './PrimaryNavigation'
 
@@ -9,43 +10,37 @@ const capabilities = [
     title: 'URL & Website',
     description: 'Checks URL text for selected warning patterns, including shorteners, insecure transport, and some look-alike domains.',
     icon: Globe2,
-    accent: '#3568C8',
-    tint: '#EAF1FF',
+    accent: '#38BDF8',
   },
   {
     title: 'Email',
     description: 'Reviews sender, subject, and message text for configured urgency, credential, link, and sender-domain patterns.',
     icon: Mail,
-    accent: '#8060B5',
-    tint: '#F1EBF8',
+    accent: '#6EC8EE',
   },
   {
     title: 'WhatsApp',
     description: 'Checks pasted messages for selected invite-link, money-claim, forwarding, and impersonation patterns.',
     icon: MessageCircle,
-    accent: '#27866F',
-    tint: '#E8F4EF',
+    accent: '#2DD4BF',
   },
   {
     title: 'Job & Internship',
     description: 'Looks for fee requests, some public email domains, unrealistic pay claims, and messaging-app hiring patterns.',
     icon: BriefcaseBusiness,
-    accent: '#C8793D',
-    tint: '#FAF0E7',
+    accent: '#38BDF8',
   },
   {
     title: 'OTP & SMS',
     description: 'Checks text for code-sharing requests and selected account-pressure, link, and payment terms.',
     icon: Smartphone,
-    accent: '#3568C8',
-    tint: '#EAF1FF',
+    accent: '#6EC8EE',
   },
   {
     title: 'QR & Screenshot',
     description: 'Decodes QR codes and extracts readable text from uploaded images for review in the scanner.',
     icon: QrCode,
-    accent: '#27866F',
-    tint: '#E8F4EF',
+    accent: '#2DD4BF',
   },
 ]
 
@@ -97,13 +92,16 @@ const steps = [
   },
 ]
 
+const networkPath = 'M75 82L214 138L338 64L492 126L628 67L788 138L946 73L1082 127M128 294L255 226L412 309L552 230L708 306L858 224L1033 294M214 138L255 226M338 64L412 309M492 126L552 230M628 67L708 306M788 138L858 224M946 73L1033 294M40 488L186 414L330 522L482 438L632 542L785 452L940 526L1110 420M186 414L255 226M330 522L412 309M482 438L552 230M632 542L708 306M785 452L858 224M940 526L1033 294M80 782L242 684L390 796L544 694L702 806L856 702L1025 792L1135 688M242 684L330 522M390 796L482 438M544 694L632 542M702 806L785 452M856 702L940 526M1025 792L1110 420'
+
 export default function AboutPage({ onHome, onNavigate }) {
   return (
     <div className="about-page min-h-screen text-white">
       <div className="about-wallpaper" aria-hidden="true">
         <div className="about-network">
           <svg viewBox="0 0 1160 900" preserveAspectRatio="none">
-            <path d="M75 82L214 138L338 64L492 126L628 67L788 138L946 73L1082 127M128 294L255 226L412 309L552 230L708 306L858 224L1033 294M214 138L255 226M338 64L412 309M492 126L552 230M628 67L708 306M788 138L858 224M946 73L1033 294M40 488L186 414L330 522L482 438L632 542L785 452L940 526L1110 420M186 414L255 226M330 522L412 309M482 438L552 230M632 542L708 306M785 452L858 224M940 526L1033 294M80 782L242 684L390 796L544 694L702 806L856 702L1025 792L1135 688M242 684L330 522M390 796L482 438M544 694L632 542M702 806L785 452M856 702L940 526M1025 792L1110 420" />
+            <path d={networkPath} />
+            <path className="about-network-flow" d={networkPath} />
             <circle cx="75" cy="82" r="3" /><circle cx="214" cy="138" r="3" />
             <circle cx="338" cy="64" r="3" /><circle cx="492" cy="126" r="3" />
             <circle cx="628" cy="67" r="3" /><circle cx="788" cy="138" r="3" />
@@ -123,7 +121,9 @@ export default function AboutPage({ onHome, onNavigate }) {
           </svg>
         </div>
         <div className="about-particles">
-          <span /><span /><span /><span /><span /><span /><span /><span /><span />
+          <span className="about-particle" /><span className="about-particle" /><span className="about-particle" />
+          <span className="about-particle" /><span className="about-particle" /><span className="about-particle" />
+          <span className="about-particle" /><span className="about-particle" /><span className="about-particle" />
         </div>
         <div className="about-waves">
           <svg viewBox="0 0 1160 900" preserveAspectRatio="none">
@@ -194,10 +194,14 @@ export default function AboutPage({ onHome, onNavigate }) {
         <section className="mx-auto grid max-w-[1160px] gap-5 px-4 py-10 md:grid-cols-[.72fr_1.28fr] md:gap-12 md:px-6 md:py-16">
           <div>
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#80D6C1]">Why we’re here</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white md:text-4xl">Our Mission</h2>
+            <div className="mt-3 flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 text-sky-300">
+                <ShieldCheck className="h-5 w-5" />
+              </span>
+              <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">Our Mission</h2>
+            </div>
           </div>
           <div className="border-l-2 border-[#A7DCD1] pl-5 md:pl-8">
-            <ShieldAlert className="mb-4 h-6 w-6 text-[#80D6C1]" />
             <p className="max-w-3xl text-lg leading-8 text-slate-300">
               Our mission is to make digital spaces safer by helping people recognise potential scams, understand warning signs and make more informed decisions before trusting unknown links or offers.
             </p>
@@ -205,27 +209,35 @@ export default function AboutPage({ onHome, onNavigate }) {
         </section>
 
         <section className="px-4 py-12 md:py-16">
-          <div className="mx-auto max-w-[1160px] md:px-2">
+          <div className="mx-auto max-w-[1160px] rounded-[26px] border border-sky-400/25 bg-[#111f33]/90 px-5 py-7 shadow-lg shadow-black/30 md:px-8 md:py-9">
             <div className="mb-7 flex flex-col justify-between gap-3 md:mb-9 md:flex-row md:items-end">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[.18em] text-[#80D6C1]">The scanner</p>
-                <h2 className="mt-2 text-3xl font-bold tracking-tight text-white md:text-4xl">What We Do</h2>
+                <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[.18em] text-[#80D6C1]">
+                  <span className="h-px w-9 bg-sky-300 shadow-[0_0_10px_rgba(56,189,248,0.7)]" />
+                  The scanner
+                </p>
+                <div className="mt-3 flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 text-sky-300">
+                    <Layers className="h-5 w-5" />
+                  </span>
+                  <h2 className="text-4xl font-bold tracking-tight text-white md:text-5xl">What We Do</h2>
+                </div>
               </div>
               <p className="max-w-xl text-sm leading-6 text-slate-300">
                 Six ways to review suspicious content, using the warning patterns available in each scanner.
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {capabilities.map(({ title, description, icon: Icon, accent, tint }) => (
-                <article key={title} className="group flex min-h-[210px] flex-col rounded-2xl border border-[#25445A] bg-[#0C1A2B]/80 p-5 shadow-[0_8px_24px_-14px_rgba(0,0,0,0.65)] transition duration-200 hover:-translate-y-0.5 hover:border-[#3B7E7C] hover:shadow-[0_14px_30px_-18px_rgba(0,0,0,0.7)]">
+              {capabilities.map(({ title, description, icon: Icon, accent }) => (
+                <article key={title} className="group flex min-h-[220px] flex-col rounded-2xl border border-sky-400/25 bg-[#111f33]/90 p-5 shadow-lg shadow-black/30 transition-all duration-200 hover:-translate-y-1 hover:border-sky-300/45 hover:bg-[#162842]">
                   <div className="flex items-start justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ backgroundColor: tint, color: accent }}>
-                      <Icon className="h-5 w-5" />
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 text-sky-300">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <span className="mt-1 h-1 w-8 rounded-full" style={{ backgroundColor: accent }} />
+                    <span className="mt-1 h-1 w-8 rounded-full" style={{ backgroundColor: accent }} aria-hidden="true" />
                   </div>
-                  <h3 className="mt-5 text-base font-bold leading-6 text-white">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-300">{description}</p>
+                  <h3 className="mt-5 text-base font-bold leading-6 text-[#f8fafc]">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#cbd5e1]">{description}</p>
                 </article>
               ))}
             </div>
@@ -233,7 +245,7 @@ export default function AboutPage({ onHome, onNavigate }) {
         </section>
 
         <section className="mx-auto grid max-w-[1160px] gap-8 px-4 py-12 md:grid-cols-2 md:items-stretch md:gap-12 md:px-6 md:py-16">
-          <div className="flex flex-col justify-center rounded-[22px] border border-[#25445A] bg-[#091728]/85 p-6 text-white md:p-9">
+          <div className="flex flex-col justify-center rounded-[22px] border border-sky-400/25 bg-[#111f33]/90 p-6 text-white shadow-lg shadow-black/30 md:p-9">
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#9FE0CD]">The problem</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">Why VerifyFirst?</h2>
             <p className="mt-4 max-w-lg text-sm leading-6 text-slate-300">
@@ -263,13 +275,18 @@ export default function AboutPage({ onHome, onNavigate }) {
           <div className="mx-auto max-w-[1160px] md:px-2">
             <div className="mb-8 text-center">
               <p className="text-xs font-bold uppercase tracking-[.18em] text-[#80D6C1]">A straightforward process</p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-white md:text-4xl">How It Works</h2>
+              <div className="mt-3 flex items-center justify-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 text-sky-300">
+                  <Route className="h-5 w-5" />
+                </span>
+                <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">How It Works</h2>
+              </div>
             </div>
             <div className="relative">
               <div className="absolute left-[16%] right-[16%] top-7 hidden h-px bg-[#C7D5E8] md:block" aria-hidden="true" />
               <ol className="relative grid gap-4 md:grid-cols-3 md:gap-6">
                 {steps.map(({ number, title, detail, icon: Icon }) => (
-                  <li key={number} className="relative rounded-2xl border border-[#25445A] bg-[#0C1A2B]/80 p-5 md:min-h-[205px] md:p-6">
+                  <li key={number} className="relative rounded-2xl border border-sky-400/25 bg-[#111f33]/90 p-5 shadow-lg shadow-black/30 md:min-h-[205px] md:p-6">
                     <div className="flex items-center gap-3">
                       <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#31516A] bg-[#11273A] text-[#79A9FF] shadow-sm">
                         <Icon className="h-6 w-6" />
@@ -285,21 +302,23 @@ export default function AboutPage({ onHome, onNavigate }) {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-[1160px] gap-4 px-4 py-12 md:grid-cols-[auto_1fr] md:items-center md:gap-6 md:px-6 md:py-16">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#295B5A] bg-[#102C38] text-[#80D6C1]">
-            <Shield className="h-7 w-7" />
-          </span>
+        <section className="mx-auto max-w-[1160px] px-4 py-12 md:px-6 md:py-16">
           <div>
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#80D6C1]">Our principles</p>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-white">Our Approach</h2>
-            <p className="mt-2 max-w-4xl text-sm leading-6 text-slate-300 md:text-base">
+            <div className="mt-2 flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 text-sky-300">
+                <Compass className="h-5 w-5" />
+              </span>
+              <h2 className="text-2xl font-bold tracking-tight text-white">Our Approach</h2>
+            </div>
+            <p className="mt-4 max-w-4xl text-sm leading-6 text-slate-300 md:text-base">
               VerifyFirst highlights potential warning signs in submitted content and provides an indicative risk assessment. It is a guide for making informed decisions—not a definitive finding—and should be combined with independent verification through official channels.
             </p>
           </div>
         </section>
 
         <section className="px-4 pb-10 md:pb-14">
-          <div className="mx-auto max-w-[1160px] overflow-hidden rounded-[24px] border border-[#31516A] bg-[#0C1A2B]/80 px-6 py-10 text-center shadow-[0_18px_40px_-24px_rgba(0,0,0,0.7)] md:px-10 md:py-14">
+          <div className="mx-auto max-w-[1160px] overflow-hidden rounded-[24px] border border-sky-400/25 bg-[#111f33]/90 px-6 py-10 text-center shadow-lg shadow-black/30 md:px-10 md:py-14">
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#9FE0CD]">Verify with care</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-white md:text-4xl">Think Before You Trust.</h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-slate-300 md:text-base">
