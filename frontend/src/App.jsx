@@ -473,21 +473,25 @@ export default function App() {
               </div>
               <div className="-mt-2 mb-5 h-1 w-12 rounded-full" style={{ backgroundColor: activeMode.accent }} />
 
-              <div className="mb-4 flex flex-wrap gap-2">
-                {samples.map((sample) => (
-                  <button
-                    key={sample.name}
-                    onClick={() => applySample(sample)}
-                    className="rounded-full border px-3 py-2 text-sm font-medium shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
-                    style={{
-                      backgroundColor: activeMode.tabColor,
-                      borderColor: activeMode.border,
-                      color: activeMode.textColor || activeMode.accent,
-                    }}
-                  >
-                    {sample.name}
-                  </button>
-                ))}
+              <div className="mb-4">
+                <h3 className="mb-1 text-sm font-bold text-[#101D3A]">Try a Sample</h3>
+                <label htmlFor="demo-example" className="mb-1.5 block text-xs font-medium text-slate-600">Choose a demo example</label>
+                <select
+                  id="demo-example"
+                  value={selectedSample}
+                  onChange={(event) => {
+                    const sample = availableSamples.find((item) => item.id === event.target.value)
+                    if (sample) applySample(sample)
+                    else setSelectedSample('')
+                  }}
+                  className="category-input w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-[#1F2937]"
+                  style={{ '--category-accent': activeMode.accent, '--category-focus-ring': activeMode.focusRing || 'rgba(36, 87, 214, 0.15)' }}
+                >
+                  <option value="">Select an example...</option>
+                  {availableSamples.map((sample) => (
+                    <option key={sample.id} value={sample.id}>{sample.name}</option>
+                  ))}
+                </select>
               </div>
 
               <div className="space-y-4">
