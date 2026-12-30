@@ -124,7 +124,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
         y: Math.random() * height,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        radius: 1.5,
+        radius: 1.7,
         phase: Math.random() * Math.PI * 2,
         phaseSpeed: 0.006 + Math.random() * 0.008,
       }
@@ -183,12 +183,12 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
           const dx = first.x - second.x
           const dy = first.y - second.y
           const distance = Math.sqrt(dx * dx + dy * dy)
-          if (distance < 140) {
+          if (distance < 145) {
             context.beginPath()
             context.moveTo(first.x, first.y)
             context.lineTo(second.x, second.y)
-            context.strokeStyle = `rgba(15, 76, 76, ${0.13 * (1 - distance / 140)})`
-            context.lineWidth = 0.65
+            context.strokeStyle = `rgba(15, 76, 76, ${0.20 * (1 - distance / 145)})`
+            context.lineWidth = 0.75
             context.stroke()
           }
         }
@@ -198,12 +198,12 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
           const dx = node.x - pointer.x
           const dy = node.y - pointer.y
           const distance = Math.sqrt(dx * dx + dy * dy)
-          if (distance < 140) {
+          if (distance < 145) {
             context.beginPath()
             context.moveTo(node.x, node.y)
             context.lineTo(pointer.x, pointer.y)
-            context.strokeStyle = `rgba(13, 116, 110, ${0.2 * (1 - distance / 140)})`
-            context.lineWidth = 0.7
+            context.strokeStyle = `rgba(13, 116, 110, ${0.28 * (1 - distance / 145)})`
+            context.lineWidth = 0.8
             context.stroke()
           }
         }
@@ -212,7 +212,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
       for (const node of nodes) {
         context.beginPath()
         context.arc(node.x, node.y, node.radius, 0, Math.PI * 2)
-        context.fillStyle = 'rgba(13, 116, 110, 0.22)'
+        context.fillStyle = 'rgba(13, 116, 110, 0.34)'
         context.fill()
       }
 
@@ -235,10 +235,13 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-transparent text-slate-800">
-      <div className="pointer-events-none fixed inset-0 -z-20 bg-gradient-to-br from-[#f8fafa] via-[#f4f6f7] to-[#eaf0f0]" aria-hidden="true" />
+      <div
+        className="pointer-events-none fixed inset-0 -z-20 bg-gradient-to-br from-[#eef7f6] via-[#e1f1ef] to-[#cfe7e4] bg-[radial-gradient(circle_at_top_right,rgba(13,116,110,0.12),transparent_55%)]"
+        aria-hidden="true"
+      />
       <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 h-full w-full -z-10" aria-hidden="true" />
 
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-[#f4f6f7]/85 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[#0d746e]/15 bg-[#eef7f6]/85 backdrop-blur-md">
         <div className="mx-auto max-w-[1160px] px-4 lg:px-6">
           <div className="grid min-h-16 grid-cols-[1fr_auto] items-center gap-3 py-2 md:grid-cols-[1fr_auto_1fr]">
             <a href="/" onClick={(event) => { event.preventDefault(); onHome() }} className="text-base font-bold tracking-tight text-slate-900">
@@ -258,12 +261,12 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
       </header>
 
       <main className="relative z-10 mx-auto max-w-[1160px] px-4 py-10 lg:px-6 lg:py-14">
-        <section className="grid gap-5 border-b border-slate-200/80 pb-8 md:grid-cols-[.72fr_1.28fr] md:gap-10">
+        <section className="grid gap-5 border-b border-[#0d746e]/15 pb-8 md:grid-cols-[.72fr_1.28fr] md:gap-10">
           <div>
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#0d746e]">Threat Intelligence</p>
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-slate-900">Threat Intel</h1>
           </div>
-          <div className="md:border-l md:border-slate-200/80 md:pl-8">
+          <div className="md:border-l md:border-[#0d746e]/15 md:pl-8">
             <p className="max-w-3xl text-base leading-7 text-slate-600">
               Understand common scam patterns and recognize the signals before you act.
             </p>
@@ -289,7 +292,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedIndex(index)}
-                    className={`flex w-full items-center gap-3 border-b border-slate-200/80 px-3 py-4 text-left transition ${
+                    className={`flex w-full items-center gap-3 border-b border-[#0d746e]/15 px-3 py-4 text-left transition ${
                       active ? 'border-l-4 border-l-[#0d746e] bg-white/95' : 'border-l-4 border-l-transparent hover:bg-white/45'
                     }`}
                   >
@@ -302,7 +305,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             </nav>
 
             <article className="rounded-3xl border border-[#0d746e]/15 bg-white/90 p-6 shadow-[0_20px_50px_rgba(15,76,76,0.07)] backdrop-blur-md lg:col-span-8 md:p-8">
-              <div className="flex items-start gap-4 border-b border-slate-200/80 pb-5">
+              <div className="flex items-start gap-4 border-b border-[#0d746e]/15 pb-5">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0d746e]/10 text-[#0d746e]">
                   <SelectedIcon className="h-6 w-6" />
                 </span>
@@ -346,12 +349,12 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
           </div>
         </section>
 
-        <section className="mt-14 border-t border-slate-200/80 pt-9">
+        <section className="mt-14 border-t border-[#0d746e]/15 pt-9">
           <p className="text-xs font-bold uppercase tracking-[.18em] text-[#0d746e]">What the scanner checks</p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Red Flags We Check</h2>
           <div className="mt-6 grid md:grid-cols-2">
             {scannerChecks.map(({ title, detail, icon: Icon }, index) => (
-              <article key={title} className={`flex gap-3 py-5 md:px-5 ${index % 2 === 0 ? 'md:border-r md:border-slate-200/80' : ''} ${index < scannerChecks.length - 2 ? 'border-b border-slate-200/80' : 'border-b border-slate-200/80 md:border-b-0'}`}>
+              <article key={title} className={`flex gap-3 py-5 md:px-5 ${index % 2 === 0 ? 'md:border-r md:border-[#0d746e]/15' : ''} ${index < scannerChecks.length - 2 ? 'border-b border-[#0d746e]/15' : 'border-b border-[#0d746e]/15 md:border-b-0'}`}>
                 <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#0d746e]" />
                 <div><h3 className="text-sm font-bold text-slate-900">{title}</h3><p className="mt-1 text-sm leading-5 text-slate-600">{detail}</p></div>
               </article>
@@ -359,7 +362,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
           </div>
         </section>
 
-        <section className="mt-10 border-t border-slate-200/80 pt-9">
+        <section className="mt-10 border-t border-[#0d746e]/15 pt-9">
           <p className="text-xs font-bold uppercase tracking-[.18em] text-[#0d746e]">How it works</p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">How VerifyFirst Detects Threats</h2>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
