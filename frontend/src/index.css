@@ -229,20 +229,36 @@ button, a {
   }
 }
 
-.about-page .about-hero {
+.about-page {
+  position: relative;
   isolation: isolate;
-  background: linear-gradient(118deg, #0B1426 0%, #102641 52%, #0B494B 100%);
+  min-height: 100vh;
+  background: #060d18;
 }
-.about-page .about-hero::before {
+.about-page .about-wallpaper {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(12, 88, 88, 0.2), transparent 38%),
+    linear-gradient(118deg, #060d18 0%, #0A1A2D 52%, #08282D 100%);
+  pointer-events: none;
+}
+.about-page > main {
+  position: relative;
+  z-index: 1;
+}
+.about-page .about-wallpaper::before {
   position: absolute;
   z-index: 0;
-  inset: -24%;
+  inset: -18%;
   background:
-    radial-gradient(ellipse at 74% 26%, rgba(32, 132, 130, 0.3), transparent 35%),
-    radial-gradient(ellipse at 18% 82%, rgba(38, 91, 147, 0.24), transparent 38%);
+    radial-gradient(ellipse at 74% 26%, rgba(32, 132, 130, 0.28), transparent 35%),
+    radial-gradient(ellipse at 18% 82%, rgba(38, 91, 147, 0.2), transparent 38%);
   content: "";
   pointer-events: none;
-  animation: about-glow-drift 28s ease-in-out infinite alternate;
+  animation: about-glow-drift 24s ease-in-out infinite alternate;
 }
 .about-page .about-network,
 .about-page .about-waves,
@@ -265,6 +281,14 @@ button, a {
   stroke-opacity: 0.17;
   stroke-width: 1;
 }
+.about-page .about-network .about-network-flow {
+  stroke: #83E2D3;
+  stroke-dasharray: 2 58;
+  stroke-dashoffset: 0;
+  stroke-opacity: 0.42;
+  stroke-width: 1.2;
+  animation: about-network-travel 46s linear infinite;
+}
 .about-page .about-network circle {
   fill: #8BE0D1;
   opacity: 0.58;
@@ -283,7 +307,7 @@ button, a {
   background: #8AE2D4;
   box-shadow: 0 0 9px rgba(111, 226, 209, 0.38);
   opacity: 0.58;
-  animation: about-particle-drift 17s ease-in-out infinite alternate;
+  animation: about-particle-drift 18s ease-in-out infinite alternate;
 }
 .about-page .about-particle:nth-child(1) { top: 18%; left: 12%; animation-delay: -3s; }
 .about-page .about-particle:nth-child(2) { top: 37%; left: 29%; width: 3px; height: 3px; animation-delay: -9s; }
@@ -308,27 +332,31 @@ button, a {
   animation-duration: 36s;
 }
 @keyframes about-glow-drift {
-  from { transform: translate3d(-1%, -1%, 0) scale(0.98); opacity: 0.72; }
-  to { transform: translate3d(1%, 1%, 0) scale(1.02); opacity: 1; }
+  from { transform: translate3d(-2%, -1.5%, 0) scale(0.98); opacity: 0.62; }
+  to { transform: translate3d(2%, 1.5%, 0) scale(1.03); opacity: 0.96; }
 }
 @keyframes about-particle-drift {
-  from { transform: translate3d(-4px, 3px, 0); opacity: 0.38; }
-  to { transform: translate3d(5px, -7px, 0); opacity: 0.72; }
+  from { transform: translate3d(-10px, 8px, 0); opacity: 0.35; }
+  to { transform: translate3d(12px, -12px, 0); opacity: 0.78; }
 }
 @keyframes about-node-drift {
   from { transform: translateY(0); opacity: 0.38; }
   to { transform: translateY(-3px); opacity: 0.7; }
 }
 @keyframes about-wave-flow {
-  from { transform: translateX(-1.2%); }
-  to { transform: translateX(1.2%); }
+  from { transform: translateX(-2.2%); }
+  to { transform: translateX(2.2%); }
+}
+@keyframes about-network-travel {
+  to { stroke-dashoffset: -1200; }
 }
 @media (max-width: 640px) {
   .about-page .about-particle:nth-child(n+7) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .about-page .about-hero::before,
+  .about-page .about-wallpaper::before,
   .about-page .about-network circle,
+  .about-page .about-network .about-network-flow,
   .about-page .about-particle,
   .about-page .about-wave {
     animation: none;
