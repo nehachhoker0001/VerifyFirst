@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import {
-  ArrowLeft, ArrowRight, BriefcaseBusiness, CheckCircle2, Compass, Globe2,
+  Activity, ArrowLeft, ArrowRight, BriefcaseBusiness, CheckCircle2, Compass, Globe2,
   Layers, Mail, MessageCircle, QrCode, Route, Shield, ShieldAlert,
   ShieldCheck, Smartphone, Wallet,
 } from 'lucide-react'
@@ -196,7 +196,8 @@ export default function AboutPage({ onHome, onNavigate }) {
               </p>
             </div>
             <div className="about-hero-art relative z-10 flex min-h-[220px] items-center justify-center md:min-h-[330px]" aria-hidden="true">
-              <svg viewBox="0 0 360 330" className="h-[220px] w-full max-w-[320px] md:h-[300px] md:max-w-[360px]">
+              <div className="about-globe-stage relative aspect-[12/11] w-full max-w-[320px] md:max-w-[360px]">
+              <svg viewBox="0 0 360 330" className="absolute inset-0 h-full w-full">
                 <defs>
                   <radialGradient id="aboutGlobeFill" cx="31%" cy="27%" r="78%">
                     <stop stopColor="#1B4D72" />
@@ -264,11 +265,40 @@ export default function AboutPage({ onHome, onNavigate }) {
                 <path d="M112 98A96 96 0 0 1 232 89" fill="none" stroke="#B8F4FF" strokeOpacity=".3" strokeWidth="1.2" />
                 <ellipse className="about-globe-orbit about-globe-orbit-rotate" cx="180" cy="158" rx="137" ry="40" transform="rotate(-18 180 158)" fill="none" stroke="#35D6E8" strokeOpacity=".56" strokeWidth="1.2" strokeDasharray="2 7" />
                 <ellipse className="about-globe-orbit-two" cx="180" cy="158" rx="148" ry="58" transform="rotate(21 180 158)" fill="none" stroke="#2878FF" strokeOpacity=".32" strokeWidth="1" strokeDasharray="20 12 2 12" />
+                <path className="about-globe-status-link" d="M140 43Q145 67 119 108M220 43Q215 68 235 98M180 284Q190 255 180 208" />
+                <path className="about-globe-status-flow about-globe-status-flow-threat" d="M140 43Q145 67 119 108" />
+                <path className="about-globe-status-flow about-globe-status-flow-secure" d="M220 43Q215 68 235 98" />
+                <path className="about-globe-status-flow about-globe-status-flow-network" d="M180 284Q190 255 180 208" />
                 <circle className="about-globe-satellite" cx="310" cy="116" r="3.5" fill="#B8F4FF" filter="url(#aboutGlobeNodeGlow)" />
                 <circle className="about-globe-particle about-globe-particle-one" cx="73" cy="120" r="1.8" fill="#35D6E8" />
                 <circle className="about-globe-particle about-globe-particle-two" cx="270" cy="236" r="1.5" fill="#B8F4FF" />
                 <circle className="about-globe-particle about-globe-particle-three" cx="99" cy="239" r="1.4" fill="#2878FF" />
               </svg>
+              <div className="about-globe-status about-globe-status-threat">
+                <ShieldAlert className="about-globe-status-icon" aria-hidden="true" />
+                <span className="about-globe-status-copy">
+                  <span className="about-globe-status-label">THREAT DETECTED</span>
+                  <span className="about-globe-status-note">SIMULATED / NOT LIVE</span>
+                </span>
+                <span className="about-globe-status-dot" aria-hidden="true" />
+              </div>
+              <div className="about-globe-status about-globe-status-secure">
+                <ShieldCheck className="about-globe-status-icon" aria-hidden="true" />
+                <span className="about-globe-status-copy">
+                  <span className="about-globe-status-label">SECURE CONNECTION</span>
+                  <span className="about-globe-status-note">SIMULATED / NOT LIVE</span>
+                </span>
+                <span className="about-globe-status-dot" aria-hidden="true" />
+              </div>
+              <div className="about-globe-status about-globe-status-network">
+                <Activity className="about-globe-status-icon" aria-hidden="true" />
+                <span className="about-globe-status-copy">
+                  <span className="about-globe-status-label">NETWORK ACTIVE</span>
+                  <span className="about-globe-status-note">SIMULATED / NOT LIVE</span>
+                </span>
+                <span className="about-globe-status-dot" aria-hidden="true" />
+              </div>
+              </div>
             </div>
             <div className="pointer-events-none absolute -right-24 -top-32 h-72 w-72 rounded-full border border-white/10 md:hidden" />
           </div>
