@@ -7,6 +7,7 @@ import {
 import ResultCard from './components/ResultCard'
 import ReportScamPage from './components/ReportScamPage'
 import ThreatIntelPage from './components/ThreatIntelPage'
+import AboutPage from './components/AboutPage'
 import { fallbackAnalyze } from './fallbackAnalyzer'
 import jsQR from 'jsqr'
 import { recognize } from 'tesseract.js'
@@ -93,6 +94,7 @@ const samples = [
 const emptyForm = { url: '', sender: '', subject: '', body: '' }
 const REPORT_PATH = '/report'
 const THREAT_INTEL_PATH = '/threat-intel'
+const ABOUT_PATH = '/about'
 
 function isReportPath() {
   return window.location.pathname.replace(/\/+$/, '') === REPORT_PATH
@@ -100,6 +102,10 @@ function isReportPath() {
 
 function isThreatIntelPath() {
   return window.location.pathname.replace(/\/+$/, '') === THREAT_INTEL_PATH
+}
+
+function isAboutPath() {
+  return window.location.pathname.replace(/\/+$/, '') === ABOUT_PATH
 }
 
 function Field({ label, value, onChange, placeholder, multiline = false, accent, focusRing }) {
@@ -134,6 +140,7 @@ export default function App() {
   const [mobileNav, setMobileNav] = useState(false)
   const [showReportForm, setShowReportForm] = useState(isReportPath)
   const [showThreatIntel, setShowThreatIntel] = useState(isThreatIntelPath)
+  const [showAbout, setShowAbout] = useState(isAboutPath)
   const [pasteFeedback, setPasteFeedback] = useState(null)
   const [sourceText, setSourceText] = useState('')
   const [scanPreview, setScanPreview] = useState('')
@@ -152,10 +159,15 @@ export default function App() {
       window.history.replaceState({ verifyFirstScannerPage: true }, '', '/')
       window.history.pushState({ verifyFirstThreatIntelPage: true }, '', THREAT_INTEL_PATH)
     }
+    if (isAboutPath() && !window.history.state?.verifyFirstAboutPage) {
+      window.history.replaceState({ verifyFirstScannerPage: true }, '', '/')
+      window.history.pushState({ verifyFirstAboutPage: true }, '', ABOUT_PATH)
+    }
 
     function syncRoute() {
       setShowReportForm(isReportPath())
       setShowThreatIntel(isThreatIntelPath())
+      setShowAbout(isAboutPath())
     }
 
     window.addEventListener('popstate', syncRoute)
@@ -211,8 +223,23 @@ export default function App() {
     setMobileNav(false)
   }
 
+  function openAbout(event) {
+    event?.preventDefault()
+    if (!isAboutPath()) {
+      window.history.pushState({ verifyFirstAboutPage: true }, '', ABOUT_PATH)
+    }
+    setShowReportForm(false)
+    setShowThreatIntel(false)
+    setShowAbout(true)
+    setMobileNav(false)
+  }
+
   function returnToScanner() {
-    if (window.history.state?.verifyFirstReportPage || window.history.state?.verifyFirstThreatIntelPage) {
+    if (
+      window.history.state?.verifyFirstReportPage
+      || window.history.state?.verifyFirstThreatIntelPage
+      || window.history.state?.verifyFirstAboutPage
+    ) {
       window.history.back()
       return
     }
@@ -220,6 +247,7 @@ export default function App() {
     window.history.replaceState({ verifyFirstScannerPage: true }, '', '/')
     setShowReportForm(false)
     setShowThreatIntel(false)
+    setShowAbout(false)
   }
 
   function applySample(sample) {
@@ -384,6 +412,10 @@ export default function App() {
     return <ThreatIntelPage onHome={returnToScanner} />
   }
 
+  if (showAbout) {
+    return <AboutPage onHome={returnToScanner} />
+  }
+
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[#1F2937]">
       <div className="live-bg-waves" aria-hidden="true">
@@ -439,7 +471,7 @@ export default function App() {
           <nav className="hidden items-center gap-6 text-xs font-medium text-[#101D3A] md:flex" aria-label="Main navigation">
             <a href="#analyzer" className="text-[#2457D6] hover:text-blue-700">Analyzer</a>
             <a href={THREAT_INTEL_PATH} onClick={openThreatIntel} className="hover:text-blue-700">Threat Intel</a>
-            <a href="#about" className="hover:text-blue-700">About</a>
+            <a href={ABOUT_PATH} onClick={openAbout} className="hover:text-blue-700">About</a>
             <label className="flex items-center gap-2 rounded-full bg-slate-100 px-3">
               <Smartphone className="h-3.5 w-3.5 text-slate-500" />
               <input value={phone} onChange={(e) => savePhone(e.target.value)} placeholder="Alert SMS number" className="w-36 bg-transparent py-2.5 text-xs text-slate-700" />
@@ -454,7 +486,7 @@ export default function App() {
             <nav className="grid grid-cols-3 gap-1 py-2" aria-label="Mobile navigation">
               <a href="#analyzer" onClick={() => setMobileNav(false)} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#2457D6] hover:bg-slate-100">Analyzer</a>
               <a href={THREAT_INTEL_PATH} onClick={openThreatIntel} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#101D3A] hover:bg-slate-100">Threat Intel</a>
-              <a href="#about" onClick={() => setMobileNav(false)} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#101D3A] hover:bg-slate-100">About</a>
+              <a href={ABOUT_PATH} onClick={openAbout} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#101D3A] hover:bg-slate-100">About</a>
             </nav>
             <label className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3">
               <Smartphone className="h-4 w-4 shrink-0 text-slate-500" />
