@@ -259,7 +259,7 @@ export default function App() {
       </div>
       <div className="min-h-[52px] bg-[#060D1F] px-3 py-2 text-white sm:px-6">
         <div className="mx-auto grid w-full max-w-[1160px] grid-cols-2 gap-2 sm:flex sm:h-full sm:items-center sm:justify-end">
-          <a href="tel:112" onClick={() => showDialToast('112')} className="flex min-h-9 items-center justify-center gap-1.5 rounded-full bg-[#2563EB] px-2 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-blue-700 sm:h-9 sm:gap-2 sm:px-4 sm:py-0 sm:text-sm">
+          <a href="tel:112" onClick={() => showDialToast('112')} className="flex min-h-9 items-center justify-center gap-1.5 rounded-full bg-red-600 px-2 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-red-700 sm:h-9 sm:gap-2 sm:px-4 sm:py-0 sm:text-sm">
             <PhoneCall className="h-4 w-4" /> Emergency: 112
           </a>
           <a href="tel:1930" onClick={() => showDialToast('1930')} className="flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-blue-400 bg-[#1D4ED8] px-2 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-blue-700 sm:h-9 sm:gap-2 sm:px-4 sm:py-0 sm:text-sm">
