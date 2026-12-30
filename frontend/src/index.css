@@ -65,5 +65,14 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
 @media (prefers-reduced-motion: reduce) {
   .wave { animation: none; }
 }
+
+@media (max-width: 639px) {
+  body { overflow-x: hidden; }
+  .wave-page { overflow-x: clip; }
+  .wave-one { top: 12%; }
+  .wave-two { top: 44%; }
+  .wave-three { bottom: -2%; }
+}
+
 .scrollbar::-webkit-scrollbar { width: 8px; }
 .scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }

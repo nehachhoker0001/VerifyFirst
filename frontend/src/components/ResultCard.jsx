@@ -24,8 +24,8 @@ export default function ResultCard({ result, mode, sourceText }) {
   const dash = circumference * score / 100
   return (
     <section className="mt-6 overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)]" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
-      <div className="border-b border-slate-200 px-5 py-4">
-        <h2 className="flex items-center gap-2 text-xl font-bold text-[#0B1F3A]"><ShieldAlert className="h-6 w-6 text-[#1D4ED8]" /> Analysis Report</h2>
+      <div className="border-b border-slate-200 px-4 py-4 sm:px-5">
+        <h2 className="flex items-center gap-2 text-lg font-bold text-[#0B1F3A] sm:text-xl"><ShieldAlert className="h-5 w-5 shrink-0 text-[#1D4ED8] sm:h-6 sm:w-6" /> Analysis Report</h2>
       </div>
       <div className="grid gap-8 p-5 md:grid-cols-[260px_1fr] md:p-8">
         <div className="flex flex-col items-center rounded-2xl border border-slate-200 p-5 md:border-y-0 md:border-l-0 md:border-r md:p-6 md:pr-8" style={{ backgroundColor: riskBackground }}>

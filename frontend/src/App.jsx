@@ -171,15 +171,15 @@ export default function App() {
           <path d="M0,330 C250,170 460,480 760,300 C1030,140 1210,430 1440,280 L1440,600 L0,600 Z" />
         </svg>
       </div>
-      <div className="relative z-10 bg-[var(--navy-primary)] px-6 py-3 text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-2 text-sm font-bold md:justify-end">
-          <a href="tel:112" className="flex items-center gap-2 rounded-full bg-[#DC2626] px-4 py-2.5 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-white">
-            <PhoneCall className="h-4 w-4" /> Emergency: 112
+      <div className="relative z-10 bg-[var(--navy-primary)] px-3 py-2 text-white sm:px-6 sm:py-3">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-2 text-xs font-bold sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:text-sm md:justify-end">
+          <a href="tel:112" className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#DC2626] px-2 py-2 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-white sm:rounded-full sm:px-4">
+            <PhoneCall className="h-4 w-4 shrink-0" /> Emergency: 112
           </a>
-          <a href="tel:1930" className="flex items-center gap-2 rounded-full bg-[#D97706] px-4 py-2.5 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#B45309] focus:outline-none focus:ring-2 focus:ring-white">
-            <PhoneCall className="h-4 w-4" /> Cyber Crime Helpline: 1930
+          <a href="tel:1930" className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#D97706] px-2 py-2 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#B45309] focus:outline-none focus:ring-2 focus:ring-white sm:rounded-full sm:px-4">
+            <PhoneCall className="h-4 w-4 shrink-0" /> Cyber Helpline: 1930
           </a>
-          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full bg-[#2563EB] px-4 py-2.5 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0D9488] focus:outline-none focus:ring-2 focus:ring-white">
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="col-span-2 flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-3 py-2 text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0D9488] focus:outline-none focus:ring-2 focus:ring-white sm:col-span-1 sm:rounded-full sm:px-4">
             Report at cybercrime.gov.in <ExternalLink className="h-4 w-4" />
           </a>
         </div>
@@ -202,28 +202,55 @@ export default function App() {
               <input value={phone} onChange={(e) => savePhone(e.target.value)} placeholder="Alert SMS number" className="w-36 bg-transparent py-2 text-xs text-slate-800" />
             </label>
           </div>
-          <button onClick={() => setMobileNav(!mobileNav)} className="md:hidden text-slate-600"><Menu /></button>
+          <button
+            type="button"
+            aria-label={mobileNav ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileNav}
+            onClick={() => setMobileNav(!mobileNav)}
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 md:hidden"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
         </div>
+        {mobileNav && (
+          <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+            <nav className="mx-auto flex max-w-7xl flex-col gap-1 text-sm font-semibold text-slate-700">
+              <button type="button" onClick={() => setMobileNav(false)} className="rounded-lg px-3 py-3 text-left text-[#1D4ED8] hover:bg-blue-50">Analyzer</button>
+              <button type="button" onClick={() => setMobileNav(false)} className="rounded-lg px-3 py-3 text-left hover:bg-slate-50">Threat Intel</button>
+              <button type="button" onClick={() => setMobileNav(false)} className="rounded-lg px-3 py-3 text-left hover:bg-slate-50">About</button>
+              <label className="mt-2 flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-3">
+                <Smartphone className="h-4 w-4 text-[#1D4ED8]" />
+                <input
+                  value={phone}
+                  onChange={(e) => savePhone(e.target.value)}
+                  placeholder="Alert SMS number"
+                  inputMode="tel"
+                  className="min-w-0 flex-1 bg-transparent py-3 text-base text-slate-800"
+                />
+              </label>
+            </nav>
+          </div>
+        )}
       </header>
 
-      <main className="relative z-10 mx-auto max-w-7xl px-4 py-8 lg:px-6">
-        <div className="mb-8 rounded-2xl px-6 py-8 md:px-10 md:py-10" style={{ background: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #0D9488 100%)' }}>
+      <main className="relative z-10 mx-auto max-w-7xl px-3 py-5 sm:px-4 sm:py-8 lg:px-6">
+        <div className="mb-5 rounded-2xl px-5 py-6 sm:mb-8 sm:px-6 sm:py-8 md:px-10 md:py-10" style={{ background: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #0D9488 100%)' }}>
           <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[.2em] text-teal-100">
             <Sparkles className="h-4 w-4" /> Multi-channel threat analysis
           </div>
-          <h1 className="text-4xl font-bold tracking-tight text-white md:text-6xl">Is it real—or a scam?</h1>
-          <p className="mt-3 max-w-3xl text-base leading-7 text-blue-100 md:text-lg">Paste suspicious content for instant, easy-to-understand risk analysis.</p>
+          <h1 className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-6xl">Is it real—or a scam?</h1>
+          <p className="mt-3 max-w-3xl text-base leading-6 text-blue-100 sm:leading-7 md:text-lg">Paste suspicious content for instant, easy-to-understand risk analysis.</p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
           <section className="overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)]" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
-            <div className="grid grid-cols-1 gap-2 p-3 sm:grid-cols-2 md:grid-cols-5">
+            <div className="grid grid-cols-2 gap-2 p-2.5 sm:p-3 md:grid-cols-5">
               {modes.map((item) => {
                 const Icon = item.icon
                 const active = mode === item.id
                 return (
                   <button key={item.id} onClick={() => switchMode(item.id)}
-                    className="flex items-center justify-center rounded-[10px] border px-4 py-2.5 text-sm font-bold transition duration-200 hover:-translate-y-0.5"
+                    className="flex min-h-12 items-center justify-center rounded-[10px] border px-2 py-2 text-xs font-bold transition duration-200 hover:-translate-y-0.5 sm:text-sm md:px-4"
                     style={active
                       ? { gap: '10px', backgroundColor: item.accent, borderColor: item.accent, color: '#FFFFFF', boxShadow: '0 6px 14px -6px rgba(15, 23, 42, 0.28)' }
                       : { gap: '10px', backgroundColor: item.tint, borderColor: item.accent, color: item.accent }}>
@@ -233,15 +260,15 @@ export default function App() {
               })}
             </div>
 
-            <div className="p-5 md:p-6">
+            <div className="p-4 sm:p-5 md:p-6">
               <div className="mb-5 flex items-center gap-2">
                 {(() => { const Icon = activeMode.icon; return <Icon className="h-5 w-5" style={{ color: activeMode.accent }} /> })()}
                 <h2 className="text-lg font-semibold text-[#0B1F3A]">{activeMode.label} Analyzer</h2>
               </div>
 
-              <div className="mb-4 flex flex-wrap gap-2">
+              <div className="scrollbar mb-4 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
                 {samples.map((sample) => (
-                  <button key={sample.name} onClick={() => applySample(sample)} className="rounded-full border border-transparent bg-[var(--tint-blue)] px-3 py-2 text-sm font-medium text-[var(--navy-primary)] transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-[var(--blue-cta)]">
+                  <button key={sample.name} onClick={() => applySample(sample)} className="shrink-0 whitespace-nowrap rounded-full border border-transparent bg-[var(--tint-blue)] px-3 py-2 text-sm font-medium text-[var(--navy-primary)] transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:text-[var(--blue-cta)]">
                     {sample.name}
                   </button>
                 ))}
