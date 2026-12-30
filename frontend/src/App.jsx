@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle, ArrowRight, BriefcaseBusiness, CheckCircle2,
   ExternalLink, Globe2, Loader2, LockKeyhole, Mail, Menu, MessageCircle,
@@ -6,6 +6,8 @@ import {
 } from 'lucide-react'
 import ResultCard from './components/ResultCard'
 import { fallbackAnalyze } from './fallbackAnalyzer'
+import jsQR from 'jsqr'
+import { recognize } from 'tesseract.js'
 
 const modes = [
   { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#1D4ED8', tint: '#EFF6FF', border: '#93C5FD', active: '#2563EB', placeholder: 'https://suspicious-example.com/login' },
@@ -76,6 +78,10 @@ export default function App() {
   const [mobileNav, setMobileNav] = useState(false)
   const [reportDetails, setReportDetails] = useState('')
   const [sourceText, setSourceText] = useState('')
+  const [scanPreview, setScanPreview] = useState('')
+  const [scanStatus, setScanStatus] = useState('')
+  const [scanLoading, setScanLoading] = useState(false)
+  const fileInputRef = useRef(null)
   const activeMode = useMemo(() => modes.find((m) => m.id === mode), [mode])
 
   function update(field, value) {
@@ -111,6 +117,80 @@ export default function App() {
       : 'Dialing 1930 (National Cyber Crime Helpline) — if on a laptop without calling enabled, dial 1930 directly from your phone'
     setDialToast(message)
     window.setTimeout(() => setDialToast(null), 4500)
+  }
+
+  useEffect(() => {
+    function handlePaste(event) {
+      const image = [...(event.clipboardData?.items || [])].find((item) => item.type.startsWith('image/'))
+      if (image) {
+        event.preventDefault()
+        const file = image.getAsFile()
+        if (file) processImage(file)
+      }
+    }
+    window.addEventListener('paste', handlePaste)
+    return () => window.removeEventListener('paste', handlePaste)
+  }, [])
+
+  async function processImage(file) {
+    setScanLoading(true)
+    setScanStatus('Scanning QR & extracting text...')
+    setScanPreview(URL.createObjectURL(file))
+    setResult(null)
+
+    try {
+      const imageUrl = URL.createObjectURL(file)
+      const image = await new Promise((resolve, reject) => {
+        const img = new Image()
+        img.onload = () => resolve(img)
+        img.onerror = reject
+        img.src = imageUrl
+      })
+
+      const scale = Math.min(1, 1600 / Math.max(image.naturalWidth, image.naturalHeight))
+      const canvas = document.createElement('canvas')
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale))
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale))
+      const context = canvas.getContext('2d', { willReadFrequently: true })
+      context.drawImage(image, 0, 0, canvas.width, canvas.height)
+      const imageData = context.getImageData(0, 0, canvas.width, canvas.height)
+      const qrCode = jsQR(imageData.data, imageData.width, imageData.height)
+
+      if (qrCode?.data) {
+        const decoded = qrCode.data.trim()
+        if (/^upi:\/\/pay/i.test(decoded)) {
+          setMode('url')
+          setForm((prev) => ({ ...prev, url: `[UPI QR Payment Request Detected] ${decoded}`, body: '', subject: '', sender: '' }))
+          setScanStatus('✓ QR Code decoded — UPI payment warning added')
+        } else {
+          setMode('url')
+          setForm((prev) => ({ ...prev, url: decoded, body: '', subject: '', sender: '' }))
+          setScanStatus('✓ QR Code decoded')
+        }
+      }
+
+      const result = await recognize(file, 'eng', {
+        logger: ({ progress }) => {
+          if (typeof progress === 'number') setScanStatus(`Extracting text... ${Math.round(progress * 100)}%`)
+        },
+      })
+      const cleanedText = (result?.data?.text || '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim()
+      if (cleanedText) {
+        if (!qrCode?.data) {
+          setForm((prev) => mode === 'url'
+            ? { ...prev, url: cleanedText, sender: '', subject: '', body: '' }
+            : { ...prev, body: cleanedText, sender: '', subject: '' })
+        }
+        setScanStatus(qrCode?.data ? '✓ QR decoded; screenshot text also extracted' : '✓ Text extracted from screenshot')
+      } else if (!qrCode?.data) {
+        setScanStatus('No QR code or readable text found')
+      }
+      URL.revokeObjectURL(imageUrl)
+    } catch (error) {
+      setScanStatus('Unable to scan this image')
+    } finally {
+      setScanLoading(false)
+    }
   }
 
   function saveHistory(data, snippet) {
@@ -281,6 +361,50 @@ export default function App() {
                     : <Field label={mode === 'otp' ? 'Incoming SMS' : 'Message or invite'} value={form.body} onChange={(v) => update('body', v)} placeholder={activeMode.placeholder} multiline />
                 )}
               </div>
+
+              {!scanPreview ? (
+                <div className="mt-4 flex items-center justify-between gap-3 rounded-[12px] border border-dashed border-[#93C5FD] bg-[#F8FAFC] px-3.5 py-2.5">
+                  <div className="flex min-w-0 items-center gap-2 text-xs font-medium text-slate-600">
+                    <Smartphone className="h-4 w-4 shrink-0 text-[#2563EB]" />
+                    <span className="truncate">📷 Upload or Paste (Cmd+V / Ctrl+V) a Screenshot or QR Code</span>
+                  </div>
+                  <button type="button" onClick={() => fileInputRef.current?.click()} className="shrink-0 rounded-lg border border-blue-200 bg-white px-3 py-2 text-xs font-bold text-[#2563EB] hover:bg-blue-50">
+                    Choose Image
+                  </button>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(event) => {
+                      const file = event.target.files?.[0]
+                      if (file) processImage(file)
+                      event.target.value = ''
+                    }}
+                  />
+                </div>
+              ) : (
+                <div className="mt-4 flex items-center gap-3 rounded-[12px] border border-[#BFDBFE] bg-[#F8FAFC] px-3 py-2">
+                  <img src={scanPreview} alt="Uploaded scan preview" className="h-11 w-11 shrink-0 rounded-lg border border-slate-200 object-cover" />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-xs font-semibold text-slate-700">
+                      {scanLoading ? 'Scanning QR & extracting text...' : scanStatus}
+                    </p>
+                    {scanLoading && <p className="mt-1 text-[10px] text-slate-500">{scanStatus}</p>}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      URL.revokeObjectURL(scanPreview)
+                      setScanPreview('')
+                      setScanStatus('')
+                    }}
+                    className="shrink-0 rounded-lg px-2 py-1.5 text-xs font-bold text-slate-500 hover:bg-slate-100 hover:text-[#B91C1C]"
+                  >
+                    ✕ Remove
+                  </button>
+                </div>
+              )}
 
               {error && <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#B91C1C]">{error}</div>}
 
