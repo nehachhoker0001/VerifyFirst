@@ -2,6 +2,7 @@ import {
   ArrowLeft, Banknote, BriefcaseBusiness, CircleAlert, Gift, Globe2,
   KeyRound, Link2, ShieldAlert, TrendingUp, Wallet, Zap,
 } from 'lucide-react'
+import PrimaryNavigation from './PrimaryNavigation'
 
 const scamPatterns = [
   {
@@ -109,22 +110,30 @@ function SectionHeading({ eyebrow, title, children }) {
   )
 }
 
-export default function ThreatIntelPage({ onHome }) {
+export default function ThreatIntelPage({ onHome, onNavigate }) {
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[#1F2937]">
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between px-4 lg:px-6">
-          <a href="/" onClick={(event) => { event.preventDefault(); onHome() }} className="text-base font-bold tracking-tight text-[#101D3A]">
-            Verify<span className="text-[#2457D6]">First</span>
-          </a>
-          <button
-            type="button"
-            onClick={onHome}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-[#101D3A] shadow-sm transition hover:bg-slate-50"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to homepage
-          </button>
+      <header className="sticky top-0 z-30 border-b border-[#1F2D40] bg-[#080F1D]">
+        <div className="mx-auto max-w-[1160px] px-4 lg:px-6">
+          <div className="grid min-h-16 grid-cols-[1fr_auto] items-center gap-3 py-2 md:grid-cols-[1fr_auto_1fr]">
+            <a href="/" onClick={(event) => { event.preventDefault(); onHome() }} className="text-base font-bold tracking-tight text-white">
+              Verify<span className="text-[#65E3D0]">First</span>
+            </a>
+            <nav className="hidden md:block" aria-label="Main navigation">
+              <PrimaryNavigation activePage="threat-intel" onNavigate={onNavigate} />
+            </nav>
+            <button
+              type="button"
+              onClick={onHome}
+              className="inline-flex items-center justify-self-end gap-2 rounded-lg border border-[#26364A] px-3 py-2 text-sm font-semibold text-slate-200 transition-colors hover:bg-[#142438] hover:text-white"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to homepage
+            </button>
+          </div>
+          <nav className="pb-3 md:hidden" aria-label="Mobile navigation">
+            <PrimaryNavigation activePage="threat-intel" onNavigate={onNavigate} mobile />
+          </nav>
         </div>
       </header>
 

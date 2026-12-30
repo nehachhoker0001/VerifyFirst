@@ -1,0 +1,37 @@
+const navigationItems = [
+  { id: 'analyzer', label: 'ANALYZER', href: '#analyzer' },
+  { id: 'threat-intel', label: 'THREAT INTEL', href: '/threat-intel' },
+  { id: 'about', label: 'ABOUT', href: '/about' },
+]
+
+export default function PrimaryNavigation({ activePage, onNavigate, mobile = false }) {
+  const layoutClass = mobile
+    ? 'grid w-full grid-cols-3 gap-1'
+    : 'flex items-center gap-1.5'
+  const linkLayoutClass = mobile
+    ? 'px-1.5 text-[9px] tracking-[.08em] sm:px-2'
+    : 'px-3 py-2 text-[10px] tracking-[.13em] sm:px-3.5'
+
+  return (
+    <div className={layoutClass}>
+      {navigationItems.map(({ id, label, href }) => {
+        const active = activePage === id
+        const stateClass = active
+          ? 'border-[#1C7F83] bg-[#10343B] text-[#65E3D0] shadow-[0_0_16px_rgba(45,212,191,0.16)]'
+          : 'border-transparent text-slate-300 hover:border-[#245B62] hover:bg-[#102B34] hover:text-[#65E3D0]'
+
+        return (
+          <a
+            key={id}
+            href={href}
+            onClick={(event) => onNavigate(id, event)}
+            aria-current={active ? 'page' : undefined}
+            className={`inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-lg border py-2 font-bold transition duration-200 ${linkLayoutClass} ${stateClass}`}
+          >
+            {label}
+          </a>
+        )
+      })}
+    </div>
+  )
+}

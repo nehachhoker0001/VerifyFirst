@@ -8,6 +8,7 @@ import ResultCard from './components/ResultCard'
 import ReportScamPage from './components/ReportScamPage'
 import ThreatIntelPage from './components/ThreatIntelPage'
 import AboutPage from './components/AboutPage'
+import PrimaryNavigation from './components/PrimaryNavigation'
 import { fallbackAnalyze } from './fallbackAnalyzer'
 import jsQR from 'jsqr'
 import { recognize } from 'tesseract.js'
@@ -149,6 +150,7 @@ export default function App() {
   const fileInputRef = useRef(null)
   const activeMode = useMemo(() => modes.find((m) => m.id === mode), [mode])
   const availableSamples = samples.filter((sample) => sample.mode === mode)
+  const activeNavigationPage = showThreatIntel ? 'threat-intel' : showAbout ? 'about' : 'analyzer'
 
   useEffect(() => {
     if (isReportPath() && !window.history.state?.verifyFirstReportPage) {
@@ -213,25 +215,27 @@ export default function App() {
     setShowThreatIntel(false)
   }
 
-  function openThreatIntel(event) {
+  function navigatePrimaryPage(page, event) {
     event?.preventDefault()
-    if (!isThreatIntelPath()) {
-      window.history.pushState({ verifyFirstThreatIntelPage: true }, '', THREAT_INTEL_PATH)
+    const destinations = {
+      analyzer: { path: '/', state: { verifyFirstScannerPage: true } },
+      'threat-intel': { path: THREAT_INTEL_PATH, state: { verifyFirstThreatIntelPage: true } },
+      about: { path: ABOUT_PATH, state: { verifyFirstAboutPage: true } },
+    }
+    const destination = destinations[page]
+    const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
+    if (currentPath !== destination.path) {
+      window.history.pushState(destination.state, '', destination.path)
     }
     setShowReportForm(false)
-    setShowThreatIntel(true)
+    setShowThreatIntel(page === 'threat-intel')
+    setShowAbout(page === 'about')
     setMobileNav(false)
-  }
-
-  function openAbout(event) {
-    event?.preventDefault()
-    if (!isAboutPath()) {
-      window.history.pushState({ verifyFirstAboutPage: true }, '', ABOUT_PATH)
+    if (page === 'analyzer') {
+      window.requestAnimationFrame(() => {
+        document.getElementById('analyzer')?.scrollIntoView({ behavior: 'smooth' })
+      })
     }
-    setShowReportForm(false)
-    setShowThreatIntel(false)
-    setShowAbout(true)
-    setMobileNav(false)
   }
 
   function returnToScanner() {
@@ -409,11 +413,11 @@ export default function App() {
   }
 
   if (showThreatIntel) {
-    return <ThreatIntelPage onHome={returnToScanner} />
+    return <ThreatIntelPage onHome={() => navigatePrimaryPage('analyzer')} onNavigate={navigatePrimaryPage} />
   }
 
   if (showAbout) {
-    return <AboutPage onHome={returnToScanner} />
+    return <AboutPage onHome={() => navigatePrimaryPage('analyzer')} onNavigate={navigatePrimaryPage} />
   }
 
   return (
@@ -439,7 +443,7 @@ export default function App() {
           </a>
         </div>
       </div>
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+      <header className="sticky top-0 z-30 border-b border-[#1F2D40] bg-[#080F1D]">
         <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between px-4 lg:px-6">
           <div className="flex items-center gap-3">
             <svg className="h-11 w-11 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VerifyFirst security logo">
@@ -464,33 +468,29 @@ export default function App() {
               <path d="M23 22H21V25M41 20H43V23M23 42H21V39M41 44H43V41" stroke="#4FC0A6" strokeWidth="1.2" />
             </svg>
             <div>
-              <div className="text-base font-bold tracking-tight text-[#101D3A]">Verify<span className="text-[#2457D6]">First</span></div>
-              <div className="text-[9px] font-semibold uppercase tracking-[.25em] text-slate-500">AI Risk Intelligence</div>
+              <div className="text-base font-bold tracking-tight text-white">Verify<span className="text-[#65E3D0]">First</span></div>
+              <div className="text-[9px] font-semibold uppercase tracking-[.25em] text-slate-400">AI Risk Intelligence</div>
             </div>
           </div>
-          <nav className="hidden items-center gap-6 text-xs font-medium text-[#101D3A] md:flex" aria-label="Main navigation">
-            <a href="#analyzer" className="text-[#2457D6] hover:text-blue-700">Analyzer</a>
-            <a href={THREAT_INTEL_PATH} onClick={openThreatIntel} className="hover:text-blue-700">Threat Intel</a>
-            <a href={ABOUT_PATH} onClick={openAbout} className="hover:text-blue-700">About</a>
-            <label className="flex items-center gap-2 rounded-full bg-slate-100 px-3">
+          <nav className="hidden items-center gap-5 md:flex" aria-label="Main navigation">
+            <PrimaryNavigation activePage={activeNavigationPage} onNavigate={navigatePrimaryPage} />
+            <label className="flex items-center gap-2 rounded-full border border-[#26364A] bg-[#111B2B] px-3">
               <Smartphone className="h-3.5 w-3.5 text-slate-500" />
-              <input value={phone} onChange={(e) => savePhone(e.target.value)} placeholder="Alert SMS number" className="w-36 bg-transparent py-2.5 text-xs text-slate-700" />
+              <input value={phone} onChange={(e) => savePhone(e.target.value)} placeholder="Alert SMS number" className="w-36 bg-transparent py-2.5 text-xs text-slate-200 placeholder:text-slate-400" />
             </label>
           </nav>
-          <button onClick={() => setMobileNav(!mobileNav)} aria-expanded={mobileNav} aria-controls="mobile-navigation" aria-label={mobileNav ? 'Close navigation menu' : 'Open navigation menu'} className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 md:hidden">
+          <button onClick={() => setMobileNav(!mobileNav)} aria-expanded={mobileNav} aria-controls="mobile-navigation" aria-label={mobileNav ? 'Close navigation menu' : 'Open navigation menu'} className="rounded-lg p-2 text-slate-300 transition hover:bg-[#142438] hover:text-white md:hidden">
             {mobileNav ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
         {mobileNav && (
-          <div id="mobile-navigation" className="border-t border-slate-200 px-4 pb-4 md:hidden">
-            <nav className="grid grid-cols-3 gap-1 py-2" aria-label="Mobile navigation">
-              <a href="#analyzer" onClick={() => setMobileNav(false)} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#2457D6] hover:bg-slate-100">Analyzer</a>
-              <a href={THREAT_INTEL_PATH} onClick={openThreatIntel} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#101D3A] hover:bg-slate-100">Threat Intel</a>
-              <a href={ABOUT_PATH} onClick={openAbout} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#101D3A] hover:bg-slate-100">About</a>
+          <div id="mobile-navigation" className="border-t border-[#1F2D40] bg-[#080F1D] px-4 pb-4 md:hidden">
+            <nav className="py-2" aria-label="Mobile navigation">
+              <PrimaryNavigation activePage={activeNavigationPage} onNavigate={navigatePrimaryPage} mobile />
             </nav>
-            <label className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3">
-              <Smartphone className="h-4 w-4 shrink-0 text-slate-500" />
-              <input value={phone} onChange={(e) => savePhone(e.target.value)} placeholder="Alert SMS number" aria-label="Alert SMS number" className="min-w-0 flex-1 bg-transparent py-3 text-sm text-slate-700 placeholder:text-slate-400" />
+            <label className="flex items-center gap-2 rounded-lg border border-[#26364A] bg-[#111B2B] px-3">
+              <Smartphone className="h-4 w-4 shrink-0 text-slate-400" />
+              <input value={phone} onChange={(e) => savePhone(e.target.value)} placeholder="Alert SMS number" aria-label="Alert SMS number" className="min-w-0 flex-1 bg-transparent py-3 text-sm text-slate-200 placeholder:text-slate-400" />
             </label>
           </div>
         )}
