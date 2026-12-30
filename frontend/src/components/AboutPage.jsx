@@ -49,25 +49,21 @@ const challenges = [
     title: 'Suspicious links',
     detail: 'Unexpected or look-alike URLs can lead to pages designed to collect sign-in or payment details.',
     icon: Globe2,
-    accent: '#9BBEFF',
   },
   {
     title: 'Fake recruitment offers',
     detail: 'Fraudulent job and internship pitches may ask for fees or promise unrealistic pay.',
     icon: BriefcaseBusiness,
-    accent: '#E8AE7E',
   },
   {
     title: 'Impersonation',
     detail: 'Messages may imitate a bank, company, service, or other familiar organisation.',
     icon: ShieldAlert,
-    accent: '#C4A8EC',
   },
   {
     title: 'Requests for money or sensitive details',
     detail: 'Pressure to pay or share a code can make a suspicious request harder to assess.',
     icon: Wallet,
-    accent: '#7DC8AE',
   },
 ]
 
@@ -209,7 +205,7 @@ export default function AboutPage({ onHome, onNavigate }) {
         </section>
 
         <section className="px-4 py-12 md:py-16">
-          <div className="mx-auto max-w-[1160px] rounded-[26px] border border-sky-400/25 bg-[#111f33]/90 px-5 py-7 shadow-lg shadow-black/30 md:px-8 md:py-9">
+          <div className="mx-auto max-w-[1160px] rounded-2xl border border-sky-400/25 bg-[#111f33]/90 px-5 py-7 shadow-lg shadow-black/30 transition-all duration-300 hover:bg-[#162842] md:px-8 md:py-9">
             <div className="mb-7 flex flex-col justify-between gap-3 md:mb-9 md:flex-row md:items-end">
               <div>
                 <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[.18em] text-[#80D6C1]">
@@ -223,16 +219,16 @@ export default function AboutPage({ onHome, onNavigate }) {
                   <h2 className="text-4xl font-bold tracking-tight text-white md:text-5xl">What We Do</h2>
                 </div>
               </div>
-              <p className="max-w-xl text-sm leading-6 text-slate-300">
+              <p className="max-w-xl text-sm leading-6 text-[#cbd5e1]">
                 Six ways to review suspicious content, using the warning patterns available in each scanner.
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {capabilities.map(({ title, description, icon: Icon, accent }) => (
-                <article key={title} className="group flex min-h-[220px] flex-col rounded-2xl border border-sky-400/25 bg-[#111f33]/90 p-5 shadow-lg shadow-black/30 transition-all duration-200 hover:-translate-y-1 hover:border-sky-300/45 hover:bg-[#162842]">
+                <article key={title} className="group flex min-h-[220px] flex-col rounded-2xl border border-sky-400/25 bg-[#111f33]/90 p-5 shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1 hover:bg-[#162842]">
                   <div className="flex items-start justify-between">
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 text-sky-300">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+                      <Icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-105" aria-hidden="true" />
                     </span>
                     <span className="mt-1 h-1 w-8 rounded-full" style={{ backgroundColor: accent }} aria-hidden="true" />
                   </div>
@@ -245,10 +241,10 @@ export default function AboutPage({ onHome, onNavigate }) {
         </section>
 
         <section className="mx-auto grid max-w-[1160px] gap-8 px-4 py-12 md:grid-cols-2 md:items-stretch md:gap-12 md:px-6 md:py-16">
-          <div className="flex flex-col justify-center rounded-[22px] border border-sky-400/25 bg-[#111f33]/90 p-6 text-white shadow-lg shadow-black/30 md:p-9">
+          <div className="flex flex-col justify-center rounded-2xl border border-sky-400/25 bg-[#111f33]/90 p-6 text-white shadow-lg shadow-black/30 transition-all duration-300 hover:bg-[#162842] md:p-9">
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#9FE0CD]">The problem</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">Why VerifyFirst?</h2>
-            <p className="mt-4 max-w-lg text-sm leading-6 text-slate-300">
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#f8fafc] md:text-4xl">Why VerifyFirst?</h2>
+            <p className="mt-4 max-w-lg text-sm leading-6 text-[#cbd5e1]">
               Suspicious requests often borrow familiar names, create urgency, or ask for money and sensitive details. VerifyFirst aims to make the warning signs easier to review before you respond.
             </p>
             <div className="mt-7 flex items-center gap-3 border-t border-white/15 pt-5 text-sm font-medium text-[#D1FAE5]">
@@ -257,14 +253,14 @@ export default function AboutPage({ onHome, onNavigate }) {
             </div>
           </div>
           <div className="grid content-center gap-2">
-            {challenges.map(({ title, detail, icon: Icon, accent }) => (
-              <article key={title} className="flex gap-4 rounded-xl px-2 py-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#11273A] shadow-sm ring-1 ring-[#29485D]">
-                  <Icon className="h-5 w-5" style={{ color: accent }} />
+            {challenges.map(({ title, detail, icon: Icon }) => (
+              <article key={title} className="group flex gap-4 rounded-2xl border border-sky-400/25 bg-[#111f33]/90 p-4 shadow-lg shadow-black/30 transition-all duration-300 hover:bg-[#162842]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 text-sky-300">
+                  <Icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-105" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-white">{title}</h3>
-                  <p className="mt-1 text-sm leading-5 text-slate-300">{detail}</p>
+                  <h3 className="text-sm font-bold text-[#f8fafc]">{title}</h3>
+                  <p className="mt-1 text-sm leading-5 text-[#cbd5e1]">{detail}</p>
                 </div>
               </article>
             ))}
@@ -286,15 +282,15 @@ export default function AboutPage({ onHome, onNavigate }) {
               <div className="absolute left-[16%] right-[16%] top-7 hidden h-px bg-[#C7D5E8] md:block" aria-hidden="true" />
               <ol className="relative grid gap-4 md:grid-cols-3 md:gap-6">
                 {steps.map(({ number, title, detail, icon: Icon }) => (
-                  <li key={number} className="relative rounded-2xl border border-sky-400/25 bg-[#111f33]/90 p-5 shadow-lg shadow-black/30 md:min-h-[205px] md:p-6">
+                  <li key={number} className="group relative rounded-2xl border border-sky-400/25 bg-[#111f33]/90 p-5 shadow-lg shadow-black/30 transition-all duration-300 hover:bg-[#162842] md:min-h-[205px] md:p-6">
                     <div className="flex items-center gap-3">
-                      <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#31516A] bg-[#11273A] text-[#79A9FF] shadow-sm">
-                        <Icon className="h-6 w-6" />
+                      <span className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 text-sky-300">
+                        <Icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-105" />
                       </span>
                       <span className="text-xs font-bold tracking-[.14em] text-[#80D6C1]">STEP {number}</span>
                     </div>
-                    <h3 className="mt-5 text-base font-bold text-white">{title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-300">{detail}</p>
+                    <h3 className="mt-5 text-base font-bold text-[#f8fafc]">{title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-[#cbd5e1]">{detail}</p>
                   </li>
                 ))}
               </ol>
@@ -318,10 +314,10 @@ export default function AboutPage({ onHome, onNavigate }) {
         </section>
 
         <section className="px-4 pb-10 md:pb-14">
-          <div className="mx-auto max-w-[1160px] overflow-hidden rounded-[24px] border border-sky-400/25 bg-[#111f33]/90 px-6 py-10 text-center shadow-lg shadow-black/30 md:px-10 md:py-14">
+          <div className="mx-auto max-w-[1160px] overflow-hidden rounded-2xl border border-sky-400/25 bg-[#111f33]/90 px-6 py-10 text-center shadow-lg shadow-black/30 transition-all duration-300 hover:bg-[#162842] md:px-10 md:py-14">
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#9FE0CD]">Verify with care</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white md:text-4xl">Think Before You Trust.</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-slate-300 md:text-base">
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#f8fafc] md:text-4xl">Think Before You Trust.</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-[#cbd5e1] md:text-base">
               Take a moment to verify before you click, respond or share information.
             </p>
             <button
