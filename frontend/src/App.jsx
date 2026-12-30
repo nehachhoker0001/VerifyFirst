@@ -132,14 +132,10 @@ export default function App() {
   const [dialToast, setDialToast] = useState(null)
   const [history, setHistory] = useState(() => JSON.parse(localStorage.getItem('VerifyFirst_history') || '[]'))
   const [mobileNav, setMobileNav] = useState(false)
-<<<<<<< HEAD
   const [showReportForm, setShowReportForm] = useState(isReportPath)
   const [showThreatIntel, setShowThreatIntel] = useState(isThreatIntelPath)
   const [pasteFeedback, setPasteFeedback] = useState(null)
-=======
   const [openTutorial, setOpenTutorial] = useState(0)
-  const [reportDetails, setReportDetails] = useState('')
->>>>>>> 1d5590d (Add Threat Intel sections and How to Report tutorials)
   const [sourceText, setSourceText] = useState('')
   const [scanPreview, setScanPreview] = useState('')
   const [scanStatus, setScanStatus] = useState('')
@@ -444,11 +440,7 @@ export default function App() {
           <nav className="hidden items-center gap-6 text-xs font-medium text-[#101D3A] md:flex" aria-label="Main navigation">
             <a href="#analyzer" className="text-[#2457D6] hover:text-blue-700">Analyzer</a>
             <a href={THREAT_INTEL_PATH} onClick={openThreatIntel} className="hover:text-blue-700">Threat Intel</a>
-            <a href="#about" className="hover:text-blue-700">About</a>
-            <label className="flex items-center gap-2 rounded-full bg-slate-100 px-3">
-              <Smartphone className="h-3.5 w-3.5 text-slate-500" />
-              <input value={phone} onChange={(e) => savePhone(e.target.value)} placeholder="Alert SMS number" className="w-36 bg-transparent py-2.5 text-xs text-slate-700" />
-            </label>
+            <button type="button" onClick={openReportForm} className="hover:text-blue-700">How to Report</button>
           </nav>
           <button onClick={() => setMobileNav(!mobileNav)} aria-expanded={mobileNav} aria-controls="mobile-navigation" aria-label={mobileNav ? 'Close navigation menu' : 'Open navigation menu'} className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 md:hidden">
             {mobileNav ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -459,36 +451,9 @@ export default function App() {
             <nav className="grid grid-cols-3 gap-1 py-2" aria-label="Mobile navigation">
               <a href="#analyzer" onClick={() => setMobileNav(false)} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#2457D6] hover:bg-slate-100">Analyzer</a>
               <a href={THREAT_INTEL_PATH} onClick={openThreatIntel} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#101D3A] hover:bg-slate-100">Threat Intel</a>
-              <a href="#about" onClick={() => setMobileNav(false)} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#101D3A] hover:bg-slate-100">About</a>
+              <button type="button" onClick={() => { setMobileNav(false); openReportForm() }} className="rounded-lg px-2 py-3 text-center text-xs font-semibold text-[#101D3A] hover:bg-slate-100">How to Report</button>
             </nav>
-            <label className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3">
-              <Smartphone className="h-4 w-4 shrink-0 text-slate-500" />
-              <input value={phone} onChange={(e) => savePhone(e.target.value)} placeholder="Alert SMS number" aria-label="Alert SMS number" className="min-w-0 flex-1 bg-transparent py-3 text-sm text-slate-700 placeholder:text-slate-400" />
-            </label>
           </div>
-          <nav aria-label="Primary navigation" className="hidden items-center gap-6 text-xs font-medium text-slate-600 md:flex">
-            <a href="#analyzer" className="text-[#1D4ED8] transition hover:text-blue-700">Analyzer</a>
-            <a href="#threat-intel" className="transition hover:text-[#1D4ED8]">Threat Intel</a>
-            <a href="#how-to-report" className="transition hover:text-[#1D4ED8]">How to Report</a>
-          </nav>
-          <button
-            type="button"
-            aria-label="Toggle navigation"
-            aria-expanded={mobileNav}
-            onClick={() => setMobileNav(!mobileNav)}
-            className="rounded-lg p-2 text-slate-600 md:hidden"
-          >
-            <Menu />
-          </button>
-        </div>
-        {mobileNav && (
-          <nav aria-label="Mobile navigation" className="border-t border-slate-100 bg-white px-4 py-3 md:hidden">
-            <div className="mx-auto flex max-w-[1160px] flex-col gap-1 text-sm font-semibold text-slate-700">
-              <a href="#analyzer" onClick={() => setMobileNav(false)} className="rounded-lg px-3 py-3 hover:bg-blue-50 hover:text-[#1D4ED8]">Analyzer</a>
-              <a href="#threat-intel" onClick={() => setMobileNav(false)} className="rounded-lg px-3 py-3 hover:bg-blue-50 hover:text-[#1D4ED8]">Threat Intel</a>
-              <a href="#how-to-report" onClick={() => setMobileNav(false)} className="rounded-lg px-3 py-3 hover:bg-blue-50 hover:text-[#1D4ED8]">How to Report</a>
-            </div>
-          </nav>
         )}
       </header>
 
@@ -503,8 +468,6 @@ export default function App() {
 
         <div className="verifyfirst-main-grid main-analysis-grid" style={{ gap: '24px', maxWidth: '1160px', margin: '0 auto' }}>
           <section className="h-auto overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)] transition-colors duration-200" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)', borderColor: activeMode.border }}>
-        <div id="analyzer" className="verifyfirst-main-grid main-analysis-grid scroll-mt-28" style={{ gap: '24px', maxWidth: '1160px', margin: '0 auto' }}>
-          <section className="h-auto overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)]" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
             <div className="channel-tabs border-b border-[var(--border-subtle)]">
               {modes.map((item) => {
                 const Icon = item.icon
