@@ -16,7 +16,11 @@ export default function PrimaryNavigation({ activePage, onNavigate, mobile = fal
     <div className={layoutClass}>
       {navigationItems.map(({ id, label, href }) => {
         const active = activePage === id
-        const stateClass = variant === 'light'
+        const stateClass = variant === 'light-teal'
+          ? active
+            ? 'border-teal-600 bg-teal-600 text-white shadow-sm'
+            : 'border-transparent text-slate-600 hover:border-teal-200 hover:bg-teal-50 hover:text-teal-700'
+          : variant === 'light'
           ? active
             ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
             : 'border-transparent text-slate-600 hover:border-slate-200 hover:bg-slate-50 hover:text-blue-700'
