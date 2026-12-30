@@ -10,10 +10,10 @@ import jsQR from 'jsqr'
 import { recognize } from 'tesseract.js'
 
 const modes = [
-  { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#3568C8', tabColor: '#DCE8FA', border: '#BDD0EE', active: '#3568C8', hover: '#244887', focusRing: 'rgba(53, 104, 200, 0.18)', placeholder: 'https://suspicious-example.com/login' },
-  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#8060B5', tabColor: '#E9DFF5', border: '#D2C2E5', active: '#8060B5', hover: '#563C7C', focusRing: 'rgba(128, 96, 181, 0.18)', placeholder: 'Paste the email body here…' },
-  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#27866F', tabColor: '#D9EFE6', border: '#B8D9CC', active: '#27866F', hover: '#164A3E', focusRing: 'rgba(39, 134, 111, 0.18)', placeholder: 'Paste forwarded message or invite text…' },
-  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#C8793D', tabColor: '#F7E2D2', border: '#E4C4AA', active: '#C8793D', hover: '#78411D', focusRing: 'rgba(200, 121, 61, 0.2)', placeholder: 'Paste recruiter message or job offer…' },
+  { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#3568C8', textColor: '#244887', buttonColor: '#3568C8', tabColor: '#DCE8FA', border: '#A9BFE5', active: '#3568C8', hover: '#244887', focusRing: 'rgba(53, 104, 200, 0.22)', placeholder: 'https://suspicious-example.com/login' },
+  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#8060B5', textColor: '#563C7C', buttonColor: '#8060B5', tabColor: '#E9DFF5', border: '#B9A5D1', active: '#8060B5', hover: '#563C7C', focusRing: 'rgba(128, 96, 181, 0.22)', placeholder: 'Paste the email body here…' },
+  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#27866F', textColor: '#164A3E', buttonColor: '#216F5C', tabColor: '#D9EFE6', border: '#9BC7B6', active: '#27866F', hover: '#164A3E', focusRing: 'rgba(39, 134, 111, 0.22)', placeholder: 'Paste forwarded message or invite text…' },
+  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#C8793D', textColor: '#78411D', buttonColor: '#A85E2D', tabColor: '#F7E2D2', border: '#D8AE8C', active: '#C8793D', hover: '#78411D', focusRing: 'rgba(200, 121, 61, 0.24)', placeholder: 'Paste recruiter message or job offer…' },
   { id: 'otp', label: 'OTP & SMS', icon: Smartphone, accent: '#2457D6', tabColor: '#EAF2FF', border: '#C9D8FA', active: '#C8D8FF', placeholder: 'Paste the incoming SMS text…' },
 ]
 
@@ -53,12 +53,12 @@ function Field({ label, value, onChange, placeholder, multiline = false, accent,
     value,
     onChange: (e) => onChange(e.target.value),
     placeholder,
-    className: 'category-input w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-[#1F2937] placeholder:text-slate-400',
+    className: 'category-input w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-[#1F2937] placeholder:text-slate-500',
     style: { '--category-accent': accent, '--category-focus-ring': focusRing },
   }
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-semibold uppercase tracking-wider text-[#101D3A]/70">{label}</span>
+      <span className="mb-2 block text-sm font-semibold uppercase tracking-wider text-[#101D3A]">{label}</span>
       {multiline
         ? <textarea {...common} rows={5} className={`${common.className} resize-none scrollbar`} />
         : <input {...common} />}
@@ -369,7 +369,7 @@ export default function App() {
                     style={
                       active
                         ? { backgroundColor: item.active, borderColor: item.active, color: item.id === 'otp' ? item.accent : '#FFFFFF', boxShadow: item.id === 'otp' ? undefined : '0 3px 8px rgba(16, 29, 58, 0.16)', fontSize: '12.5px', padding: '8px 10px', lineHeight: '1.2', textAlign: 'center' }
-                        : { backgroundColor: item.tabColor, borderColor: item.border, color: item.accent, fontSize: '12.5px', padding: '8px 10px', lineHeight: '1.2', textAlign: 'center' }
+                        : { backgroundColor: item.tabColor, borderColor: item.border, color: item.textColor || item.accent, fontSize: '12.5px', padding: '8px 10px', lineHeight: '1.2', textAlign: 'center' }
                     }
                   >
                     <Icon className="h-4 w-4" /> {item.label}
@@ -422,8 +422,8 @@ export default function App() {
 
             <div className="p-5 md:p-6">
               <div className="mb-5 flex items-center gap-2">
-                {(() => { const Icon = activeMode.icon; return <Icon className="h-5 w-5" style={{ color: activeMode.accent }} /> })()}
-                <h2 className="text-lg font-semibold" style={{ color: activeMode.accent }}>{activeMode.label} Analyzer</h2>
+                {(() => { const Icon = activeMode.icon; return <Icon className="h-5 w-5" style={{ color: activeMode.textColor || activeMode.accent }} /> })()}
+                <h2 className="text-lg font-semibold" style={{ color: activeMode.textColor || activeMode.accent }}>{activeMode.label} Analyzer</h2>
               </div>
               <div className="-mt-2 mb-5 h-1 w-12 rounded-full" style={{ backgroundColor: activeMode.accent }} />
 
@@ -432,10 +432,11 @@ export default function App() {
                   <button
                     key={sample.name}
                     onClick={() => applySample(sample)}
-                    className="rounded-full border px-3 py-2 text-sm font-medium text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:brightness-90"
+                    className="rounded-full border px-3 py-2 text-sm font-medium shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
                     style={{
-                      backgroundColor: activeMode.id === 'otp' ? activeMode.accent : activeMode.tabColor,
-                      borderColor: activeMode.id === 'otp' ? activeMode.accent : activeMode.tabColor,
+                      backgroundColor: activeMode.tabColor,
+                      borderColor: activeMode.border,
+                      color: activeMode.textColor || activeMode.accent,
                     }}
                   >
                     {sample.name}
@@ -446,7 +447,7 @@ export default function App() {
               <div className="space-y-4">
                 {mode === 'url' && (
                   <div>
-                    <label htmlFor="suspicious-url" className="mb-2 block text-sm font-semibold uppercase tracking-wider text-[#101D3A]/70">Suspicious URL or domain</label>
+                    <label htmlFor="suspicious-url" className="mb-2 block text-sm font-semibold uppercase tracking-wider text-[#101D3A]">Suspicious URL or domain</label>
                     <div className="relative" style={{ '--category-accent': activeMode.accent, '--category-focus-ring': activeMode.focusRing }}>
                       <input
                         id="suspicious-url"
@@ -456,7 +457,7 @@ export default function App() {
                           setPasteFeedback(null)
                         }}
                         placeholder={activeMode.placeholder}
-                        className="category-input w-full rounded-xl border border-slate-200 bg-white px-4 py-3 pr-12 text-base text-[#1F2937] placeholder:text-slate-400"
+                        className="category-input w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-12 text-base text-[#1F2937] placeholder:text-slate-500"
                       />
                       <button
                         type="button"
@@ -464,7 +465,7 @@ export default function App() {
                         aria-label="Paste URL from clipboard"
                         title="Paste from clipboard"
                         className="category-action-button absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2"
-                        style={{ color: activeMode.accent }}
+                        style={{ color: activeMode.textColor || activeMode.accent }}
                       >
                         <ClipboardPaste className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -508,7 +509,7 @@ export default function App() {
               <button onClick={analyze} disabled={loading}
                 className="category-primary mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-xl text-base font-bold text-white shadow-lg transition disabled:cursor-not-allowed disabled:opacity-60"
                 style={{
-                  '--category-primary': activeMode.id === 'otp' ? activeMode.accent : activeMode.tabColor,
+                  '--category-primary': activeMode.buttonColor || activeMode.accent,
                   '--category-hover': activeMode.hover || '#1D46B8',
                 }}>
                 {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Analyzing signals…</> : <>Analyze Risk <ArrowRight className="h-4 w-4" /></>}

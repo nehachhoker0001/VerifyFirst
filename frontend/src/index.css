@@ -23,7 +23,7 @@
 html, body, #root { min-height: 100%; }
 body { margin: 0; background: var(--bg-page); color: var(--navy-primary); min-width: 320px; }
 textarea, input { outline: none; }
-textarea::placeholder, input::placeholder { color: #94A3B8; }
+textarea::placeholder, input::placeholder { color: #64748B; opacity: 1; }
 .live-bg-waves {
   position: fixed;
   inset: 0;
@@ -83,7 +83,14 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
   text-align: center;
 }
 .category-input {
+  border-color: #CBD5E1;
+  background-color: #FFFFFF;
+  color: #1F2937;
   transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.category-input::placeholder {
+  color: #64748B;
+  opacity: 1;
 }
 .category-input:focus {
   border-color: var(--category-accent, var(--blue-cta));
