@@ -28,7 +28,7 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
 .scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
 .main-analysis-grid {
   display: grid;
-  grid-template-columns: 2.15fr 1fr;
+  grid-template-columns: 1.85fr 1fr;
   gap: 24px;
   align-items: start;
   max-width: 1160px;
@@ -42,7 +42,10 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
 }
 .channel-tabs button {
   min-width: 0;
-  white-space: nowrap;
+  font-size: 12.5px;
+  padding: 8px 10px;
+  line-height: 1.2;
+  text-align: center;
 }
 .compact-report-body {
   display: grid;
@@ -66,4 +69,13 @@ textarea::placeholder, input::placeholder { color: #94A3B8; }
 @media (max-width: 960px) {
   .main-analysis-grid { grid-template-columns: 1fr; }
   .channel-tabs { grid-template-columns: repeat(5, minmax(112px, 1fr)); overflow-x: auto; }
+}
+
+@media (min-width: 900px) {
+  .verifyfirst-main-grid {
+    display: grid !important;
+    grid-template-columns: 70% 30% !important;
+    gap: 24px !important;
+    align-items: start !important;
+  }
 }

@@ -8,11 +8,11 @@ import ResultCard from './components/ResultCard'
 import { fallbackAnalyze } from './fallbackAnalyzer'
 
 const modes = [
-  { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#1D4ED8', tint: '#EFF6FF', border: '#93C5FD', placeholder: 'https://suspicious-example.com/login' },
-  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#4338CA', tint: '#EEF2FF', border: '#A5B4FC', placeholder: 'Paste the email body here…' },
-  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#047857', tint: '#ECFDF5', border: '#6EE7B7', placeholder: 'Paste forwarded message or invite text…' },
-  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#D97706', tint: '#FFFBEB', border: '#FCD34D', placeholder: 'Paste recruiter message or job offer…' },
-  { id: 'otp', label: 'OTP & SMS', icon: Smartphone, accent: '#6D28D9', tint: '#F5F3FF', border: '#C4B5FD', placeholder: 'Paste the incoming SMS text…' },
+  { id: 'url', label: 'URL & Website', icon: Globe2, accent: '#1D4ED8', tint: '#EFF6FF', border: '#93C5FD', active: '#2563EB', placeholder: 'https://suspicious-example.com/login' },
+  { id: 'email', label: 'Email Scam', icon: Mail, accent: '#4338CA', tint: '#EEF2FF', border: '#A5B4FC', active: '#4F46E5', placeholder: 'Paste the email body here…' },
+  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, accent: '#047857', tint: '#ECFDF5', border: '#6EE7B7', active: '#059669', placeholder: 'Paste forwarded message or invite text…' },
+  { id: 'job', label: 'Job & Internship', icon: BriefcaseBusiness, accent: '#B45309', tint: '#FFFBEB', border: '#FCD34D', active: '#D97706', placeholder: 'Paste recruiter message or job offer…' },
+  { id: 'otp', label: 'OTP & SMS', icon: Smartphone, accent: '#6D28D9', tint: '#F5F3FF', border: '#C4B5FD', active: '#7C3AED', placeholder: 'Paste the incoming SMS text…' },
 ]
 
 const samples = [
@@ -71,6 +71,7 @@ export default function App() {
   const [error, setError] = useState('')
   const [phone, setPhone] = useState(() => localStorage.getItem('VerifyFirst_phone') || '')
   const [smsToast, setSmsToast] = useState(null)
+  const [dialToast, setDialToast] = useState(null)
   const [history, setHistory] = useState(() => JSON.parse(localStorage.getItem('VerifyFirst_history') || '[]'))
   const [mobileNav, setMobileNav] = useState(false)
   const [reportDetails, setReportDetails] = useState('')
@@ -102,6 +103,14 @@ export default function App() {
   function savePhone(value) {
     setPhone(value)
     localStorage.setItem('VerifyFirst_phone', value)
+  }
+
+  function showDialToast(number) {
+    const message = number === '112'
+      ? 'Dialing 112 (Emergency)...'
+      : 'Dialing 1930 (National Cyber Crime Helpline) — if on a laptop without calling enabled, dial 1930 directly from your phone'
+    setDialToast(message)
+    window.setTimeout(() => setDialToast(null), 4500)
   }
 
   function saveHistory(data, snippet) {
@@ -162,10 +171,10 @@ export default function App() {
     <div className="min-h-screen grid-bg bg-[#F4F7FB] text-[#1F2937]">
       <div className="h-[52px] bg-[#060D1F] px-6 text-white">
         <div className="mx-auto flex h-full max-w-[1160px] items-center justify-end gap-2">
-          <a href="tel:112" className="flex h-9 items-center gap-2 rounded-full bg-[#DC2626] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-red-700">
+          <a href="tel:112" onClick={() => showDialToast('112')} className="flex h-9 items-center gap-2 rounded-full bg-[#DC2626] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-red-700">
             <PhoneCall className="h-4 w-4" /> Emergency: 112
           </a>
-          <a href="tel:1930" className="flex h-9 items-center gap-2 rounded-full bg-[#F59E0B] px-4 text-sm font-bold text-[#060D1F] shadow-sm transition hover:bg-amber-400">
+          <a href="tel:1930" onClick={() => showDialToast('1930')} className="flex h-9 items-center gap-2 rounded-full bg-[#F59E0B] px-4 text-sm font-bold text-[#060D1F] shadow-sm transition hover:bg-amber-400">
             <PhoneCall className="h-4 w-4" /> Cyber Crime Helpline: 1930
           </a>
           <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="flex h-9 items-center gap-2 rounded-full bg-[#2563EB] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700">
@@ -200,11 +209,11 @@ export default function App() {
           <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[.2em] text-[#67E8F9]">
             ✦ MULTI-CHANNEL THREAT ANALYSIS
           </div>
-          <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl">Is it real—or a scam?</h1>
-          <p className="mt-3 max-w-3xl text-base leading-7 text-slate-200 md:text-lg">Paste suspicious content for instant, easy-to-understand risk analysis.</p>
+          <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl" style={{ letterSpacing: '-0.02em' }}>Verify Before You Trust.</h1>
+          <p className="mt-3 max-w-3xl text-base leading-7 text-slate-200 md:text-lg">Instant AI scam detection for links, messages, and job offers.</p>
         </div>
 
-        <div className="main-analysis-grid" style={{ gridTemplateColumns: '2.15fr 1fr', gap: '24px', maxWidth: '1160px', margin: '0 auto' }}>
+        <div className="verifyfirst-main-grid main-analysis-grid" style={{ gap: '24px', maxWidth: '1160px', margin: '0 auto' }}>
           <section className="h-auto overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)]" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)' }}>
             <div className="channel-tabs border-b border-[var(--border-subtle)]">
               {modes.map((item) => {
@@ -212,10 +221,13 @@ export default function App() {
                 const active = mode === item.id
                 return (
                   <button key={item.id} onClick={() => switchMode(item.id)}
-                    className="flex min-w-0 items-center justify-center gap-2 rounded-[10px] border px-2 py-3 text-sm font-semibold whitespace-nowrap transition"
-                    style={active
-                      ? { backgroundColor: item.id === 'job' ? '#D97706' : item.tint, borderColor: item.border, color: item.id === 'job' ? '#FFFFFF' : item.accent }
-                      : { backgroundColor: item.tint, borderColor: item.border, color: item.accent }}>
+                    className="flex min-w-0 items-center justify-center gap-2 rounded-[10px] border transition"
+                    style={
+                      active
+                        ? { backgroundColor: item.active, borderColor: item.active, color: '#FFFFFF', fontSize: '12.5px', padding: '8px 10px', lineHeight: '1.2', textAlign: 'center' }
+                        : { backgroundColor: item.tint, borderColor: item.border, color: item.accent, fontSize: '12.5px', padding: '8px 10px', lineHeight: '1.2', textAlign: 'center' }
+                    }
+                  >
                     <Icon className="h-4 w-4" /> {item.label}
                   </button>
                 )
@@ -246,6 +258,11 @@ export default function App() {
                     </div>
                     <Field label="Email body" value={form.body} onChange={(v) => update('body', v)} placeholder={activeMode.placeholder} multiline />
                   </>
+                )}
+                {dialToast && (
+                  <div className="fixed bottom-5 left-1/2 z-[60] w-[calc(100%-32px)] max-w-md -translate-x-1/2 rounded-xl border border-slate-700 bg-[#060D1F] px-4 py-3 text-center text-sm font-semibold text-white shadow-2xl">
+                    {dialToast}
+                  </div>
                 )}
                 {(mode === 'whatsapp' || mode === 'job' || mode === 'otp') && (
                   mode === 'job'
@@ -294,7 +311,7 @@ export default function App() {
               >
                 Open official reporting portal <ExternalLink className="h-3.5 w-3.5" />
               </a>
-              <a href="tel:1930" className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-blue-300 text-sm font-bold text-[#1D4ED8] hover:bg-white">
+              <a href="tel:1930" onClick={() => showDialToast('1930')} className="mt-2 flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-blue-300 text-sm font-bold text-[#1D4ED8] hover:bg-white">
                 <PhoneCall className="h-3.5 w-3.5" /> Call Cyber Crime Helpline 1930
               </a>
             </div>
