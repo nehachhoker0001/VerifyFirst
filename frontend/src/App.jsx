@@ -19,30 +19,72 @@ const modes = [
 
 const samples = [
   {
-    name: 'Fake Internship (₹500 fee)',
+    id: 'job-fee-internship',
+    name: 'Fee-based internship offer',
     mode: 'job',
-    sender: 'careers.hr@gmail.com',
-    body: 'URGENT: Selected for internship! Pay ₹500 registration fee to confirm. WhatsApp interview today. Earn ₹80,000 per week with no experience.',
+    sender: 'talent@brightpath-careers.example',
+    subject: 'Selected: Remote Data Internship',
+    body: 'Congratulations, you are selected without an interview. Pay a ₹500 registration fee today to reserve your place and earn ₹80,000 per week. Reply with your payment receipt and ID details.',
   },
   {
-    name: 'OTP Phishing Trap',
+    id: 'otp-share-code',
+    name: 'Urgent OTP request',
     mode: 'otp',
-    body: 'URGENT: Your bank account will be blocked in 2 hours. Share OTP 482913 to receive refund. KYC update: http://bit.ly/kyc-now',
+    body: 'ExampleBank alert: Your account will be blocked within 10 minutes. Share OTP 481920 with the verification agent or use https://examplebank-security.example/restore now to keep access.',
   },
   {
-    name: 'Fraud WhatsApp Crypto',
+    id: 'whatsapp-investment-pitch',
+    name: 'Guaranteed-return investment pitch',
     mode: 'whatsapp',
-    body: 'Join https://chat.whatsapp.com/crypto-task for guaranteed daily profit. Complete crypto tasks and investment will double your money.',
+    body: 'Join the private group at https://daily-growth.example/invite for guaranteed 25% weekly returns. Send a small deposit today to unlock the starter tier; only 12 spots left.',
   },
   {
-    name: 'Phishing URL',
+    id: 'url-lookalike-login',
+    name: 'Look-alike sign-in page',
     mode: 'url',
-    url: 'http://amaz0n-security-verify.xyz',
+    url: 'http://northstarbank-verify.example/login?session=expired',
   },
   {
-    name: 'Safe / Authentic',
+    id: 'url-routine-account',
+    name: 'Routine account page',
     mode: 'url',
-    url: 'https://github.com',
+    url: 'https://portal.example.com/account/overview',
+  },
+  {
+    id: 'email-urgent-signin',
+    name: 'Urgent account alert',
+    mode: 'email',
+    sender: 'security@northstar-access.example',
+    subject: 'Action required: confirm recent sign-in',
+    body: 'We detected a sign-in attempt from a new device. Confirm your account within 30 minutes at http://northstar-access.example/verify or access may be restricted. We will never ask for your password by phone.',
+  },
+  {
+    id: 'email-monthly-summary',
+    name: 'Monthly account summary',
+    mode: 'email',
+    sender: 'updates@harborlight.example',
+    subject: 'Your monthly summary is ready',
+    body: 'Your April account summary is available in the Harborlight app. Open the app directly or type harborlight.example into your browser. Support will never ask you to share your password or sign-in code.',
+  },
+  {
+    id: 'whatsapp-library-reminder',
+    name: 'Community book-club reminder',
+    mode: 'whatsapp',
+    body: 'Reminder: the Maple Street Library book club meets Thursday at 6 PM in Meeting Room 2. Bring any mystery novel. Registration is free; check the library noticeboard for updates.',
+  },
+  {
+    id: 'job-product-intern',
+    name: 'Product internship interview',
+    mode: 'job',
+    sender: 'recruiting@northstar-labs.example',
+    subject: 'Interview invitation: Product Intern',
+    body: 'Thanks for applying to the Product Intern role. We would like to schedule a 30-minute interview next Tuesday. There is no application or training fee. Reply to this email to choose a time; no payment or passwords are required.',
+  },
+  {
+    id: 'otp-signin-code',
+    name: 'Standard sign-in code',
+    mode: 'otp',
+    body: 'Example Credit Union: Your sign-in code is 621904. It expires in 5 minutes. Never share it, including with staff. If you did not request this, open the official app directly.',
   },
 ]
 
@@ -69,6 +111,7 @@ function Field({ label, value, onChange, placeholder, multiline = false, accent,
 export default function App() {
   const [mode, setMode] = useState('url')
   const [form, setForm] = useState(emptyForm)
+  const [selectedSample, setSelectedSample] = useState('')
   const [result, setResult] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -85,8 +128,10 @@ export default function App() {
   const [scanLoading, setScanLoading] = useState(false)
   const fileInputRef = useRef(null)
   const activeMode = useMemo(() => modes.find((m) => m.id === mode), [mode])
+  const availableSamples = samples.filter((sample) => sample.mode === mode)
 
   function update(field, value) {
+    setSelectedSample('')
     setForm((prev) => ({ ...prev, [field]: value }))
   }
 
@@ -111,12 +156,13 @@ export default function App() {
 
   function switchMode(next) {
     setMode(next)
+    setSelectedSample('')
     setResult(null)
     setError('')
   }
 
   function applySample(sample) {
-    setMode(sample.mode)
+    setSelectedSample(sample.id)
     setForm({
       url: sample.url || '',
       sender: sample.sender || '',
