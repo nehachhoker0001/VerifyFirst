@@ -4,7 +4,7 @@ const navigationItems = [
   { id: 'about', label: 'ABOUT', href: '/about' },
 ]
 
-export default function PrimaryNavigation({ activePage, onNavigate, mobile = false }) {
+export default function PrimaryNavigation({ activePage, onNavigate, mobile = false, variant = 'dark' }) {
   const layoutClass = mobile
     ? 'grid w-full grid-cols-3 gap-1'
     : 'flex items-center gap-1.5'
@@ -16,9 +16,13 @@ export default function PrimaryNavigation({ activePage, onNavigate, mobile = fal
     <div className={layoutClass}>
       {navigationItems.map(({ id, label, href }) => {
         const active = activePage === id
-        const stateClass = active
-          ? 'border-[#1C7F83] bg-[#10343B] text-[#65E3D0] shadow-[0_0_16px_rgba(45,212,191,0.16)]'
-          : 'border-transparent text-slate-300 hover:border-[#245B62] hover:bg-[#102B34] hover:text-[#65E3D0]'
+        const stateClass = variant === 'light'
+          ? active
+            ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
+            : 'border-transparent text-slate-600 hover:border-slate-200 hover:bg-slate-50 hover:text-blue-700'
+          : active
+            ? 'border-[#1C7F83] bg-[#10343B] text-[#65E3D0] shadow-[0_0_16px_rgba(45,212,191,0.16)]'
+            : 'border-transparent text-slate-300 hover:border-[#245B62] hover:bg-[#102B34] hover:text-[#65E3D0]'
 
         return (
           <a

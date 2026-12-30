@@ -266,6 +266,15 @@ export default function App() {
     setError('')
   }
 
+  function testThreatSample(sampleId) {
+    const sample = samples.find((item) => item.id === sampleId)
+    if (sample) {
+      setMode(sample.mode)
+      applySample(sample)
+    }
+    navigatePrimaryPage('analyzer')
+  }
+
   function savePhone(value) {
     setPhone(value)
     localStorage.setItem('VerifyFirst_phone', value)
@@ -413,7 +422,13 @@ export default function App() {
   }
 
   if (showThreatIntel) {
-    return <ThreatIntelPage onHome={() => navigatePrimaryPage('analyzer')} onNavigate={navigatePrimaryPage} />
+    return (
+      <ThreatIntelPage
+        onHome={() => navigatePrimaryPage('analyzer')}
+        onNavigate={navigatePrimaryPage}
+        onTestSample={testThreatSample}
+      />
+    )
   }
 
   if (showAbout) {
