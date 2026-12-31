@@ -583,14 +583,17 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">How To Respond</h2>
           </div>
           <div className="relative mt-9 grid gap-6 md:grid-cols-3">
-            <div className="absolute left-[16%] right-[16%] top-6 hidden h-px bg-gradient-to-r from-[#0d746e] via-[#0d746e] to-[#0d746e]/30 md:block" />
+            <div className="absolute left-[16%] right-[16%] top-6 hidden h-px bg-[#0d746e]/30 md:block" />
             {[
               ['01', 'Pause & Inspect', 'Stop, read the message carefully, and identify pressure, payment, or secrecy cues.'],
               ['02', 'Verify via Official Channels', 'Open a known website or call a verified number instead of using the message link.'],
               ['03', 'Report & Block', 'Save screenshots, report the incident, block the sender, and call 1930 if money moved.'],
             ].map(([number, title, detail]) => (
               <article key={number} className="relative z-10 text-center">
-                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#0d746e] bg-white text-sm font-bold text-[#0d746e] shadow-sm">
+                <span
+                  className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border-2 border-teal-300/40 text-sm font-bold text-white shadow-[0_8px_20px_rgba(9,44,44,0.22)]"
+                  style={{ background: 'linear-gradient(135deg, #092c2c 0%, #0f4c4c 55%, #0d635e 100%)' }}
+                >
                   {number}
                 </span>
                 <h3 className="mt-4 text-base font-bold text-slate-900">{title}</h3>
