@@ -480,32 +480,31 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             </div>
 
             <div className="grid grid-cols-1 divide-y divide-teal-400/20 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-              <div className="flex flex-col justify-between gap-5 border-r border-teal-400/20 bg-black/15 p-6 lg:col-span-5 lg:p-8">
-                <div>
-                  <div className="flex items-center justify-between gap-3 border-b border-teal-400/15 pb-3">
-                    <p className="text-xs font-bold text-teal-100/80">{selected.sender}</p>
-                    <button
-                      type="button"
-                      aria-pressed={highlightTraps}
-                      onClick={() => setHighlightTraps((value) => !value)}
-                      className="flex items-center gap-2 text-[11px] font-bold text-teal-100/80"
-                    >
-                      Highlight Traps
-                      <span className={`relative h-5 w-9 rounded-full transition ${highlightTraps ? 'bg-teal-400' : 'bg-teal-900/80'}`}>
-                        <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition ${highlightTraps ? 'left-[18px]' : 'left-0.5'}`} />
-                      </span>
-                    </button>
-                  </div>
+              <div className="flex flex-col gap-4 border-r border-teal-400/20 bg-black/15 p-6 lg:col-span-5 lg:p-8">
+                <div className="flex items-center justify-between gap-3 border-b border-teal-400/15 pb-3">
+                  <p className="text-xs font-bold text-teal-100/80">{selected.sender}</p>
+                  <button
+                    type="button"
+                    aria-pressed={highlightTraps}
+                    onClick={() => setHighlightTraps((value) => !value)}
+                    className="flex items-center gap-2 text-[11px] font-bold text-teal-100/80"
+                  >
+                    Highlight Traps
+                    <span className={`relative h-5 w-9 rounded-full transition ${highlightTraps ? 'bg-teal-400' : 'bg-teal-900/80'}`}>
+                      <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition ${highlightTraps ? 'left-[18px]' : 'left-0.5'}`} />
+                    </span>
+                  </button>
+                </div>
 
-                  <div className="my-4 rounded-2xl border border-teal-400/25 bg-[#051b1b]/85 p-5 text-sm leading-relaxed text-teal-50 shadow-inner">
-                    <HighlightedBait
-                      text={selected.bait}
-                      highlights={selected.highlights}
-                      highlightTraps={highlightTraps}
-                      activeTrigger={activeTrigger}
-                      onTrigger={setActiveTrigger}
-                    />
-                  </div>
+                <div className="flex flex-1 flex-col justify-center rounded-2xl border border-teal-400/25 bg-[#051b1b]/85 p-5 text-sm leading-relaxed text-teal-50 shadow-inner">
+                  <HighlightedBait
+                    text={selected.bait}
+                    highlights={selected.highlights}
+                    highlightTraps={highlightTraps}
+                    activeTrigger={activeTrigger}
+                    onTrigger={setActiveTrigger}
+                  />
+                  <p className="mt-3 text-right text-[10px] leading-none text-teal-100/55">Today • 10:42 AM</p>
                 </div>
 
                 <div className="flex items-start gap-2.5 rounded-xl border border-teal-400/20 bg-teal-950/50 p-3.5 text-xs leading-relaxed text-teal-100/85">
