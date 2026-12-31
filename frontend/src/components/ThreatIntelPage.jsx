@@ -148,16 +148,15 @@ function HighlightedBait({ text, highlights, highlightTraps, activeTrigger, onTr
   return text.split(pattern).map((part, index) =>
     highlightTraps && highlights.some((item) => item.toLowerCase() === part.toLowerCase())
       ? (
-          <button
-            type="button"
+          <span
             key={`${part}-${index}`}
             onClick={() => onTrigger(part)}
             onMouseEnter={() => onTrigger(part)}
             aria-pressed={activeTrigger === part}
-            className="rounded border-b-2 border-rose-400 bg-rose-500/25 px-1.5 py-0.5 font-semibold text-rose-200"
+            className="inline rounded border-b-2 border-rose-400 bg-rose-500/25 px-1.5 py-0.5 font-semibold text-rose-200"
           >
             {part}
-          </button>
+          </span>
         )
       : <span key={`${part}-${index}`}>{part}</span>
   )
@@ -502,14 +501,16 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                   </button>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-center rounded-2xl border border-teal-400/25 bg-[#051b1b]/85 p-5 text-sm leading-relaxed text-teal-50 shadow-inner">
-                  <HighlightedBait
-                    text={selected.bait}
-                    highlights={selected.highlights}
-                    highlightTraps={highlightTraps}
-                    activeTrigger={activeTrigger}
-                    onTrigger={setActiveTrigger}
-                  />
+                <div className="rounded-2xl border border-teal-400/25 bg-[#051b1b]/85 p-5 text-left text-sm leading-relaxed text-teal-50 shadow-inner">
+                  <p>
+                    <HighlightedBait
+                      text={selected.bait}
+                      highlights={selected.highlights}
+                      highlightTraps={highlightTraps}
+                      activeTrigger={activeTrigger}
+                      onTrigger={setActiveTrigger}
+                    />
+                  </p>
                   <p className="mt-3 text-right text-[10px] leading-none text-teal-100/55">Today • 10:42 AM</p>
                 </div>
 
