@@ -200,9 +200,12 @@ function ThreatRadar() {
           <div className="radar-sphere-grid" />
           <div className="radar-sweep-cone" />
         </div>
-        <div className="radar-shield">
-          <Shield className="h-10 w-10 text-[#0d746e] md:h-12 md:w-12" strokeWidth={1.8} />
-          <CheckCircle2 className="radar-check absolute h-5 w-5 text-[#14b8a6] md:h-6 md:w-6" strokeWidth={2.4} />
+        <div
+          className="radar-shield"
+          style={{ background: 'linear-gradient(135deg, #092c2c 0%, #0f4c4c 55%, #0d635e 100%)' }}
+        >
+          <Shield className="h-10 w-10 text-teal-200 md:h-12 md:w-12" strokeWidth={1.8} />
+          <CheckCircle2 className="radar-check absolute h-5 w-5 text-teal-200 md:h-6 md:w-6" strokeWidth={2.4} />
         </div>
       </div>
     </div>
@@ -426,8 +429,12 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                 ['Signal Matrix Active', '#0f4c4c'],
                 ['Educational Guide', '#5eaaa2'],
               ].map(([label, color]) => (
-                <div key={label} className="threat-radar-chip flex items-center gap-2 rounded-full border border-[#0d746e]/20 bg-white/85 px-3 py-2 text-[10px] font-bold uppercase tracking-[.08em] text-slate-700 shadow-sm backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />
+                <div
+                  key={label}
+                  className="threat-radar-chip flex items-center gap-2 rounded-full border border-teal-400/35 px-3 py-2 text-[10px] font-bold uppercase tracking-[.08em] text-white shadow-[0_8px_20px_rgba(9,44,44,0.22)]"
+                  style={{ background: 'linear-gradient(135deg, #092c2c 0%, #0f4c4c 55%, #0d635e 100%)' }}
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-teal-300" />
                   {label}
                 </div>
               ))}
