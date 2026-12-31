@@ -119,7 +119,7 @@ export default function AboutPage({ onHome, onNavigate }) {
   }, [])
 
   return (
-    <div className="about-page min-h-screen text-white">
+    <div className="about-page w-full min-h-screen overflow-x-hidden text-white">
       <div className="about-wallpaper" aria-hidden="true">
         <div className="about-network">
           <svg viewBox="0 0 1160 900" preserveAspectRatio="none">
@@ -156,7 +156,7 @@ export default function AboutPage({ onHome, onNavigate }) {
         </div>
       </div>
       <header className="sticky top-0 z-30 border-b border-[#1F2D40] bg-[#080F1D]">
-        <div className="mx-auto max-w-[1160px] px-4 lg:px-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-2 md:grid-cols-[1fr_auto_1fr] md:gap-3">
             <a
               href="/"
@@ -211,13 +211,13 @@ export default function AboutPage({ onHome, onNavigate }) {
 
       <main>
         <section className="px-4 pb-8 pt-5 md:pb-12 md:pt-8">
-          <div className="about-hero relative mx-auto grid max-w-[1160px] md:min-h-[390px] md:grid-cols-[1.08fr_.92fr]">
-            <div className="about-hero-content relative z-10 flex flex-col justify-center px-6 py-10 md:px-12 md:py-14">
+          <div className="about-hero relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 md:min-h-[390px] lg:grid-cols-12">
+            <div className="about-hero-content relative z-10 flex flex-col justify-center px-0 py-8 sm:px-2 md:py-10 lg:col-span-7 lg:px-6">
               <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.2em] text-[#9FE0CD]">
                 <Shield className="h-4 w-4" />
                 Digital safety, made clearer
               </p>
-              <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl" style={{ letterSpacing: '-0.035em' }}>
+              <h1 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl" style={{ letterSpacing: '-0.035em' }}>
                 About VerifyFirst
               </h1>
               <p className="mt-3 text-xl font-semibold text-[#A7DCD1]">Think Before You Trust.</p>
@@ -225,7 +225,7 @@ export default function AboutPage({ onHome, onNavigate }) {
                 VerifyFirst helps people review suspicious links, messages, emails, and job or internship offers by highlighting potential warning signs.
               </p>
             </div>
-            <div className="about-hero-art relative z-10 flex min-h-[220px] items-center justify-center md:min-h-[330px]" aria-hidden="true">
+            <div className="about-hero-art relative z-10 flex min-h-[220px] items-center justify-center md:min-h-[330px] lg:col-span-5" aria-hidden="true">
               <div className="about-globe-stage relative aspect-[12/11] w-full max-w-[320px] md:max-w-[360px]">
               <svg viewBox="0 0 360 330" className="absolute inset-0 h-full w-full">
                 <defs>
@@ -334,7 +334,7 @@ export default function AboutPage({ onHome, onNavigate }) {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-[1160px] gap-5 px-4 py-10 md:grid-cols-[.72fr_1.28fr] md:gap-12 md:px-6 md:py-16">
+        <section className="mx-auto grid max-w-7xl gap-5 px-4 py-10 sm:px-6 md:grid-cols-[.72fr_1.28fr] md:gap-12 lg:px-8 md:py-16">
           <div>
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#80D6C1]">Why we’re here</p>
             <div className="mt-3 flex items-center gap-3">
@@ -352,7 +352,7 @@ export default function AboutPage({ onHome, onNavigate }) {
         </section>
 
         <section className="px-4 py-12 md:py-16">
-          <div className="mx-auto max-w-[1160px] rounded-2xl border border-sky-400/25 bg-[#111f33]/90 px-5 py-7 shadow-lg shadow-black/30 transition-all duration-300 hover:bg-[#162842] md:px-8 md:py-9">
+          <div className="mx-auto max-w-7xl rounded-2xl border border-sky-400/25 bg-[#111f33]/90 px-5 py-7 shadow-lg shadow-black/30 transition-all duration-300 hover:bg-[#162842] sm:px-6 md:px-8 md:py-9">
             <div className="mb-7 flex flex-col justify-between gap-3 md:mb-9 md:flex-row md:items-end">
               <div>
                 <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[.18em] text-[#80D6C1]">
@@ -387,7 +387,7 @@ export default function AboutPage({ onHome, onNavigate }) {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-[1160px] gap-8 px-4 py-12 md:grid-cols-2 md:items-stretch md:gap-12 md:px-6 md:py-16">
+        <section className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 md:items-stretch md:gap-12 lg:px-8 md:py-16">
           <div className="flex flex-col justify-center rounded-2xl border border-sky-400/25 bg-[#111f33]/90 p-6 text-white shadow-lg shadow-black/30 transition-all duration-300 hover:bg-[#162842] md:p-9">
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#9FE0CD]">The problem</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#f8fafc] md:text-4xl">Why VerifyFirst?</h2>
@@ -415,7 +415,7 @@ export default function AboutPage({ onHome, onNavigate }) {
         </section>
 
         <section className="px-4 py-12 md:py-16">
-          <div className="mx-auto max-w-[1160px] md:px-2">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-8 text-center">
               <p className="text-xs font-bold uppercase tracking-[.18em] text-[#80D6C1]">A straightforward process</p>
               <div className="mt-3 flex items-center justify-center gap-3">
@@ -452,7 +452,7 @@ export default function AboutPage({ onHome, onNavigate }) {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1160px] px-4 py-12 md:px-6 md:py-16">
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 md:py-16">
           <div>
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#80D6C1]">Our principles</p>
             <div className="mt-2 flex items-center gap-3">
@@ -468,7 +468,7 @@ export default function AboutPage({ onHome, onNavigate }) {
         </section>
 
         <section className="px-4 pb-10 md:pb-14">
-          <div className="mx-auto max-w-[1160px] overflow-hidden rounded-2xl border border-sky-400/25 bg-[#111f33]/90 px-6 py-10 text-center shadow-lg shadow-black/30 transition-all duration-300 hover:bg-[#162842] md:px-10 md:py-14">
+          <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl border border-sky-400/25 bg-[#111f33]/90 px-6 py-10 text-center shadow-lg shadow-black/30 transition-all duration-300 hover:bg-[#162842] md:px-10 md:py-14">
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#9FE0CD]">Verify with care</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#f8fafc] md:text-4xl">Think Before You Trust.</h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-[#cbd5e1] md:text-base">

@@ -502,7 +502,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg-page)] text-[#1F2937]">
+    <div className="w-full min-h-screen overflow-x-hidden bg-[var(--bg-page)] text-[#1F2937]">
       <div className="live-bg-waves" aria-hidden="true">
         <svg className="live-wave live-wave-teal" viewBox="0 0 1440 900" preserveAspectRatio="none">
           <path d="M-120,220 C240,40 520,420 860,210 C1120,48 1320,230 1560,120 L1560,520 C1260,650 1080,430 820,610 C470,850 220,470 -120,650 Z" />
@@ -511,21 +511,21 @@ export default function App() {
           <path d="M-160,520 C140,300 430,680 760,470 C1040,290 1260,520 1600,300 L1600,760 C1280,920 1040,650 730,820 C400,1000 130,670 -160,840 Z" />
         </svg>
       </div>
-      <div className="min-h-[52px] bg-[#101D3A] px-3 py-2 text-white sm:px-6">
-        <div className="mx-auto grid w-full max-w-[1160px] grid-cols-2 gap-2 sm:flex sm:h-full sm:items-center sm:justify-end">
-          <a href="tel:112" onClick={() => showDialToast('112')} className="flex min-h-9 items-center justify-center gap-1.5 rounded-full bg-red-600 px-2 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-red-700 sm:h-9 sm:gap-2 sm:px-4 sm:py-0 sm:text-sm">
-            <PhoneCall className="h-4 w-4" /> Emergency: 112
+      <div className="bg-[#101D3A] px-3 py-1.5 text-white md:px-6 md:py-2">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-3 gap-1.5 md:flex md:h-full md:items-center md:justify-end md:gap-3">
+          <a href="tel:112" onClick={() => showDialToast('112')} className="flex min-h-8 items-center justify-center gap-1 rounded-full bg-red-600 px-2 py-1.5 text-center text-[11px] font-semibold text-white shadow-sm transition hover:bg-red-700 sm:text-xs md:h-9 md:gap-2 md:px-4 md:py-0 md:text-sm">
+            <PhoneCall className="h-3.5 w-3.5 shrink-0" /> <span className="truncate">112 Emergency</span>
           </a>
-          <a href="tel:1930" onClick={() => showDialToast('1930')} className="col-span-2 flex h-10 w-full items-center justify-center gap-2 rounded-full border border-[#A9D7C8] bg-[#D9EFE6] px-3 py-2 text-center text-xs font-bold text-[#176B58] shadow-sm transition-colors duration-200 hover:bg-[#BFE3D4] sm:col-span-1 sm:h-9 sm:w-[250px] sm:px-4 sm:py-0 sm:text-sm">
-            <PhoneCall className="h-4 w-4 text-[#176B58]" /> Cyber Crime Helpline: 1930
+          <a href="tel:1930" onClick={() => showDialToast('1930')} className="flex min-h-8 items-center justify-center gap-1 rounded-full border border-[#A9D7C8] bg-[#D9EFE6] px-2 py-1.5 text-center text-[11px] font-semibold text-[#176B58] shadow-sm transition-colors duration-200 hover:bg-[#BFE3D4] sm:text-xs md:h-9 md:w-[250px] md:gap-2 md:px-4 md:py-0 md:text-sm">
+            <PhoneCall className="h-3.5 w-3.5 shrink-0 text-[#176B58]" /> <span className="truncate">1930 Helpline</span>
           </a>
-          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="col-span-2 flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#2457D6] px-3 py-2 text-center text-xs font-bold text-white shadow-sm transition-colors duration-200 hover:bg-[#1D46B8] sm:col-span-1 sm:h-9 sm:w-[250px] sm:px-4 sm:py-0 sm:text-sm">
-            Report at cybercrime.gov.in <ExternalLink className="h-4 w-4 text-white" />
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="flex min-h-8 items-center justify-center gap-1 rounded-full bg-[#2457D6] px-2 py-1.5 text-center text-[11px] font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-[#1D46B8] sm:text-xs md:h-9 md:w-[250px] md:gap-2 md:px-4 md:py-0 md:text-sm">
+            <span className="truncate">Report Cyber</span> <ExternalLink className="h-3.5 w-3.5 shrink-0 text-white" />
           </a>
         </div>
       </div>
       <header className="sticky top-0 z-30 border-b border-[#1F2D40] bg-[#080F1D]">
-        <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between px-4 lg:px-6">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <svg className="h-11 w-11 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VerifyFirst security logo">
               <defs>
@@ -571,24 +571,24 @@ export default function App() {
         )}
       </header>
 
-      <main id="analyzer" className="mx-auto max-w-[1160px] scroll-mt-24 px-4 py-8 lg:px-6">
-        <div className="mb-8 rounded-[18px] px-5 py-8 shadow-sm md:px-12 md:py-11" style={{ background: 'linear-gradient(90deg, #101D3A 0%, #087F70 100%)' }}>
-          <div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[.2em] text-[#D1FAE5]">
+      <main id="analyzer" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
+        <div className="mb-4 rounded-[18px] p-5 shadow-sm sm:mb-6 sm:p-8 lg:p-10" style={{ background: 'linear-gradient(90deg, #101D3A 0%, #087F70 100%)' }}>
+          <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.15em] text-[#D1FAE5] sm:mb-3 sm:text-sm sm:tracking-[.2em]">
             ✦ MULTI-CHANNEL THREAT ANALYSIS
           </div>
-          <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl" style={{ letterSpacing: '-0.02em' }}>Verify Before You Trust.</h1>
-          <p className="mt-3 max-w-3xl text-base leading-7 text-slate-200 md:text-lg">Instant AI scam detection for links, messages, and job offers.</p>
+          <h1 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl" style={{ letterSpacing: '-0.02em' }}>Verify Before You Trust.</h1>
+          <p className="mt-2 max-w-3xl text-xs leading-5 text-slate-200 sm:text-base sm:leading-7">Instant AI scam detection for links, messages, and job offers.</p>
         </div>
 
         <div className="verifyfirst-main-grid main-analysis-grid" style={{ gap: '24px', maxWidth: '1160px', margin: '0 auto' }}>
           <section className="h-auto overflow-hidden rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-card)] transition-colors duration-200" style={{ boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.06)', borderColor: activeMode.border }}>
-            <div className="channel-tabs border-b border-[var(--border-subtle)]">
+            <div className="channel-tabs no-scrollbar flex items-center gap-2 overflow-x-auto border-b border-[var(--border-subtle)] sm:grid sm:grid-cols-4 lg:grid lg:grid-cols-6">
               {modes.map((item) => {
                 const Icon = item.icon
                 const active = mode === item.id
                 return (
                   <button key={item.id} onClick={() => switchMode(item.id)}
-                    className={`flex min-w-0 items-center justify-center gap-2 rounded-[10px] border transition duration-200 hover:shadow-md ${item.id === 'otp' ? '' : 'shadow-sm'}`}
+                    className={`flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs font-medium transition duration-200 hover:shadow-md sm:text-sm ${item.id === 'otp' ? '' : 'shadow-sm'}`}
                     style={
                       active
                         ? { backgroundColor: item.active, borderColor: item.active, color: item.id === 'otp' ? item.accent : '#FFFFFF', boxShadow: item.id === 'otp' ? undefined : '0 3px 8px rgba(16, 29, 58, 0.16)', fontSize: '12.5px', padding: '8px 10px', lineHeight: '1.2', textAlign: 'center' }
@@ -602,7 +602,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex min-w-0 items-center justify-center gap-2 rounded-[10px] border border-[#D5DEEB] bg-white text-[#2457D6] transition hover:bg-[#F4F7FC]"
+                className="flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#D5DEEB] bg-white px-3.5 py-2 text-xs font-medium text-[#2457D6] transition hover:bg-[#F4F7FC] sm:text-sm"
               >
                 <span className="flex items-center gap-1"><QrCode className="h-4 w-4" /><ImagePlus className="h-4 w-4" /></span>
                 Scan QR / Screenshot
@@ -643,14 +643,14 @@ export default function App() {
               </div>
             )}
 
-            <div className="p-5 md:p-6">
+            <div className="p-4 sm:p-6">
               <div className="mb-5 flex items-center gap-2">
                 {(() => { const Icon = activeMode.icon; return <Icon className="h-5 w-5" style={{ color: activeMode.textColor || activeMode.accent }} /> })()}
                 <h2 className="text-lg font-semibold" style={{ color: activeMode.textColor || activeMode.accent }}>{activeMode.label} Analyzer</h2>
               </div>
               <div className="-mt-2 mb-5 h-1 w-12 rounded-full" style={{ backgroundColor: activeMode.accent }} />
 
-              <div className="mb-3 flex justify-end">
+              <div className="mb-3 flex flex-col items-stretch gap-2 sm:flex-row sm:justify-end">
                 <select
                   id="demo-example"
                   aria-label="Try a sample"
@@ -660,7 +660,7 @@ export default function App() {
                     if (sample) applySample(sample)
                     else setSelectedSample('')
                   }}
-                  className="category-input ml-auto w-56 max-w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-600 shadow-sm"
+                  className="category-input w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-600 shadow-sm sm:ml-auto sm:w-56"
                   style={{ '--category-accent': activeMode.accent, '--category-focus-ring': activeMode.focusRing || 'rgba(36, 87, 214, 0.15)' }}
                 >
                   <option value="">Try a sample...</option>
