@@ -277,7 +277,7 @@ export default function ReportScamPage({ onClose }) {
 
   if (submittedRecord) {
     return (
-      <div className="w-full min-h-screen overflow-x-hidden bg-[var(--bg-page)]">
+      <div className="min-h-screen bg-[var(--bg-page)]">
         <header className="border-b border-slate-200 bg-white">
           <div className="mx-auto flex h-16 max-w-5xl items-center px-4">
             <span className="flex items-center gap-2 font-bold text-[#101D3A]"><ShieldAlert className="h-5 w-5 text-[#2457D6]" /> VerifyFirst</span>
@@ -307,7 +307,7 @@ export default function ReportScamPage({ onClose }) {
   }
 
   return (
-    <div className="w-full min-h-screen overflow-x-hidden bg-[var(--bg-page)] text-[#1F2937]">
+    <div className="min-h-screen bg-[var(--bg-page)] text-[#1F2937]">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
           <span className="flex items-center gap-2 font-bold text-[#101D3A]"><ShieldAlert className="h-5 w-5 text-[#2457D6]" /> VerifyFirst</span>

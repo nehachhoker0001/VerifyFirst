@@ -20,7 +20,6 @@
   --status-danger: #DC2626;
 }
 * { box-sizing: border-box; }
-html, body, #root { width: 100%; max-width: 100%; overflow-x: hidden; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg-page); color: #1F2937; min-width: 320px; }
 textarea, input { outline: none; }
@@ -125,8 +124,8 @@ textarea::placeholder, input::placeholder { color: #64748B; opacity: 1; }
 }
 .radar-assembly {
   position: relative;
-  width: 256px;
-  height: 256px;
+  width: 260px;
+  height: 260px;
   transform-style: preserve-3d;
   transform: translateY(0) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transition: transform 220ms ease-out;
@@ -311,8 +310,6 @@ textarea::placeholder, input::placeholder { color: #64748B; opacity: 1; }
 }
 .scrollbar::-webkit-scrollbar { width: 8px; }
 .scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
-.no-scrollbar { scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
 .tutorial-panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -349,7 +346,8 @@ textarea::placeholder, input::placeholder { color: #64748B; opacity: 1; }
   margin: 0 auto;
 }
 .channel-tabs {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
   padding: 12px;
 }
@@ -546,14 +544,7 @@ button, a {
 }
 @media (max-width: 960px) {
   .main-analysis-grid { grid-template-columns: 1fr; }
-}
-
-@media (min-width: 640px) {
-  .channel-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-@media (min-width: 1024px) {
-  .channel-tabs { display: grid; grid-template-columns: repeat(6, minmax(112px, 1fr)); overflow-x: hidden; }
+  .channel-tabs { grid-template-columns: repeat(6, minmax(112px, 1fr)); overflow-x: auto; }
 }
 
 @media (min-width: 900px) {

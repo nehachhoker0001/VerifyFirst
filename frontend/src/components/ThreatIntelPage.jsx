@@ -178,7 +178,7 @@ function ThreatRadar() {
 
   return (
     <div
-      className="radar-tilt-zone relative mx-auto flex h-64 w-64 items-center justify-center sm:h-80 sm:w-80 lg:h-96 lg:w-96"
+      className="radar-tilt-zone relative flex min-h-[250px] items-center justify-center md:min-h-[330px]"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
@@ -381,7 +381,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
   }, [])
 
   return (
-    <div className="relative w-full min-h-screen overflow-x-hidden bg-transparent text-slate-800">
+    <div className="relative min-h-screen overflow-hidden bg-transparent text-slate-800">
       <div
         className="pointer-events-none fixed inset-0 -z-20 bg-gradient-to-br from-[#eef7f6] via-[#e1f1ef] to-[#cfe7e4] bg-[radial-gradient(circle_at_top_right,rgba(13,116,110,0.12),transparent_55%)]"
         aria-hidden="true"
@@ -389,47 +389,16 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
       <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 h-full w-full -z-10" aria-hidden="true" />
 
       <header className="sticky top-0 z-30 border-b border-[#0d746e]/15 bg-[#eef7f6]/85 backdrop-blur-md">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-2 md:grid-cols-[1fr_auto_1fr] md:gap-3">
-            <a
-              href="/"
-              onClick={(event) => { event.preventDefault(); onHome() }}
-              className="flex items-center gap-2.5 justify-self-start"
-              aria-label="VerifyFirst homepage"
-            >
-              <svg className="h-10 w-10 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VerifyFirst shield with checkmark">
-                <defs>
-                  <linearGradient id="threatShieldBorder" x1="10" y1="7" x2="54" y2="58" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#A7DCD1" />
-                    <stop offset="0.48" stopColor="#2457D6" />
-                    <stop offset="1" stopColor="#087F70" />
-                  </linearGradient>
-                  <radialGradient id="threatShieldFill" cx="0" cy="0" r="1" gradientTransform="translate(32 31) rotate(90) scale(25)">
-                    <stop stopColor="#2457D6" stopOpacity="0.95" />
-                    <stop offset="1" stopColor="#101D3A" stopOpacity="0.98" />
-                  </radialGradient>
-                </defs>
-                <path d="M32 5L53 13V29C53 43 44.5 52.5 32 59C19.5 52.5 11 43 11 29V13L32 5Z" fill="url(#threatShieldFill)" stroke="url(#threatShieldBorder)" strokeWidth="2.2" />
-                <path d="M32 10L48.5 16.5V29C48.5 39.5 42.5 47.2 32 53C21.5 47.2 15.5 39.5 15.5 29V16.5L32 10Z" stroke="#A7DCD1" strokeOpacity="0.75" strokeWidth="1" />
-                <circle cx="32" cy="31" r="14" fill="#153A70" stroke="#A7DCD1" strokeWidth="1.8" />
-                <path d="M32 14V20M32 42V49M15 31H21M43 31H49" stroke="#A7DCD1" strokeOpacity="0.8" strokeWidth="1.2" />
-                <path d="M24.5 31.5L30.5 37.5L43.5 21.5" stroke="#A7DCD1" strokeWidth="5.5" strokeLinecap="square" strokeLinejoin="round" />
-                <path d="M41 41L53 53" stroke="#4FC0A6" strokeWidth="3.2" strokeLinecap="round" />
-                <circle cx="52.5" cy="52.5" r="3.5" stroke="#A7DCD1" strokeWidth="2" />
-                <path d="M23 22H21V25M41 20H43V23M23 42H21V39M41 44H43V41" stroke="#4FC0A6" strokeWidth="1.2" />
-              </svg>
-              <span className="flex flex-col leading-none">
-                <span className="text-lg font-extrabold tracking-tight">
-                  <span className="text-[#092c2c]">Verify</span><span className="text-[#0d746e]">First</span>
-                </span>
-                <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-slate-500">AI Risk Intelligence</span>
-              </span>
+        <div className="mx-auto max-w-[1160px] px-4 lg:px-6">
+          <div className="grid min-h-16 grid-cols-[1fr_auto] items-center gap-3 py-2 md:grid-cols-[1fr_auto_1fr]">
+            <a href="/" onClick={(event) => { event.preventDefault(); onHome() }} className="text-base font-bold tracking-tight text-slate-900">
+              Verify<span className="text-[#0d746e]">First</span>
             </a>
             <nav className="hidden md:block" aria-label="Main navigation">
               <PrimaryNavigation activePage="threat-intel" onNavigate={onNavigate} variant="light-emerald-teal" />
             </nav>
-            <button type="button" onClick={onHome} aria-label="Back to homepage" className="inline-flex items-center justify-self-end gap-2 rounded-lg border border-[#0d746e]/15 bg-white/80 px-2 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-white sm:px-3">
-              <ArrowLeft className="h-4 w-4" /> <span className="hidden sm:inline">Back to homepage</span>
+            <button type="button" onClick={onHome} className="inline-flex items-center justify-self-end gap-2 rounded-lg border border-[#0d746e]/15 bg-white/80 px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-white">
+              <ArrowLeft className="h-4 w-4" /> Back to homepage
             </button>
           </div>
           <nav className="pb-3 md:hidden" aria-label="Mobile navigation">
@@ -438,23 +407,23 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-        <section className="grid grid-cols-1 items-center gap-8 md:min-h-[390px] lg:grid-cols-12">
-          <div className="relative z-10 flex flex-col justify-center py-8 md:px-2 lg:col-span-7 lg:px-4">
+      <main className="relative z-10 mx-auto max-w-[1160px] px-4 py-8 lg:px-6 lg:py-12">
+        <section className="grid md:min-h-[390px] md:grid-cols-[1.08fr_.92fr]">
+          <div className="relative z-10 flex flex-col justify-center py-8 md:px-8 md:py-10 lg:px-12">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.2em] text-[#0d746e]">
               <Shield className="h-4 w-4" />
               Threat Intelligence &amp; Scam Patterns
             </p>
-            <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl" style={{ letterSpacing: '-0.035em' }}>
+            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 lg:text-5xl" style={{ letterSpacing: '-0.035em' }}>
               Recognize the pattern.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-slate-600">
               Understand common scam signals and pause before trust becomes a costly decision.
             </p>
           </div>
-          <div className="relative z-10 flex w-full flex-col items-center justify-center lg:col-span-5">
+          <div className="relative z-10 flex items-center justify-center">
             <ThreatRadar />
-            <div className="mt-4 flex flex-wrap justify-center gap-2 lg:absolute lg:right-0 lg:top-8 lg:mt-0 lg:flex-col">
+            <div className="absolute right-0 top-8 hidden gap-2 md:flex md:flex-col">
               {[
                 ['6 Scam Archetypes', '#0d746e'],
                 ['Signal Matrix Active', '#0f4c4c'],
@@ -498,7 +467,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             className="overflow-hidden rounded-3xl border border-teal-400/30 shadow-[0_20px_50px_rgba(9,44,44,0.25)]"
             style={{ background: 'linear-gradient(135deg, #092c2c 0%, #0f4c4c 55%, #0d635e 100%)' }}
           >
-            <div role="tablist" aria-label="Scam categories" className="flex overflow-x-auto divide-x divide-teal-400/25 border-b border-teal-400/20 bg-black/20 lg:grid lg:grid-cols-6">
+            <div role="tablist" aria-label="Scam categories" className="divide-x divide-teal-400/25 grid grid-cols-2 border-b border-teal-400/20 bg-black/20 sm:grid-cols-3 lg:grid-cols-6">
               {threats.map((threat, index) => {
                 const Icon = threat.icon
                 const active = selectedIndex === index
@@ -509,7 +478,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedIndex(index)}
-                    className={`flex min-h-14 shrink-0 items-center justify-center gap-2 border-b-2 border-r border-r-teal-400/25 px-3 text-sm whitespace-nowrap transition lg:flex-1 ${
+                    className={`flex min-h-14 items-center justify-center gap-2 border-b-2 px-3 text-sm whitespace-nowrap transition ${
                       active
                         ? 'border-b-2 border-teal-300 bg-white/5 font-semibold text-white'
                         : 'border-transparent text-teal-100/75 hover:text-white'
@@ -523,7 +492,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             </div>
 
             <div className="grid grid-cols-1 divide-y divide-teal-400/20 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-              <div className="flex flex-col gap-4 border-b border-teal-400/20 bg-black/15 p-6 lg:col-span-5 lg:border-b-0 lg:border-r lg:p-8">
+              <div className="flex flex-col gap-4 border-r border-teal-400/20 bg-black/15 p-6 lg:col-span-5 lg:p-8">
                 <div className="flex items-center justify-between gap-3 border-b border-teal-400/15 pb-3">
                   <p className="text-xs font-bold text-teal-100/80">{selected.sender}</p>
                   <button
@@ -611,7 +580,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#0d746e]">Detection Signals</p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Red Flags We Check</h2>
           </div>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {scannerSignals.map(({ title, detail, icon: Icon }) => (
               <article key={title} className="rounded-2xl border border-teal-400/25 bg-gradient-to-br from-[#0c3b3b] via-[#0f4c4c] to-[#0d635e] p-5 shadow-[0_14px_30px_rgba(12,59,59,0.22)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300/35 hover:from-[#0e4545] hover:to-[#10756f]">
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-teal-300/30 bg-teal-300/15 text-teal-200">
