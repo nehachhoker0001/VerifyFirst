@@ -566,8 +566,8 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
           </div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {scannerSignals.map(({ title, detail, icon: Icon }) => (
-              <article key={title} className="rounded-2xl border border-[#0d746e]/25 bg-[#0d746e]/12 p-5 shadow-[0_8px_24px_rgba(15,76,76,0.06)] backdrop-blur-md transition-all duration-200 hover:border-[#0d746e]/45 hover:bg-[#0d746e]/18">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-[#0f4c4c] to-[#0d746e] text-white shadow-sm">
+              <article key={title} className="rounded-2xl border border-[#0d746e]/30 bg-[#d6ebe8]/90 p-5 shadow-[0_8px_24px_rgba(15,76,76,0.08)] backdrop-blur-md transition-all duration-200 hover:border-[#0d746e]/45 hover:bg-[#c6e3df]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0f4c4c] text-white shadow-sm">
                   <Icon className="h-5 w-5" />
                 </span>
                 <h3 className="mt-4 text-sm font-bold text-[#0b2e2e]">{title}</h3>
