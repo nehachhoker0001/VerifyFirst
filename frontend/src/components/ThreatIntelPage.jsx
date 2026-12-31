@@ -566,12 +566,12 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
           </div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {scannerSignals.map(({ title, detail, icon: Icon }) => (
-              <article key={title} className="rounded-2xl border border-[#0d746e]/30 bg-[#d6ebe8]/90 p-5 shadow-[0_8px_24px_rgba(15,76,76,0.08)] backdrop-blur-md transition-all duration-200 hover:border-[#0d746e]/45 hover:bg-[#c6e3df]">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0f4c4c] text-white shadow-sm">
+              <article key={title} className="rounded-2xl border border-teal-400/25 bg-gradient-to-br from-[#0c3b3b] via-[#0f4c4c] to-[#0d635e] p-5 shadow-[0_14px_30px_rgba(12,59,59,0.22)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300/35 hover:from-[#0e4545] hover:to-[#10756f]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-teal-300/30 bg-teal-300/15 text-teal-200">
                   <Icon className="h-5 w-5" />
                 </span>
-                <h3 className="mt-4 text-sm font-bold text-[#0b2e2e]">{title}</h3>
-                <p className="mt-1 text-sm leading-5 text-slate-700">{detail}</p>
+                <h3 className="mt-4 text-sm font-bold text-white">{title}</h3>
+                <p className="mt-1 text-sm leading-5 text-teal-50/85">{detail}</p>
               </article>
             ))}
           </div>
