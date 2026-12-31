@@ -455,7 +455,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             className="overflow-hidden rounded-3xl border border-teal-400/30 shadow-[0_20px_50px_rgba(9,44,44,0.25)]"
             style={{ background: 'linear-gradient(135deg, #092c2c 0%, #0f4c4c 55%, #0d635e 100%)' }}
           >
-            <div role="tablist" aria-label="Scam categories" className="scrollbar flex items-center overflow-x-auto border-b border-teal-400/20 bg-black/20 px-6">
+            <div role="tablist" aria-label="Scam categories" className="divide-x divide-teal-400/25 grid grid-cols-2 border-b border-teal-400/20 bg-black/20 sm:grid-cols-3 lg:grid-cols-6">
               {threats.map((threat, index) => {
                 const Icon = threat.icon
                 const active = selectedIndex === index
@@ -466,7 +466,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedIndex(index)}
-                    className={`flex min-h-14 min-w-max items-center gap-2 border-b-2 px-4 text-sm whitespace-nowrap transition ${
+                    className={`flex min-h-14 items-center justify-center gap-2 border-b-2 px-3 text-sm whitespace-nowrap transition ${
                       active
                         ? 'border-b-2 border-teal-300 bg-white/5 font-semibold text-white'
                         : 'border-transparent text-teal-100/75 hover:text-white'
@@ -474,16 +474,15 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                   >
                     <Icon className="h-4 w-4 shrink-0 text-teal-300" />
                     <span>{threat.tabLabel}</span>
-                    <span className={`h-2 w-2 shrink-0 rounded-full ${threat.risk === 'Critical' ? 'bg-rose-500' : 'bg-amber-500'}`} />
                   </button>
                 )
               })}
             </div>
 
             <div className="grid grid-cols-1 divide-y divide-teal-400/20 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-              <div className="flex flex-col justify-between border-teal-400/20 bg-black/15 p-7 lg:col-span-5">
+              <div className="flex flex-col justify-between gap-5 border-r border-teal-400/20 bg-black/15 p-6 lg:col-span-5 lg:p-8">
                 <div>
-                  <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center justify-between gap-3 border-b border-teal-400/15 pb-3">
                     <p className="text-xs font-bold text-teal-100/80">{selected.sender}</p>
                     <button
                       type="button"
@@ -498,7 +497,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                     </button>
                   </div>
 
-                  <div className="my-4 rounded-2xl border border-teal-400/25 bg-[#062020]/80 p-4 text-sm leading-6 text-teal-50 shadow-inner">
+                  <div className="my-4 rounded-2xl border border-teal-400/25 bg-[#051b1b]/85 p-5 text-sm leading-relaxed text-teal-50 shadow-inner">
                     <HighlightedBait
                       text={selected.bait}
                       highlights={selected.highlights}
@@ -509,12 +508,13 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                   </div>
                 </div>
 
-                <div className="border-l-2 border-teal-300 pl-3 text-xs leading-5 text-teal-100/80">
-                  {activeTrigger ? selected.trapExplanations[activeTrigger] : 'Turn on trap highlights, then select a highlighted phrase.'}
+                <div className="flex items-start gap-2.5 rounded-xl border border-teal-400/20 bg-teal-950/50 p-3.5 text-xs leading-relaxed text-teal-100/85">
+                  <Shield className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
+                  <span>{activeTrigger ? selected.trapExplanations[activeTrigger] : 'Turn on trap highlights, then select a highlighted phrase.'}</span>
                 </div>
               </div>
 
-              <article className="flex flex-col justify-between p-7 lg:col-span-7">
+              <article className="flex flex-col justify-between p-6 lg:col-span-7 lg:p-8">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-teal-300">{selected.category}</p>
                   <div className="mt-1 flex flex-wrap items-center gap-3">
