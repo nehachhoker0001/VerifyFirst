@@ -15,6 +15,7 @@ function addFlag(flags, text) {
 }
 
 function verdict(score) {
+  if (score >= 55 && score < 70) return "CAUTION / UNVERIFIED FUNNEL"
   if (score >= 70) return "High Risk / Fraud"
   if (score >= 35) return "Suspicious"
   return "Safe"
@@ -22,6 +23,9 @@ function verdict(score) {
 
 function summary(mode, score) {
   const label = verdict(score)
+  if (label === "CAUTION / UNVERIFIED FUNNEL") {
+    return "No explicit fee is visible on the surface, but the destination lacks verifiable corporate identity or uses an unverified application funnel. Pause and verify independently."
+  }
   if (label === "High Risk / Fraud") {
     return "Strong indicators of a scam or fraudulent request were detected. Treat this content as untrusted."
   }
@@ -31,9 +35,10 @@ function summary(mode, score) {
   return "No strong scam indicators were found, but heuristics are not definitive; remain cautious."
 }
 
-function analyzeUrl(value) {
+function analyzeUrl(value, mode = "url") {
   const flags = []
   let score = 0
+  const structured = { whatWeFound: [], patternAdvisory: [], analysisTier: null }
   const clean = value.trim()
   let host = ""
   let parsed
@@ -49,6 +54,10 @@ function analyzeUrl(value) {
   if (host && SHORTENERS.some((domain) => host === domain || host.endsWith(`.${domain}`))) {
     addFlag(flags, "Uses URL shortener")
     score += 22
+  }
+  if (/(^|\/)(forms\.gle|docs\.google\.com\/forms|tally\.so)(\/|$)/.test(clean.toLowerCase())) {
+    addFlag(flags, "Internship/job link uses a third-party form builder instead of an official company careers domain")
+    score += 24
   }
   const tld = host.includes(".") ? host.split(".").pop() : ""
   if (SUSPICIOUS_TLDS.includes(tld)) {
@@ -90,11 +99,28 @@ function analyzeUrl(value) {
     addFlag(flags, "Domain contains unusual numeric sequences")
     score += 8
   }
+  let genericForm = /(forms\.gle|docs\.google\.com\/forms|tally\.so)/.test(clean.toLowerCase())
+  if (mode === "job") {
+    genericForm = genericForm || SHORTENERS.some((domain) => host === domain || host.endsWith(`.${domain}`))
+  }
+  if (genericForm) {
+    score = Math.min(Math.max(score, 55), 70)
+    structured.analysisTier = "CAUTION / UNVERIFIED FUNNEL"
+    structured.whatWeFound = [
+      "No upfront fee is visible on the available page text.",
+      "The link uses a generic form or shortener instead of an explicit verifiable official company careers domain.",
+    ]
+    structured.patternAdvisory = [
+      "Unverified internship forms that collect student phone numbers or email addresses can lead to later calls or WhatsApp messages requesting registration, training, or certificate fees.",
+      "A genuine internship may be unpaid or paid, but it should not require candidates to pay to apply or obtain an offer.",
+    ]
+  }
   if (!flags.length) addFlag(flags, "No strong heuristic red flags detected")
 
   return {
     riskScore: Math.min(score, 100),
     redFlags: flags,
+    structured,
     recommendations: [
       "Do not enter passwords or payment information unless you independently verify the destination.",
       "Open the official organization website by typing its address or using a trusted bookmark.",
@@ -107,6 +133,7 @@ function analyzeText(mode, sender = "", subject = "", body = "") {
   const combined = `${sender}\n${subject}\n${body}`.toLowerCase()
   const flags = []
   let score = 0
+  const structured = { whatWeFound: [], patternAdvisory: [], analysisTier: null }
 
   if (URGENCY.some((phrase) => combined.includes(phrase))) {
     addFlag(flags, "High-urgency language")
@@ -226,13 +253,13 @@ function analyzeText(mode, sender = "", subject = "", body = "") {
   ]
   if (mode === "job") recommendations.push("Verify the role on the company's official careers portal and confirm the recruiter by a trusted channel.")
   if (mode === "otp") recommendations.push("Never share or forward an OTP or verification code. Contact your bank/provider using its official number.")
-  return { riskScore: Math.min(score, 100), redFlags: flags, recommendations }
+  return { riskScore: Math.min(score, 100), redFlags: flags, recommendations, structured }
 }
 
 export function fallbackAnalyze(payload) {
   let analysis
   if (payload.mode === "url") {
-    analysis = analyzeUrl(payload.url || "")
+    analysis = analyzeUrl(payload.url || "", payload.mode)
   } else {
     analysis = analyzeText(payload.mode, payload.sender || "", payload.subject || "", payload.body || "")
   }
@@ -244,6 +271,9 @@ export function fallbackAnalyze(payload) {
     summary: summary(payload.mode, score),
     redFlags: analysis.redFlags,
     recommendations: analysis.recommendations,
+    analysisTier: analysis.structured?.analysisTier || null,
+    whatWeFound: analysis.structured?.whatWeFound || [],
+    patternAdvisory: analysis.structured?.patternAdvisory || [],
     aiAssessment: null,
   }
 }
