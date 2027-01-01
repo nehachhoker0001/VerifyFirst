@@ -17,10 +17,11 @@ function HighlightedMessage({ text }) {
 export default function ResultCard({ result, mode, sourceText, modal = false, onClose }) {
   if (!result) return null
   const score = result.riskScore
-  const color = score >= 70 ? 'var(--status-danger)' : score >= 35 ? 'var(--status-warn)' : 'var(--status-safe)'
-  const riskLabel = score >= 70 ? 'SCAM / HIGH RISK' : score >= 35 ? 'SUSPICIOUS' : 'SAFE'
-  const riskBackground = score >= 70 ? '#FEF2F2' : score >= 35 ? '#FFF4DE' : '#F0F9F2'
-  const badgeBackground = score >= 70 ? '#FEE2E2' : score >= 35 ? '#FFE7B0' : '#DCFCE7'
+  const caution = result.analysisTier === 'CAUTION / UNVERIFIED FUNNEL' || (score >= 55 && score < 70)
+  const color = score >= 70 ? 'var(--status-danger)' : caution ? '#D97706' : score >= 35 ? 'var(--status-warn)' : 'var(--status-safe)'
+  const riskLabel = score >= 70 ? 'SCAM / HIGH RISK' : caution ? 'CAUTION / UNVERIFIED FUNNEL' : score >= 35 ? 'SUSPICIOUS' : 'SAFE'
+  const riskBackground = score >= 70 ? '#FEF2F2' : caution ? '#FFF7ED' : score >= 35 ? '#FFF4DE' : '#F0F9F2'
+  const badgeBackground = score >= 70 ? '#FEE2E2' : caution ? '#FFEDD5' : score >= 35 ? '#FFE7B0' : '#DCFCE7'
   const circumference = 2 * Math.PI * 54
   const dash = circumference * score / 100
 
@@ -79,6 +80,41 @@ export default function ResultCard({ result, mode, sourceText, modal = false, on
                 <p className="mt-3 text-sm leading-6 text-[#1F2937]">{result.summary}</p>
               </div>
             </div>
+
+            {(result.whatWeFound?.length > 0 || result.patternAdvisory?.length > 0) && (
+              <div className="grid gap-4 md:grid-cols-2">
+                {result.whatWeFound?.length > 0 && (
+                  <div className="rounded-xl border border-slate-200 p-4">
+                    <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-[#0F4C4C]">
+                      <CheckCircle2 className="h-4 w-4" /> What We Found (Factual)
+                    </h3>
+                    <ul className="space-y-2">
+                      {result.whatWeFound.map((finding) => (
+                        <li key={finding} className="flex gap-2 text-sm leading-5 text-[#1F2937]">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D746E]" />
+                          {finding}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {result.patternAdvisory?.length > 0 && (
+                  <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
+                    <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-amber-900">
+                      <AlertTriangle className="h-4 w-4" /> Why This Is Not Recommended
+                    </h3>
+                    <ul className="space-y-2">
+                      {result.patternAdvisory.map((advice) => (
+                        <li key={advice} className="flex gap-2 text-sm leading-5 text-[#1F2937]">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600" />
+                          {advice}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
 
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-xl border border-slate-200 p-4">

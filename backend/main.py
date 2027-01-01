@@ -35,6 +35,11 @@ class AlertRequest(BaseModel):
 
 
 SHORTENERS = ("bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "rebrand.ly")
+FORM_BUILDERS = (
+    "forms.gle",
+    "docs.google.com/forms",
+    "tally.so",
+)
 SUSPICIOUS_TLDS = ("xyz", "top", "tk", "ml", "ga", "cf", "click", "buzz")
 URGENCY = ("urgent", "immediately", "act now", "within 24", "limited time", "final notice",
             "account suspended", "verify now", "expires", "last chance")
@@ -52,12 +57,79 @@ def add_flag(flags: list[str], text: str) -> None:
         flags.append(text)
 
 
-def analyze_url(value: str) -> tuple[int, list[str], list[str]]:
+def _registered_domain(host: str) -> str:
+    parts = host.split(".")
+    return ".".join(parts[-2:]) if len(parts) >= 2 else host
+
+
+async def inspect_url_destination(value: str) -> dict:
+    """Best-effort RDAP/page inspection. Failures become explicit unknowns, not fraud claims."""
+    clean = value.strip()
+    parsed = urlparse(clean if "://" in clean else "https://" + clean)
+    host = (parsed.hostname or "").lower().rstrip(".")
+    domain = _registered_domain(host)
+    result = {
+        "domainAgeDays": None,
+        "pageText": "",
+        "pageTitle": "",
+        "httpStatus": None,
+        "rdapAvailable": False,
+    }
+    if not host:
+        return result
+
+    try:
+        async with httpx.AsyncClient(timeout=8, follow_redirects=True) as client:
+            try:
+                rdap = await client.get(f"https://rdap.org/domain/{domain}")
+                if rdap.status_code == 200:
+                    rdap_data = rdap.json()
+                    result["rdapAvailable"] = True
+                    events = rdap_data.get("events") or []
+                    for event in events:
+                        if event.get("eventAction") in ("registration", "registered"):
+                            value_text = event.get("eventDate")
+                            if value_text:
+                                from datetime import datetime, timezone
+                                registered = datetime.fromisoformat(value_text.replace("Z", "+00:00"))
+                                age = datetime.now(timezone.utc) - registered
+                                result["domainAgeDays"] = max(0, age.days)
+                            break
+            except Exception:
+                pass
+
+            try:
+                response = await client.get(clean if "://" in clean else "https://" + clean)
+                result["httpStatus"] = response.status_code
+                if response.status_code < 400:
+                    content_type = response.headers.get("content-type", "")
+                    if "text/html" in content_type:
+                        html = response.text[:300000]
+                        title_match = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
+                        if title_match:
+                            result["pageTitle"] = re.sub(r"\s+", " ", re.sub("<[^>]+>", "", title_match.group(1))).strip()[:200]
+                        text = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", html, flags=re.I)
+                        text = re.sub(r"<[^>]+>", " ", text)
+                        result["pageText"] = re.sub(r"\s+", " ", text).strip()[:12000]
+            except Exception:
+                pass
+    except Exception:
+        pass
+    return result
+
+
+def analyze_url(value: str, mode: str = "url", destination: Optional[dict] = None) -> tuple[int, list[str], list[str], dict]:
     flags: list[str] = []
     score = 0
+    structured = {
+        "whatWeFound": [],
+        "patternAdvisory": [],
+        "analysisTier": None,
+    }
     clean = value.strip()
     parsed = urlparse(clean if "://" in clean else "http://" + clean)
     host = (parsed.hostname or "").lower().rstrip(".")
+    low = clean.lower()
 
     if clean and not clean.lower().startswith("https://"):
         add_flag(flags, "Missing HTTPS or uses insecure/unencrypted transport")
@@ -65,11 +137,19 @@ def analyze_url(value: str) -> tuple[int, list[str], list[str]]:
     if host and any(host == d or host.endswith("." + d) for d in SHORTENERS):
         add_flag(flags, "Uses URL shortener")
         score += 22
+    if low.startswith("https://forms.gle") or "forms.gle/" in low:
+        add_flag(flags, "Internship/job link uses Google Forms instead of an official company careers domain")
+        score += 24
+    if "docs.google.com/forms" in low:
+        add_flag(flags, "Internship/job link uses Google Forms instead of an official company careers domain")
+        score += 24
+    if "tally.so" in low:
+        add_flag(flags, "Internship/job link uses a third-party form builder instead of an official company careers domain")
+        score += 22
     tld = host.rsplit(".", 1)[-1] if "." in host else ""
     if tld in SUSPICIOUS_TLDS:
         add_flag(flags, f"Uses suspicious top-level domain .{tld}")
         score += 18
-    low = clean.lower()
     if "@" in (parsed.netloc or ""):
         add_flag(flags, "Contains deceptive @ character in URL authority")
         score += 20
@@ -91,6 +171,48 @@ def analyze_url(value: str) -> tuple[int, list[str], list[str]]:
     if re.search(r"\d{3,}", host):
         add_flag(flags, "Domain contains unusual numeric sequences")
         score += 8
+
+    destination = destination or {}
+    domain_age = destination.get("domainAgeDays")
+    if isinstance(domain_age, int) and domain_age < 90:
+        add_flag(flags, f"Domain appears newly registered ({domain_age} days old)")
+        score += 22
+
+    page_text = (destination.get("pageText") or "").lower()
+    if page_text:
+        if not re.search(r"@[a-z0-9.-]+\.[a-z]{2,}", page_text):
+            add_flag(flags, "Landing page text does not provide a verifiable corporate email domain")
+            score += 10
+        if not re.search(r"(linkedin\.com|official website|careers|company website)", page_text):
+            add_flag(flags, "Landing page lacks a clear LinkedIn, official website, or careers reference")
+            score += 8
+        if re.search(r"(whatsapp|phone number|mobile number).*(apply|register|join|contact)", page_text):
+            add_flag(flags, "Application requests a WhatsApp or phone contact before a verifiable selection process")
+            score += 14
+        if not re.search(r"(experience required|selection process|interview|qualifications|job description|role)", page_text):
+            add_flag(flags, "Role description is vague or missing clear selection-process details")
+            score += 10
+
+    generic_form = any(marker in low for marker in ("forms.gle", "docs.google.com/forms", "tally.so"))
+    if mode == "job":
+        generic_form = generic_form or any(marker in low for marker in SHORTENERS)
+    if mode == "job" or generic_form:
+        score += 8 if generic_form and mode != "job" else 0
+        if generic_form and not re.search(r"(registration fee|processing fee|training fee|deposit|pay)", page_text):
+            score = max(score, 55)
+            score = min(score, 70)
+            structured["analysisTier"] = "CAUTION / UNVERIFIED FUNNEL"
+            structured["whatWeFound"] = [
+                "No upfront fee is visible on the available page text.",
+                "The link uses a generic form, shortener, or lacks a verifiable official company careers identity.",
+            ]
+            if isinstance(domain_age, int) and domain_age < 90:
+                structured["whatWeFound"].append(f"The destination domain appears newly registered ({domain_age} days old).")
+            structured["patternAdvisory"] = [
+                "Unverified internship forms that collect student phone numbers or email addresses can lead to later calls or WhatsApp messages requesting registration, training, or certificate fees.",
+                "A genuine internship may be unpaid or paid, but it should not require candidates to pay to apply or obtain an offer.",
+            ]
+
     if not flags:
         add_flag(flags, "No strong heuristic red flags detected")
     recommendations = [
@@ -98,7 +220,7 @@ def analyze_url(value: str) -> tuple[int, list[str], list[str]]:
         "Open the official organization website by typing its address or using a trusted bookmark.",
         "Scan the URL with a reputable link scanner and confirm the certificate before proceeding.",
     ]
-    return min(score, 100), flags, recommendations
+    return min(score, 100), flags, recommendations, structured
 
 
 def analyze_text(mode: str, sender: str, subject: str, body: str) -> tuple[int, list[str], list[str]]:
@@ -210,6 +332,8 @@ def analyze_text(mode: str, sender: str, subject: str, body: str) -> tuple[int, 
 
 
 def verdict(score: int) -> str:
+    if 55 <= score < 70:
+        return "CAUTION / UNVERIFIED FUNNEL"
     if score >= 70:
         return "High Risk / Fraud"
     if score >= 35:
@@ -219,6 +343,8 @@ def verdict(score: int) -> str:
 
 def summary(mode: str, score: int) -> str:
     label = verdict(score)
+    if label == "CAUTION / UNVERIFIED FUNNEL":
+        return "No explicit fee is visible on the surface, but the destination lacks verifiable corporate identity or uses an unverified application funnel. Pause and verify independently."
     if label == "High Risk / Fraud":
         return "Strong indicators of a scam or fraudulent request were detected. Treat this content as untrusted."
     if label == "Suspicious":
@@ -232,7 +358,10 @@ async def ai_enrichment(mode: str, payload: dict) -> Optional[str]:
         return None
     prompt = (
         "Analyze this content for fraud/phishing/scam indicators. "
-        "Return concise JSON with keys ai_assessment and ai_risk_adjustment (0-20). "
+        "Do not claim that a page asks for money unless an explicit payment request is present. "
+        "For clean-looking internship or job links, classify structural uncertainty as CAUTION / UNVERIFIED FUNNEL "
+        "and distinguish factual findings from pattern-based advisory. "
+        "Return concise JSON with keys ai_assessment, ai_risk_adjustment (0-20), whatWeFound, and patternAdvisory. "
         f"Mode: {mode}. Content: {payload}"
     )
     try:
@@ -259,13 +388,15 @@ async def analyze(req: AnalyzeRequest):
         value = req.url or ""
         if not value.strip():
             raise HTTPException(400, "URL is required")
-        score, flags, recommendations = analyze_url(value)
+        destination = await inspect_url_destination(value)
+        score, flags, recommendations, structured = analyze_url(value, req.mode, destination)
         ai_payload = {"url": value}
     else:
         body = req.body or req.text or ""
         if not body.strip():
             raise HTTPException(400, "Message text is required")
         score, flags, recommendations = analyze_text(req.mode, req.sender or "", req.subject or "", body)
+        structured = {"whatWeFound": [], "patternAdvisory": [], "analysisTier": None}
         ai_payload = {"sender": req.sender, "subject": req.subject, "body": body}
 
     ai = await ai_enrichment(req.mode, ai_payload)
@@ -277,6 +408,9 @@ async def analyze(req: AnalyzeRequest):
         "redFlags": flags,
         "recommendations": recommendations,
         "aiAssessment": ai,
+        "analysisTier": structured.get("analysisTier"),
+        "whatWeFound": structured.get("whatWeFound", []),
+        "patternAdvisory": structured.get("patternAdvisory", []),
     }
 
 

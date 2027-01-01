@@ -16,14 +16,16 @@ const threats = [
     summary: 'A too-good-to-be-true role asks you to pay before any real interview or offer.',
     sampleId: 'job-fee-internship',
     sender: 'Recruiter • WhatsApp',
-    bait: 'Congratulations! You are selected. Pay a ₹500 registration fee today to reserve your place.',
-    highlights: ['₹500 registration fee', 'selected'],
+    bait: 'Congratulations! You are selected for the Remote Data Analyst role. Pay a ₹500 registration fee today to reserve your place. Slots close at 6:00 PM tonight—reply YES to get your offer letter immediately.',
+    highlights: ['selected', '₹500 registration fee', 'Slots close at 6:00 PM tonight', 'reply YES'],
     hooks: ['Promising selection without an interview', 'Creating urgency around a small registration fee', 'Moving the conversation into WhatsApp'],
     flags: ['Upfront fee', 'Unrealistic pay', 'Personal messaging channel'],
     safeSteps: ['Verify the recruiter through the company’s official careers page', 'Never pay to apply or confirm a job'],
     trapExplanations: {
       '₹500 registration fee': 'A real employer does not normally require an upfront fee to reserve or confirm a job.',
       selected: 'Instant selection without a credible interview is designed to create urgency and lower your guard.',
+      'Slots close at 6:00 PM tonight': 'A fake deadline pressures you to act before an offer can be independently verified.',
+      'reply YES': 'A forced quick reply keeps the scam moving and bypasses normal hiring processes.',
     },
   },
   {
@@ -35,15 +37,16 @@ const threats = [
     summary: 'A bank alert creates panic and pushes you to share a code or open a fake link.',
     sampleId: 'otp-share-code',
     sender: 'Unknown Sender • SMS',
-    bait: 'URGENT: Your account will be blocked. Share the OTP to complete KYC now.',
-    highlights: ['URGENT', 'blocked', 'Share the OTP'],
+    bait: 'Dear Customer, your bank account will be suspended within 2 hours due to pending PAN/KYC verification. Click the official-kyc-update link below and enter your OTP & card PIN to avoid permanent block.',
+    highlights: ['suspended within 2 hours', 'official-kyc-update', 'OTP & card PIN', 'permanent block'],
     hooks: ['Imitating an official bank or KYC notice', 'Threatening immediate account loss', 'Requesting a one-time verification code'],
     flags: ['Account-block threat', 'OTP request', 'Link outside official app'],
     safeSteps: ['Open the bank app directly or call the number printed on your card', 'Banks and support staff should never ask you to share an OTP'],
     trapExplanations: {
-      URGENT: 'The countdown language pressures you to act before verifying the message.',
-      blocked: 'A threat of account loss creates fear and discourages careful review.',
-      'Share the OTP': 'Sharing an OTP can let another person authorize a transaction or account change.',
+      'suspended within 2 hours': 'A short account-freeze deadline creates fear and reduces time for verification.',
+      'official-kyc-update': 'An unverified KYC link can imitate a bank portal and collect sensitive details.',
+      'OTP & card PIN': 'Banks do not need your OTP or card PIN for a legitimate KYC update.',
+      'permanent block': 'Threats of permanent account loss are designed to force an immediate unsafe action.',
     },
   },
   {
@@ -55,15 +58,15 @@ const threats = [
     summary: 'A disconnection threat directs you to a QR or payment link outside official channels.',
     sampleId: 'url-lookalike-login',
     sender: 'Utility Alert • SMS',
-    bait: 'Power cut in 30 minutes. Pay your overdue bill by scanning this QR immediately.',
-    highlights: ['Power cut', '30 minutes', 'scanning this QR'],
+    bait: 'URGENT: Your electricity power will be disconnected tonight at 9:30 PM because your previous month bill was not updated. Immediately call our Electricity Officer at +91-98XXX-XXXXX to avoid meter removal.',
+    highlights: ['disconnected tonight at 9:30 PM', 'Electricity Officer at +91-98XXX-XXXXX', 'meter removal'],
     hooks: ['Threatening an essential service disruption', 'Using a very short payment deadline', 'Routing payment through an unusual QR'],
     flags: ['Disconnection threat', 'Short deadline', 'Unknown QR or URL'],
     safeSteps: ['Check the bill through the utility’s official app or website', 'Never scan an unsolicited QR code for a utility payment'],
     trapExplanations: {
-      'Power cut': 'A disconnection threat creates fear and pushes you toward an immediate payment.',
-      '30 minutes': 'A very short deadline reduces time for independent verification.',
-      'scanning this QR': 'A QR code can open a payment request rather than a verified utility account.',
+      'disconnected tonight at 9:30 PM': 'A late-night disconnection threat creates urgency and discourages verification.',
+      'Electricity Officer at +91-98XXX-XXXXX': 'Personal mobile numbers should be verified through the utility’s official website.',
+      'meter removal': 'Threatening physical disconnection is designed to push you into fast, unsafe contact.',
     },
   },
   {
@@ -75,15 +78,16 @@ const threats = [
     summary: 'A fake sign-in page copies a familiar brand to collect credentials or payment details.',
     sampleId: 'url-lookalike-login',
     sender: 'Security Notice • SMS',
-    bait: 'Security notice: verify your account in 10 minutes at northstarbank-verify.example.',
-    highlights: ['verify your account', '10 minutes', 'northstarbank-verify.example'],
+    bait: 'Security Alert: A new device just signed in to your account from an unrecognized location. If this wasn’t you, verify your password immediately via the link below within 15 minutes or your data will be locked.',
+    highlights: ['unrecognized location', 'verify your password immediately', '15 minutes', 'data will be locked'],
     hooks: ['Copying familiar account and security language', 'Shortening the time for careful review', 'Sending a misspelled or look-alike domain'],
     flags: ['Look-alike domain', 'Verification lure', 'Unexpected link'],
     safeSteps: ['Type the official organisation address into your browser yourself', 'Check the domain carefully before entering credentials'],
     trapExplanations: {
-      'verify your account': 'Account-verification language disguises an attempt to collect sensitive details.',
-      '10 minutes': 'Artificial urgency leaves less time to inspect the domain or offer.',
-      'northstarbank-verify.example': 'A misspelled or unfamiliar domain may imitate a trusted brand.',
+      'unrecognized location': 'A false login alert is used to make a scam link feel urgent and believable.',
+      'verify your password immediately': 'Legitimate services rarely ask you to enter a password through a message link.',
+      '15 minutes': 'A short countdown reduces time for independent verification.',
+      'data will be locked': 'Threatened data loss is designed to force a fast, unsafe password entry.',
     },
   },
   {
@@ -95,15 +99,16 @@ const threats = [
     summary: 'An unexpected prize requires a fee, code, or forwarded message to claim it.',
     sampleId: 'whatsapp-investment-pitch',
     sender: 'Unknown Sender • WhatsApp',
-    bait: 'You won the lucky draw! Share this message and pay a small claim fee before midnight.',
-    highlights: ['You won', 'pay a small claim fee', 'before midnight'],
+    bait: '🎉 You have won a ₹25,000 Festive Cash Reward in our Lucky Draw! Forward this message to 5 WhatsApp groups and pay a small ₹199 GST/processing fee to claim your instant bank transfer.',
+    highlights: ['₹25,000 Festive Cash Reward', '5 WhatsApp groups', '₹199 GST/processing fee', 'instant bank transfer'],
     hooks: ['Inventing an unexpected prize', 'Asking for a fee before release', 'Pressuring the user to forward the message'],
     flags: ['Unrequested prize', 'Claim fee', 'Forwarding pressure'],
     safeSteps: ['Verify prizes directly with the official organiser', 'Do not pay a claim fee or share a verification code'],
     trapExplanations: {
-      'You won': 'An unexpected prize creates excitement and makes careful checking less likely.',
-      'pay a small claim fee': 'A fee is used to turn a fake prize claim into a real payment.',
-      'before midnight': 'The deadline discourages you from checking the claim independently.',
+      '₹25,000 Festive Cash Reward': 'An unexpected large prize creates excitement and lowers careful scrutiny.',
+      '5 WhatsApp groups': 'Forwarding pressure spreads the scam while making it appear popular.',
+      '₹199 GST/processing fee': 'A small “claim” fee is still a payment with no legitimate prize behind it.',
+      'instant bank transfer': 'A promised immediate payout keeps attention away from verification.',
     },
   },
   {
@@ -115,15 +120,16 @@ const threats = [
     summary: 'A private group promises guaranteed profits and pressures you to transfer money quickly.',
     sampleId: 'whatsapp-investment-pitch',
     sender: 'Investment Group • WhatsApp',
-    bait: 'Guaranteed 25% weekly returns. Deposit today before the 12 private spots are gone.',
-    highlights: ['Guaranteed', '25% weekly', 'Deposit today'],
+    bait: 'Join our VIP Trading Mentor Group today and turn ₹5,000 into ₹25,000 in 48 hours with 100% guaranteed zero-loss signals. Limited to the first 10 members—message our admin now to deposit!',
+    highlights: ['VIP Trading Mentor Group', '₹25,000 in 48 hours', '100% guaranteed zero-loss', 'first 10 members'],
     hooks: ['Promising profits that cannot be guaranteed', 'Fabricating scarcity with limited spots', 'Pressing for a fast transfer'],
     flags: ['Guaranteed return', 'Urgent deposit', 'Private payment channel'],
     safeSteps: ['Verify the firm and registration through an official regulator', 'Never send money after a guaranteed-return promise'],
     trapExplanations: {
-      Guaranteed: 'Promises of guaranteed returns are a strong warning sign in investments.',
-      '25% weekly': 'Fixed unusually high percentages are used to make a fake opportunity feel credible.',
-      'Deposit today': 'Urgency pushes you to transfer money before checking the operator.',
+      'VIP Trading Mentor Group': 'A VIP label adds status pressure and hides the lack of a verifiable firm.',
+      '₹25,000 in 48 hours': 'An unrealistic rapid return is designed to bypass normal investment caution.',
+      '100% guaranteed zero-loss': 'No legitimate investment can guarantee profits and eliminate loss.',
+      'first 10 members': 'A small artificial membership limit creates scarcity and urgency.',
     },
   },
 ]
@@ -142,16 +148,15 @@ function HighlightedBait({ text, highlights, highlightTraps, activeTrigger, onTr
   return text.split(pattern).map((part, index) =>
     highlightTraps && highlights.some((item) => item.toLowerCase() === part.toLowerCase())
       ? (
-          <button
-            type="button"
+          <span
             key={`${part}-${index}`}
             onClick={() => onTrigger(part)}
             onMouseEnter={() => onTrigger(part)}
             aria-pressed={activeTrigger === part}
-            className="rounded border-b-2 border-rose-500 bg-rose-100 px-1.5 py-0.5 font-semibold text-rose-900"
+            className="inline rounded border-b-2 border-rose-400 bg-rose-500/25 px-1.5 py-0.5 font-semibold text-rose-200"
           >
             {part}
-          </button>
+          </span>
         )
       : <span key={`${part}-${index}`}>{part}</span>
   )
@@ -195,9 +200,12 @@ function ThreatRadar() {
           <div className="radar-sphere-grid" />
           <div className="radar-sweep-cone" />
         </div>
-        <div className="radar-shield">
-          <Shield className="h-10 w-10 text-[#0d746e] md:h-12 md:w-12" strokeWidth={1.8} />
-          <CheckCircle2 className="radar-check absolute h-5 w-5 text-[#14b8a6] md:h-6 md:w-6" strokeWidth={2.4} />
+        <div
+          className="radar-shield"
+          style={{ background: 'linear-gradient(135deg, #092c2c 0%, #0f4c4c 55%, #0d635e 100%)' }}
+        >
+          <Shield className="h-10 w-10 text-teal-200 md:h-12 md:w-12" strokeWidth={1.8} />
+          <CheckCircle2 className="radar-check absolute h-5 w-5 text-teal-200 md:h-6 md:w-6" strokeWidth={2.4} />
         </div>
       </div>
     </div>
@@ -210,7 +218,6 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
   const [activeTrigger, setActiveTrigger] = useState(null)
   const canvasRef = useRef(null)
   const selected = threats[selectedIndex]
-  const SelectedIcon = selected.icon
 
   useEffect(() => {
     setActiveTrigger(selected.highlights[0] || null)
@@ -227,6 +234,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
     let height = window.innerHeight
     let animationFrame = 0
     let nodes = []
+    let rainDrops = []
 
     function createNode() {
       const angle = Math.random() * Math.PI * 2
@@ -239,6 +247,16 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
         radius: 1.7,
         phase: Math.random() * Math.PI * 2,
         phaseSpeed: 0.006 + Math.random() * 0.008,
+      }
+    }
+
+    function createRainDrop(initial = false) {
+      return {
+        x: Math.random() * width,
+        y: initial ? Math.random() * height : -90 - Math.random() * height * 0.25,
+        length: 35 + Math.random() * 50,
+        speed: 0.28 + Math.random() * 0.38,
+        opacity: 0.55 + Math.random() * 0.45,
       }
     }
 
@@ -255,6 +273,7 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
       context.setTransform(dpr, 0, 0, dpr, 0, 0)
 
       if (!nodes.length) nodes = Array.from({ length: 65 }, createNode)
+      if (!rainDrops.length) rainDrops = Array.from({ length: 28 }, () => createRainDrop(true))
       else if (previousWidth && previousHeight) {
         nodes.forEach((node) => {
           node.x = (node.x / previousWidth) * width
@@ -320,6 +339,30 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
         context.fillStyle = 'rgba(13, 116, 110, 0.34)'
         context.fill()
       })
+
+      rainDrops.forEach((drop, index) => {
+        drop.y += drop.speed
+        if (drop.y - drop.length > height + 20) {
+          rainDrops[index] = createRainDrop(false)
+        }
+
+        const gradient = context.createLinearGradient(drop.x, drop.y - drop.length, drop.x, drop.y)
+        gradient.addColorStop(0, 'rgba(13, 116, 110, 0)')
+        gradient.addColorStop(0.72, `rgba(13, 116, 110, ${0.07 * drop.opacity})`)
+        gradient.addColorStop(1, `rgba(13, 116, 110, ${0.24 * drop.opacity})`)
+
+        context.beginPath()
+        context.moveTo(drop.x, drop.y - drop.length)
+        context.lineTo(drop.x, drop.y)
+        context.strokeStyle = gradient
+        context.lineWidth = 1.2
+        context.stroke()
+
+        context.beginPath()
+        context.arc(drop.x, drop.y, 1.5, 0, Math.PI * 2)
+        context.fillStyle = 'rgba(15, 76, 76, 0.35)'
+        context.fill()
+      })
       animationFrame = window.requestAnimationFrame(draw)
     }
 
@@ -346,15 +389,46 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
 
       <header className="sticky top-0 z-30 border-b border-[#0d746e]/15 bg-[#eef7f6]/85 backdrop-blur-md">
         <div className="mx-auto max-w-[1160px] px-4 lg:px-6">
-          <div className="grid min-h-16 grid-cols-[1fr_auto] items-center gap-3 py-2 md:grid-cols-[1fr_auto_1fr]">
-            <a href="/" onClick={(event) => { event.preventDefault(); onHome() }} className="text-base font-bold tracking-tight text-slate-900">
-              Verify<span className="text-[#0d746e]">First</span>
+          <div className="grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-2 md:grid-cols-[1fr_auto_1fr] md:gap-3">
+            <a
+              href="/"
+              onClick={(event) => { event.preventDefault(); onHome() }}
+              className="flex min-w-0 items-center gap-2.5 justify-self-start"
+              aria-label="VerifyFirst homepage"
+            >
+              <svg className="h-10 w-10 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VerifyFirst shield with checkmark">
+                <defs>
+                  <linearGradient id="threatShieldBorder" x1="10" y1="7" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#A7DCD1" />
+                    <stop offset="0.48" stopColor="#2457D6" />
+                    <stop offset="1" stopColor="#087F70" />
+                  </linearGradient>
+                  <radialGradient id="threatShieldFill" cx="0" cy="0" r="1" gradientTransform="translate(32 31) rotate(90) scale(25)">
+                    <stop stopColor="#2457D6" stopOpacity="0.95" />
+                    <stop offset="1" stopColor="#101D3A" stopOpacity="0.98" />
+                  </radialGradient>
+                </defs>
+                <path d="M32 5L53 13V29C53 43 44.5 52.5 32 59C19.5 52.5 11 43 11 29V13L32 5Z" fill="url(#threatShieldFill)" stroke="url(#threatShieldBorder)" strokeWidth="2.2" />
+                <path d="M32 10L48.5 16.5V29C48.5 39.5 42.5 47.2 32 53C21.5 47.2 15.5 39.5 15.5 29V16.5L32 10Z" stroke="#A7DCD1" strokeOpacity="0.75" strokeWidth="1" />
+                <circle cx="32" cy="31" r="14" fill="#153A70" stroke="#A7DCD1" strokeWidth="1.8" />
+                <path d="M32 14V20M32 42V49M15 31H21M43 31H49" stroke="#A7DCD1" strokeOpacity="0.8" strokeWidth="1.2" />
+                <path d="M24.5 31.5L30.5 37.5L43.5 21.5" stroke="#A7DCD1" strokeWidth="5.5" strokeLinecap="square" strokeLinejoin="round" />
+                <path d="M41 41L53 53" stroke="#4FC0A6" strokeWidth="3.2" strokeLinecap="round" />
+                <circle cx="52.5" cy="52.5" r="3.5" stroke="#A7DCD1" strokeWidth="2" />
+                <path d="M23 22H21V25M41 20H43V23M23 42H21V39M41 44H43V41" stroke="#4FC0A6" strokeWidth="1.2" />
+              </svg>
+              <span className="flex min-w-0 flex-col leading-none">
+                <span className="text-lg font-extrabold tracking-tight">
+                  <span className="text-[#092c2c]">Verify</span><span className="text-[#0d746e]">First</span>
+                </span>
+                <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.22em] text-slate-500">AI Risk Intelligence</span>
+              </span>
             </a>
             <nav className="hidden md:block" aria-label="Main navigation">
               <PrimaryNavigation activePage="threat-intel" onNavigate={onNavigate} variant="light-emerald-teal" />
             </nav>
-            <button type="button" onClick={onHome} className="inline-flex items-center justify-self-end gap-2 rounded-lg border border-[#0d746e]/15 bg-white/80 px-3 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-white">
-              <ArrowLeft className="h-4 w-4" /> Back to homepage
+            <button type="button" onClick={onHome} aria-label="Back to homepage" className="inline-flex items-center justify-self-end gap-2 rounded-lg border border-[#0d746e]/15 bg-white/80 px-2 py-2 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-white sm:px-3">
+              <ArrowLeft className="h-4 w-4" /> <span className="hidden sm:inline">Back to homepage</span>
             </button>
           </div>
           <nav className="pb-3 md:hidden" aria-label="Mobile navigation">
@@ -385,8 +459,12 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                 ['Signal Matrix Active', '#0f4c4c'],
                 ['Educational Guide', '#5eaaa2'],
               ].map(([label, color]) => (
-                <div key={label} className="threat-radar-chip flex items-center gap-2 rounded-full border border-[#0d746e]/20 bg-white/85 px-3 py-2 text-[10px] font-bold uppercase tracking-[.08em] text-slate-700 shadow-sm backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />
+                <div
+                  key={label}
+                  className="threat-radar-chip flex items-center gap-2 rounded-full border border-teal-400/35 px-3 py-2 text-[10px] font-bold uppercase tracking-[.08em] text-white shadow-[0_8px_20px_rgba(9,44,44,0.22)]"
+                  style={{ background: 'linear-gradient(135deg, #092c2c 0%, #0f4c4c 55%, #0d635e 100%)' }}
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-teal-300" />
                   {label}
                 </div>
               ))}
@@ -410,91 +488,58 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
         </section>
 
         <section className="mt-12">
-          <div className="mb-7 flex flex-col justify-between gap-3 md:flex-row md:items-end">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[.18em] text-[#0d746e]">Active Threat Patterns</p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Common Scams Right Now</h2>
-            </div>
-            <p className="text-sm text-slate-600">Select a scam type to inspect its bait, hooks, and instant warning signals.</p>
+          <div className="mb-7">
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-[#0d746e]">Active Threat Patterns</p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Common Scams Right Now</h2>
           </div>
 
-          <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-7">
-            <nav
-              className="scrollbar -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 lg:sticky lg:top-6 lg:mx-0 lg:flex-col lg:gap-2 lg:overflow-visible lg:pb-0"
-              role="tablist"
-              aria-label="Scam categories"
-            >
+          <article
+            className="overflow-hidden rounded-3xl border border-teal-400/30 shadow-[0_20px_50px_rgba(9,44,44,0.25)]"
+            style={{ background: 'linear-gradient(135deg, #092c2c 0%, #0f4c4c 55%, #0d635e 100%)' }}
+          >
+            <div role="tablist" aria-label="Scam categories" className="divide-x divide-teal-400/25 grid grid-cols-2 border-b border-teal-400/20 bg-black/20 sm:grid-cols-3 lg:grid-cols-6">
               {threats.map((threat, index) => {
                 const Icon = threat.icon
                 const active = selectedIndex === index
                 return (
                   <button
                     key={threat.name}
-                    id={`scam-tab-${index}`}
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    aria-controls="scam-details"
                     onClick={() => setSelectedIndex(index)}
-                    className={`flex min-w-[175px] snap-start items-center gap-3 rounded-xl border border-l-2 px-3.5 py-3 text-left transition duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d746e] lg:min-w-0 ${
+                    className={`flex min-h-14 items-center justify-center gap-2 border-b-2 px-3 text-sm whitespace-nowrap transition ${
                       active
-                        ? 'border-[#0d746e]/20 border-l-[#0d746e] bg-[#0d746e]/10 text-[#0f4c4c] shadow-sm'
-                        : 'border-transparent border-l-transparent text-slate-600 hover:border-[#0d746e]/15 hover:bg-white/70 hover:text-[#0f4c4c]'
+                        ? 'border-b-2 border-teal-300 bg-white/5 font-semibold text-white'
+                        : 'border-transparent text-teal-100/75 hover:text-white'
                     }`}
                   >
-                    <Icon className={`h-5 w-5 shrink-0 ${active ? 'text-[#0d746e]' : 'text-slate-500'}`} />
-                    <span className="min-w-0 flex-1 text-sm font-semibold">{threat.tabLabel}</span>
-                    <span className={`h-2 w-2 shrink-0 rounded-full ${threat.risk === 'Critical' ? 'bg-rose-500' : 'bg-amber-500'}`} />
+                    <Icon className="h-4 w-4 shrink-0 text-teal-300" />
+                    <span>{threat.tabLabel}</span>
                   </button>
                 )
               })}
-            </nav>
+            </div>
 
-            <article
-              id="scam-details"
-              role="tabpanel"
-              aria-labelledby={`scam-tab-${selectedIndex}`}
-              className="min-w-0 rounded-2xl border border-[#0d746e]/15 bg-white/85 p-4 shadow-sm sm:p-6 lg:p-7"
-            >
-              <header className="border-b border-[#0d746e]/15 pb-5">
-                <p className="text-xs font-bold uppercase tracking-[.15em] text-[#0d746e]">{selected.category}</p>
-                <div className="mt-2 flex flex-wrap items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#0d746e]/15 bg-[#0d746e]/10 text-[#0d746e]">
-                    <SelectedIcon className="h-5 w-5" />
-                  </span>
-                  <h3 className="min-w-0 flex-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{selected.name}</h3>
-                  <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold ${
-                    selected.risk === 'Critical'
-                      ? 'border-rose-200 bg-rose-50 text-rose-700'
-                      : 'border-amber-200 bg-amber-50 text-amber-800'
-                  }`}>
-                    <span className={`h-1.5 w-1.5 rounded-full ${selected.risk === 'Critical' ? 'bg-rose-500' : 'bg-amber-500'}`} />
-                    {selected.risk} risk
-                  </span>
-                </div>
-                <p className="mt-4 text-base leading-7 text-slate-600">{selected.summary}</p>
-              </header>
-
-              <section className="mt-5 overflow-hidden rounded-xl border border-[#0d746e]/15" aria-labelledby="sample-message-heading">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0d746e]/10 bg-slate-50/90 px-4 py-3">
-                  <div>
-                    <h4 id="sample-message-heading" className="text-sm font-bold text-slate-900">Sample scam message</h4>
-                    <p className="mt-1 text-xs text-slate-600">{selected.sender} <span className="text-slate-400">• Today, 10:24 AM</span></p>
-                  </div>
+            <div className="grid grid-cols-1 divide-y divide-teal-400/20 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+              <div className="flex flex-col gap-4 border-r border-teal-400/20 bg-black/15 p-6 lg:col-span-5 lg:p-8">
+                <div className="flex items-center justify-between gap-3 border-b border-teal-400/15 pb-3">
+                  <p className="text-xs font-bold text-teal-100/80">{selected.sender}</p>
                   <button
                     type="button"
                     aria-pressed={highlightTraps}
                     onClick={() => setHighlightTraps((value) => !value)}
-                    className="flex items-center gap-2 rounded-md text-xs font-semibold text-slate-600 transition hover:text-[#0d746e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d746e]"
+                    className="flex items-center gap-2 text-[11px] font-bold text-teal-100/80"
                   >
                     Highlight Traps
-                    <span className={`relative h-5 w-9 rounded-full transition-colors ${highlightTraps ? 'bg-[#0d746e]' : 'bg-slate-300'}`}>
-                      <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform ${highlightTraps ? 'translate-x-[18px]' : 'translate-x-0.5'}`} />
+                    <span className={`relative h-5 w-9 rounded-full transition ${highlightTraps ? 'bg-teal-400' : 'bg-teal-900/80'}`}>
+                      <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition ${highlightTraps ? 'left-[18px]' : 'left-0.5'}`} />
                     </span>
                   </button>
                 </div>
-                <div className="bg-[#f2f8f7] p-4 sm:p-5">
-                  <div className="max-w-3xl rounded-xl border border-[#0d746e]/10 bg-white px-4 py-3 text-sm leading-6 text-slate-700 shadow-sm">
+
+                <div className="rounded-2xl border border-teal-400/25 bg-[#051b1b]/85 p-5 text-left text-sm leading-relaxed text-teal-50 shadow-inner">
+                  <p>
                     <HighlightedBait
                       text={selected.bait}
                       highlights={selected.highlights}
@@ -502,86 +547,76 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                       activeTrigger={activeTrigger}
                       onTrigger={setActiveTrigger}
                     />
+                  </p>
+                  <p className="mt-3 text-right text-[10px] leading-none text-teal-100/55">Today • 10:42 AM</p>
+                </div>
+
+                <div className="flex items-start gap-2.5 rounded-xl border border-teal-400/20 bg-teal-950/50 p-3.5 text-xs leading-relaxed text-teal-100/85">
+                  <Shield className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
+                  <span>{activeTrigger ? selected.trapExplanations[activeTrigger] : 'Turn on trap highlights, then select a highlighted phrase.'}</span>
+                </div>
+              </div>
+
+              <article className="flex flex-col justify-between p-6 lg:col-span-7 lg:p-8">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-teal-300">{selected.category}</p>
+                  <div className="mt-1 flex flex-wrap items-center gap-3">
+                    <h3 className="text-2xl font-bold text-white">{selected.name}</h3>
+                    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold ${
+                      selected.risk === 'Critical'
+                        ? 'border border-rose-400/35 bg-rose-500/20 text-rose-200'
+                        : 'border border-amber-400/30 bg-amber-400/15 text-amber-200'
+                    }`}>
+                      <span className={`h-1.5 w-1.5 rounded-full ${selected.risk === 'Critical' ? 'bg-rose-500' : 'bg-amber-500'}`} />
+                      {selected.risk}
+                    </span>
                   </div>
-                  <div className="mt-4 border-t border-[#0d746e]/15 pt-3">
-                    <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#0d746e]">Why This Is A Trap</p>
-                    <p className="mt-1.5 text-sm leading-5 text-slate-700">
-                      {activeTrigger ? selected.trapExplanations[activeTrigger] : 'Turn on trap highlights, then select a highlighted phrase.'}
-                    </p>
+                  <p className="mt-2 text-sm leading-6 text-teal-50/90">{selected.summary}</p>
+
+                  <div className="my-6 grid grid-cols-1 gap-6 border-t border-teal-400/20 pt-5 sm:grid-cols-2">
+                    <div>
+                      <h4 className="text-sm font-bold text-white">Psychological Hook</h4>
+                      <ul className="mt-3 space-y-2.5">
+                        {selected.hooks.slice(0, 3).map((item) => (
+                          <li key={item} className="flex gap-2 text-sm leading-5 text-teal-50/90">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-300" />{item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-bold text-white">How to Verify</h4>
+                      <ul className="mt-3 space-y-2.5">
+                        {selected.safeSteps.map((item) => (
+                          <li key={item} className="flex gap-2 text-sm leading-5 text-teal-50/90">
+                            <Shield className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />{item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 </div>
-              </section>
-
-              <section className="mt-6 border-b border-[#0d746e]/15 pb-6" aria-labelledby="warning-signs-heading">
-                <h4 id="warning-signs-heading" className="text-base font-bold text-slate-900">Psychological hooks &amp; warning signs</h4>
-                <div className="mt-4 grid gap-5 sm:grid-cols-2">
-                  <div>
-                    <h5 className="text-xs font-bold uppercase tracking-[.12em] text-slate-500">Psychological hooks</h5>
-                    <ul className="mt-3 space-y-2.5">
-                      {selected.hooks.map((item) => (
-                        <li key={item} className="flex gap-2 text-sm leading-5 text-slate-600">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0d746e]" />{item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h5 className="text-xs font-bold uppercase tracking-[.12em] text-slate-500">Instant warning signals</h5>
-                    <ul className="mt-3 space-y-2.5">
-                      {selected.flags.map((item) => (
-                        <li key={item} className="flex gap-2 text-sm leading-5 text-slate-600">
-                          <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#0d746e]" />{item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </section>
-
-              <section className="mt-5" aria-labelledby="verification-heading">
-                <h4 id="verification-heading" className="text-base font-bold text-slate-900">How to verify and stay safe</h4>
-                <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                  {selected.safeSteps.map((item) => (
-                    <li key={item} className="flex gap-2 text-sm leading-5 text-slate-600">
-                      <Shield className="mt-0.5 h-4 w-4 shrink-0 text-[#0d746e]" />{item}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <button type="button" onClick={() => onTestSample?.(selected.sampleId)} className="mt-6 w-full rounded-xl bg-gradient-to-r from-[#0f4c4c] to-[#0d746e] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#0f4c4c]/20 transition hover:from-[#0b3b3b] hover:to-[#0a5e59] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d746e] focus-visible:ring-offset-2">
-                Test Sample in Analyzer <ArrowRight className="ml-1 inline h-4 w-4" />
-              </button>
-            </article>
-          </div>
+                <button type="button" onClick={() => onTestSample?.(selected.sampleId)} className="w-full self-start rounded-xl bg-teal-300 px-6 py-3 text-sm font-bold text-[#062020] shadow-md transition hover:bg-teal-200 sm:w-auto">
+                  Test Sample in Analyzer <ArrowRight className="ml-1 inline h-4 w-4" />
+                </button>
+              </article>
+            </div>
+          </article>
         </section>
 
-        <section className="mt-12 grid gap-6 lg:grid-cols-12">
-          <div className="rounded-2xl border border-[#0d746e]/15 bg-white/75 p-8 lg:col-span-5">
+        <section className="mt-12">
+          <div className="mb-7 text-center">
             <p className="text-xs font-bold uppercase tracking-[.18em] text-[#0d746e]">Detection Signals</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900">Red Flags We Check</h2>
-            <p className="mt-4 text-base leading-7 text-slate-600">
-              VerifyFirst compares submitted text and URL patterns against configured scam signals.
-            </p>
-            <p className="mt-3 text-sm leading-6 text-slate-600">
-              A match is a reason to pause and verify, not a definitive scam verdict.
-            </p>
-            <div className="mt-6 flex items-start gap-3 border-t border-[#0d746e]/15 pt-5 text-sm font-semibold text-slate-700">
-              <Shield className="mt-0.5 h-5 w-5 shrink-0 text-[#0d746e]" />
-              Independent verification remains the safest final step.
-            </div>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Red Flags We Check</h2>
           </div>
-
-          <div className="space-y-3 lg:col-span-7">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {scannerSignals.map(({ title, detail, icon: Icon }) => (
-              <article key={title} className="flex items-center gap-4 rounded-xl border border-[#0d746e]/15 bg-white/85 p-4 transition hover:bg-white">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#0d746e]/15 bg-[#0d746e]/10 text-[#0d746e]">
+              <article key={title} className="rounded-2xl border border-teal-400/25 bg-gradient-to-br from-[#0c3b3b] via-[#0f4c4c] to-[#0d635e] p-5 shadow-[0_14px_30px_rgba(12,59,59,0.22)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300/35 hover:from-[#0e4545] hover:to-[#10756f]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-teal-300/30 bg-teal-300/15 text-teal-200">
                   <Icon className="h-5 w-5" />
                 </span>
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900">{title}</h3>
-                  <p className="mt-1 text-sm leading-5 text-slate-600">{detail}</p>
-                </div>
+                <h3 className="mt-4 text-sm font-bold text-white">{title}</h3>
+                <p className="mt-1 text-sm leading-5 text-teal-50/85">{detail}</p>
               </article>
             ))}
           </div>
@@ -593,14 +628,17 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">How To Respond</h2>
           </div>
           <div className="relative mt-9 grid gap-6 md:grid-cols-3">
-            <div className="absolute left-[16%] right-[16%] top-6 hidden h-px bg-gradient-to-r from-[#0d746e] via-[#0d746e] to-[#0d746e]/30 md:block" />
+            <div className="absolute left-[16%] right-[16%] top-6 hidden h-px bg-[#0d746e]/30 md:block" />
             {[
               ['01', 'Pause & Inspect', 'Stop, read the message carefully, and identify pressure, payment, or secrecy cues.'],
               ['02', 'Verify via Official Channels', 'Open a known website or call a verified number instead of using the message link.'],
               ['03', 'Report & Block', 'Save screenshots, report the incident, block the sender, and call 1930 if money moved.'],
             ].map(([number, title, detail]) => (
               <article key={number} className="relative z-10 text-center">
-                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#0d746e] bg-white text-sm font-bold text-[#0d746e] shadow-sm">
+                <span
+                  className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border-2 border-teal-300/40 text-sm font-bold text-white shadow-[0_8px_20px_rgba(9,44,44,0.22)]"
+                  style={{ background: 'linear-gradient(135deg, #092c2c 0%, #0f4c4c 55%, #0d635e 100%)' }}
+                >
                   {number}
                 </span>
                 <h3 className="mt-4 text-base font-bold text-slate-900">{title}</h3>
