@@ -1,3 +1,4 @@
+import json
 import logging
 import os
 import re
@@ -134,6 +135,8 @@ async def inspect_url_destination(value: str) -> dict:
             result["checks"].append(_check_result("Domain registration data", "timeout"))
         except httpx.InvalidURL:
             result["checks"].append(_check_result("Domain registration data", "invalid_response"))
+        except httpx.DecodingError:
+            result["checks"].append(_check_result("Domain registration data", "invalid_response"))
         except httpx.RequestError:
             result["checks"].append(_check_result("Domain registration data", "network"))
         else:
@@ -176,6 +179,8 @@ async def inspect_url_destination(value: str) -> dict:
             result["checks"].append(_check_result("Website content", "timeout"))
         except httpx.InvalidURL:
             result["checks"].append(_check_result("Website content", "invalid_response"))
+        except httpx.DecodingError:
+            result["checks"].append(_check_result("Website content", "invalid_response"))
         except httpx.RequestError:
             result["checks"].append(_check_result("Website content", "network"))
         else:
@@ -211,8 +216,12 @@ def analyze_url(value: str, mode: str = "url", destination: Optional[dict] = Non
         "analysisTier": None,
     }
     clean = value.strip()
-    parsed = urlparse(clean if "://" in clean else "http://" + clean)
-    host = (parsed.hostname or "").lower().rstrip(".")
+    try:
+        parsed = urlparse(clean if "://" in clean else "http://" + clean)
+        host = (parsed.hostname or "").lower().rstrip(".")
+    except ValueError:
+        parsed = urlparse("")
+        host = ""
     low = clean.lower()
 
     if clean and not clean.lower().startswith("https://"):
@@ -468,6 +477,8 @@ async def ai_enrichment(mode: str, payload: dict) -> tuple[Optional[str], dict]:
             )
     except httpx.TimeoutException:
         return None, _check_result("AI scam analysis", "timeout")
+    except httpx.DecodingError:
+        return None, _check_result("AI scam analysis", "invalid_response")
     except httpx.RequestError:
         return None, _check_result("AI scam analysis", "network")
 
@@ -486,6 +497,20 @@ async def ai_enrichment(mode: str, payload: dict) -> tuple[Optional[str], dict]:
         content = message.get("content") if isinstance(message, dict) else None
         if not isinstance(content, str) or not content.strip():
             raise ValueError("Invalid AI response content")
+        assessment = json.loads(content)
+        adjustment = assessment.get("ai_risk_adjustment") if isinstance(assessment, dict) else None
+        if (
+            not isinstance(assessment, dict)
+            or not isinstance(assessment.get("ai_assessment"), str)
+            or isinstance(adjustment, bool)
+            or not isinstance(adjustment, (int, float))
+            or not 0 <= adjustment <= 20
+            or not isinstance(assessment.get("whatWeFound"), list)
+            or not all(isinstance(item, str) for item in assessment["whatWeFound"])
+            or not isinstance(assessment.get("patternAdvisory"), list)
+            or not all(isinstance(item, str) for item in assessment["patternAdvisory"])
+        ):
+            raise ValueError("Invalid AI assessment shape")
     except (ValueError, TypeError, AttributeError):
         return None, _check_result("AI scam analysis", "invalid_response")
     return content, _check_result("AI scam analysis")
