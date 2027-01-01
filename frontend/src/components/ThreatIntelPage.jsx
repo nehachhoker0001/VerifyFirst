@@ -497,109 +497,144 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             className="overflow-hidden rounded-3xl border border-teal-400/30 shadow-[0_20px_50px_rgba(9,44,44,0.25)]"
             style={{ background: 'linear-gradient(135deg, #092c2c 0%, #0f4c4c 55%, #0d635e 100%)' }}
           >
-            <div role="tablist" aria-label="Scam categories" className="divide-x divide-teal-400/25 grid grid-cols-2 border-b border-teal-400/20 bg-black/20 sm:grid-cols-3 lg:grid-cols-6">
+            <div className="grid min-w-0 grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)]">
+              <nav
+                role="tablist"
+                aria-label="Scam categories"
+                className="flex min-w-0 max-w-full gap-2 overflow-x-auto border-b border-teal-400/20 bg-black/20 p-3 lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-r lg:p-4"
+              >
               {threats.map((threat, index) => {
                 const Icon = threat.icon
                 const active = selectedIndex === index
                 return (
                   <button
                     key={threat.name}
+                    id={`scam-tab-${index}`}
                     type="button"
                     role="tab"
                     aria-selected={active}
+                    aria-controls="scam-detail-panel"
                     onClick={() => setSelectedIndex(index)}
-                    className={`flex min-h-14 items-center justify-center gap-2 border-b-2 px-3 text-sm whitespace-nowrap transition ${
+                    className={`flex min-h-12 min-w-[150px] shrink-0 items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-sm transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300 lg:min-w-0 lg:w-full ${
                       active
-                        ? 'border-b-2 border-teal-300 bg-white/5 font-semibold text-white'
-                        : 'border-transparent text-teal-100/75 hover:text-white'
+                        ? 'border-teal-300/40 bg-teal-300/10 font-semibold text-white lg:border-l-[3px] lg:border-l-teal-300'
+                        : 'border-transparent text-teal-100/75 hover:border-teal-300/25 hover:bg-white/[0.04] hover:text-white'
                     }`}
                   >
-                    <Icon className="h-4 w-4 shrink-0 text-teal-300" />
-                    <span>{threat.tabLabel}</span>
+                    <Icon className="h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
+                    <span className="whitespace-nowrap">{threat.tabLabel}</span>
                   </button>
                 )
               })}
-            </div>
+              </nav>
 
-            <div className="grid grid-cols-1 divide-y divide-teal-400/20 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-              <div className="flex flex-col gap-4 border-r border-teal-400/20 bg-black/15 p-6 lg:col-span-5 lg:p-8">
-                <div className="flex items-center justify-between gap-3 border-b border-teal-400/15 pb-3">
-                  <p className="text-xs font-bold text-teal-100/80">{selected.sender}</p>
-                  <button
-                    type="button"
-                    aria-pressed={highlightTraps}
-                    onClick={() => setHighlightTraps((value) => !value)}
-                    className="flex items-center gap-2 text-[11px] font-bold text-teal-100/80"
-                  >
-                    Highlight Traps
-                    <span className={`relative h-5 w-9 rounded-full transition ${highlightTraps ? 'bg-teal-400' : 'bg-teal-900/80'}`}>
-                      <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition ${highlightTraps ? 'left-[18px]' : 'left-0.5'}`} />
-                    </span>
-                  </button>
-                </div>
-
-                <div className="rounded-2xl border border-teal-400/25 bg-[#051b1b]/85 p-5 text-left text-sm leading-relaxed text-teal-50 shadow-inner">
-                  <p>
-                    <HighlightedBait
-                      text={selected.bait}
-                      highlights={selected.highlights}
-                      highlightTraps={highlightTraps}
-                      activeTrigger={activeTrigger}
-                      onTrigger={setActiveTrigger}
-                    />
-                  </p>
-                  <p className="mt-3 text-right text-[10px] leading-none text-teal-100/55">Today • 10:42 AM</p>
-                </div>
-
-                <div className="flex items-start gap-2.5 rounded-xl border border-teal-400/20 bg-teal-950/50 p-3.5 text-xs leading-relaxed text-teal-100/85">
-                  <Shield className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
-                  <span>{activeTrigger ? selected.trapExplanations[activeTrigger] : 'Turn on trap highlights, then select a highlighted phrase.'}</span>
-                </div>
-              </div>
-
-              <article className="flex flex-col justify-between p-6 lg:col-span-7 lg:p-8">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-teal-300">{selected.category}</p>
-                  <div className="mt-1 flex flex-wrap items-center gap-3">
-                    <h3 className="text-2xl font-bold text-white">{selected.name}</h3>
-                    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold ${
+              <div
+                id="scam-detail-panel"
+                role="tabpanel"
+                aria-labelledby={`scam-tab-${selectedIndex}`}
+                className="min-w-0 p-4 sm:p-6 lg:p-8"
+              >
+                <header className="border-b border-teal-400/20 pb-5">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold uppercase tracking-wider text-teal-300">{selected.category}</p>
+                      <h3 className="mt-1 break-words text-2xl font-bold text-white">{selected.name}</h3>
+                    </div>
+                    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold ${
                       selected.risk === 'Critical'
-                        ? 'border border-rose-400/35 bg-rose-500/20 text-rose-200'
-                        : 'border border-amber-400/30 bg-amber-400/15 text-amber-200'
+                        ? 'border-rose-400/35 bg-rose-500/20 text-rose-200'
+                        : 'border-amber-400/30 bg-amber-400/15 text-amber-200'
                     }`}>
                       <span className={`h-1.5 w-1.5 rounded-full ${selected.risk === 'Critical' ? 'bg-rose-500' : 'bg-amber-500'}`} />
                       {selected.risk}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-teal-50/90">{selected.summary}</p>
+                  <p className="mt-3 max-w-3xl text-sm leading-6 text-teal-50/90">{selected.summary}</p>
+                </header>
 
-                  <div className="my-6 grid grid-cols-1 gap-6 border-t border-teal-400/20 pt-5 sm:grid-cols-2">
-                    <div>
-                      <h4 className="text-sm font-bold text-white">Psychological Hook</h4>
+                <div className="mt-5 grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)]">
+                  <section className="min-w-0 rounded-2xl border border-teal-400/25 bg-black/15 p-4 sm:p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-teal-400/15 pb-3">
+                      <div className="min-w-0">
+                        <h4 className="text-sm font-bold text-white">Sample scam message</h4>
+                        <p className="mt-1 break-words text-xs text-teal-100/70">{selected.sender}</p>
+                      </div>
+                      <button
+                        type="button"
+                        aria-pressed={highlightTraps}
+                        onClick={() => setHighlightTraps((value) => !value)}
+                        className="flex shrink-0 items-center gap-2 rounded-lg px-2 py-1 text-[11px] font-bold text-teal-100/80 transition-colors hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-300"
+                      >
+                        Highlight Traps
+                        <span className={`relative h-5 w-9 rounded-full transition-colors ${highlightTraps ? 'bg-teal-400' : 'bg-teal-900/80'}`}>
+                          <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform ${highlightTraps ? 'left-[18px]' : 'left-0.5'}`} />
+                        </span>
+                      </button>
+                    </div>
+
+                    <div className="mt-4 rounded-xl border border-teal-400/25 bg-[#051b1b]/85 p-4 text-left text-sm leading-7 text-teal-50 shadow-inner sm:p-5">
+                      <p className="break-words">
+                        <HighlightedBait
+                          text={selected.bait}
+                          highlights={selected.highlights}
+                          highlightTraps={highlightTraps}
+                          activeTrigger={activeTrigger}
+                          onTrigger={setActiveTrigger}
+                        />
+                      </p>
+                      <p className="mt-3 text-right text-[10px] leading-none text-teal-100/55">Today • 10:42 AM</p>
+                    </div>
+
+                    <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-teal-400/20 bg-teal-950/50 p-3.5 text-xs leading-relaxed text-teal-100/85">
+                      <Shield className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
+                      <span>{activeTrigger ? selected.trapExplanations[activeTrigger] : 'Turn on trap highlights, then select a highlighted phrase.'}</span>
+                    </div>
+                  </section>
+
+                  <div className="grid min-w-0 content-start gap-4">
+                    <section className="min-w-0 rounded-2xl border border-teal-400/20 bg-black/10 p-4 sm:p-5">
+                      <h4 className="text-sm font-bold text-white">Psychological hooks & warning signs</h4>
                       <ul className="mt-3 space-y-2.5">
-                        {selected.hooks.slice(0, 3).map((item) => (
+                        {selected.hooks.map((item) => (
                           <li key={item} className="flex gap-2 text-sm leading-5 text-teal-50/90">
-                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-300" />{item}
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-300" />
+                            <span>{item}</span>
                           </li>
                         ))}
                       </ul>
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-bold text-white">How to Verify</h4>
+                      <div className="mt-4 flex flex-wrap gap-2 border-t border-teal-400/15 pt-3">
+                        {selected.flags.map((flag) => (
+                          <span key={flag} className="rounded-full border border-teal-300/20 bg-teal-300/[0.07] px-2.5 py-1 text-xs text-teal-100/85">
+                            {flag}
+                          </span>
+                        ))}
+                      </div>
+                    </section>
+
+                    <section className="min-w-0 rounded-2xl border border-teal-400/20 bg-black/10 p-4 sm:p-5">
+                      <h4 className="text-sm font-bold text-white">How to verify</h4>
                       <ul className="mt-3 space-y-2.5">
                         {selected.safeSteps.map((item) => (
                           <li key={item} className="flex gap-2 text-sm leading-5 text-teal-50/90">
-                            <Shield className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />{item}
+                            <Shield className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
+                            <span>{item}</span>
                           </li>
                         ))}
                       </ul>
-                    </div>
+                    </section>
                   </div>
                 </div>
-                <button type="button" onClick={() => onTestSample?.(selected.sampleId)} className="w-full self-start rounded-xl bg-teal-300 px-6 py-3 text-sm font-bold text-[#062020] shadow-md transition hover:bg-teal-200 sm:w-auto">
-                  Test Sample in Analyzer <ArrowRight className="ml-1 inline h-4 w-4" />
-                </button>
-              </article>
+
+                <div className="mt-5 flex justify-stretch sm:justify-end">
+                  <button
+                    type="button"
+                    onClick={() => onTestSample?.(selected.sampleId)}
+                    className="w-full rounded-xl bg-teal-300 px-6 py-3 text-sm font-bold text-[#062020] shadow-md transition-colors hover:bg-teal-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-200 sm:w-auto"
+                  >
+                    Test Sample in Analyzer <ArrowRight className="ml-1 inline h-4 w-4" />
+                  </button>
+                </div>
+              </div>
             </div>
           </article>
         </section>
