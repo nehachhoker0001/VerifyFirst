@@ -55,10 +55,10 @@ From the repository root:
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r backend/requirements.txt
-uvicorn backend.main:app --reload --port 8000
+uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-The API runs at `http://localhost:8000`. Interactive API documentation is available at `http://localhost:8000/docs`.
+In VS Code, the **Start VerifyFirst backend** task runs the API on `127.0.0.1:8000`. Interactive API documentation is available at `http://127.0.0.1:8000/docs`.
 
 ### 2. Start the frontend
 
@@ -72,7 +72,7 @@ npm run dev
 
 Open `http://localhost:5173`.
 
-The Vite development server proxies `/api` requests to `http://localhost:8000`.
+The Vite development server proxies `/api` requests to `http://127.0.0.1:8000`.
 
 In deployed environments where the API is unavailable (including Vercel deployments without the FastAPI backend), the frontend automatically runs a browser-side fallback analyzer for `/api/analyze`. It applies the same heuristic risk score and red-flag rules as the backend, preserves OTP warnings and recommendations, updates the local threat log, and displays the SMS alert pop-up. SMS delivery still requires the backend and configured Twilio credentials.
 
@@ -140,6 +140,15 @@ Message example:
 ```
 
 Supported modes are `url`, `email`, `whatsapp`, `job`, and `otp`.
+
+### Report an incorrect result
+
+```http
+POST /api/feedback
+Content-Type: application/json
+```
+
+The result screen submits a feedback category, optional explanation, analysis reference, and a limited result snapshot. It does not send the original URL or message. Feedback is stored in SQLite at `backend/verifyfirst_feedback.sqlite3` by default; set `VERIFYFIRST_FEEDBACK_DB` to use another database file location. Only one report is accepted for each analysis reference.
 
 ### Send an alert
 
