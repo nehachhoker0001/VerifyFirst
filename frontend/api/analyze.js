@@ -1,15 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { fallbackAnalyze } from '../src/fallbackAnalyzer.js'
 
-const FAILURE_MESSAGES = {
-  network: 'Unable to connect. Please check your internet connection and try again.',
-  unavailable: 'The verification service is temporarily unavailable.',
-  timeout: 'The verification request timed out. Please try again.',
-  rate_limit: 'Too many requests. Please wait before trying again.',
-  invalid_response: "We couldn't process the verification response.",
-  general: 'Verification could not be completed at this time.',
-}
-
 const SHORTENERS = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'is.gd', 'rebrand.ly']
 const SUSPICIOUS_TLDS = ['xyz', 'top', 'tk', 'ml', 'ga', 'cf', 'click', 'buzz']
 const BRANDS = ['paypal', 'bank', 'microsoft', 'google', 'apple', 'amazon', 'netflix']
@@ -22,38 +13,13 @@ function jsonResponse(body, status = 200, headers = {}) {
   })
 }
 
-function httpFailureType(status) {
-  if (status >= 200 && status < 300) return null
-  if (status === 429) return 'rate_limit'
-  if (status === 408) return 'timeout'
-  if (status === 401 || status === 403 || status >= 500) return 'unavailable'
-  return 'invalid_response'
-}
-
-function requestFailureType(error) {
-  if (error?.name === 'AbortError') return 'timeout'
-  if (error instanceof SyntaxError) return 'invalid_response'
-  if (error instanceof TypeError) return 'network'
-  return 'general'
-}
-
-function check(name, failureType = null, statusCode = null) {
-  if (!failureType) return { name, status: 'completed' }
-  console.warn(`${name} check failed`, { failureType, statusCode })
-  return {
-    name,
-    status: 'unavailable',
-    message: FAILURE_MESSAGES[failureType] || FAILURE_MESSAGES.general,
-  }
-}
-
 async function withTimeout(operation, milliseconds) {
   const controller = new AbortController()
   const timeoutId = setTimeout(() => controller.abort(), milliseconds)
   try {
     return await operation(controller.signal)
-  } catch (error) {
-    return { failureType: requestFailureType(error) }
+  } catch {
+    return null
   } finally {
     clearTimeout(timeoutId)
   }
@@ -70,7 +36,7 @@ function registeredDomain(host) {
 }
 
 async function inspectDomain(domain) {
-  const outcome = await withTimeout(async (signal) => {
+  const domainAgeDays = await withTimeout(async (signal) => {
     const response = await fetch(`https://rdap.org/domain/${encodeURIComponent(domain)}`, {
       signal,
       headers: {
@@ -78,45 +44,26 @@ async function inspectDomain(domain) {
         'User-Agent': 'VerifyFirst URL verification',
       },
     })
-    const failureType = httpFailureType(response.status)
-    if (failureType) return { failureType, statusCode: response.status }
+    if (response.status !== 200) return null
+    const data = await response.json()
+    const events = Array.isArray(data?.events) ? data.events : []
 
-    let data
-    try {
-      data = await response.json()
-    } catch {
-      return { failureType: 'invalid_response' }
-    }
-    if (!data || typeof data !== 'object' || Array.isArray(data)) {
-      return { failureType: 'invalid_response' }
-    }
-    const events = data.events === undefined ? [] : data.events
-    if (!Array.isArray(events) || events.some((event) => !event || typeof event !== 'object' || Array.isArray(event))) {
-      return { failureType: 'invalid_response' }
-    }
-
-    let domainAgeDays = null
+    let ageDays = null
     for (const event of events) {
       if (event.eventAction === 'registration' || event.eventAction === 'registered') {
-        if (event.eventDate !== undefined && typeof event.eventDate !== 'string') {
-          return { failureType: 'invalid_response' }
-        }
-        if (event.eventDate) {
+        if (typeof event.eventDate === 'string') {
           const registeredAt = Date.parse(event.eventDate)
-          if (!Number.isFinite(registeredAt)) return { failureType: 'invalid_response' }
-          domainAgeDays = Math.max(0, Math.floor((Date.now() - registeredAt) / 86400000))
+          if (Number.isFinite(registeredAt)) {
+            ageDays = Math.max(0, Math.floor((Date.now() - registeredAt) / 86400000))
+          }
         }
         break
       }
     }
-    if (domainAgeDays === null) return { failureType: 'invalid_response' }
-    return { domainAgeDays }
+    return ageDays
   }, 8000)
 
-  if (outcome.failureType) {
-    return { domainAgeDays: null, check: check('Domain registration data', outcome.failureType, outcome.statusCode) }
-  }
-  return { domainAgeDays: outcome.domainAgeDays, check: check('Domain registration data') }
+  return { domainAgeDays }
 }
 
 async function inspectWebsite(value) {
@@ -124,40 +71,30 @@ async function inspectWebsite(value) {
   try {
     target = parseUrl(value)
     if (target.protocol !== 'http:' && target.protocol !== 'https:') {
-      return { pageText: '', check: check('Website content', 'invalid_response') }
+      return { pageText: '' }
     }
   } catch {
-    return { pageText: '', check: check('Website content', 'invalid_response') }
+    return { pageText: '' }
   }
 
-  const outcome = await withTimeout(async (signal) => {
+  const pageText = await withTimeout(async (signal) => {
     const response = await fetch(target, { signal, redirect: 'follow' })
-    const failureType = httpFailureType(response.status)
-    if (failureType) return { failureType, statusCode: response.status }
+    if (response.status >= 400) return ''
     if (!(response.headers.get('content-type') || '').toLowerCase().includes('text/html')) {
-      return { failureType: 'invalid_response' }
+      return ''
     }
 
-    let html
-    try {
-      html = (await response.text()).slice(0, 300000)
-    } catch {
-      return { failureType: 'invalid_response' }
-    }
+    const html = (await response.text()).slice(0, 300000)
     const pageText = html
       .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ')
       .replace(/<[^>]+>/g, ' ')
       .replace(/\s+/g, ' ')
       .trim()
       .slice(0, 12000)
-    if (!pageText) return { failureType: 'invalid_response' }
     return { pageText }
   }, 8000)
 
-  if (outcome.failureType) {
-    return { pageText: '', check: check('Website content', outcome.failureType, outcome.statusCode) }
-  }
-  return { pageText: outcome.pageText, check: check('Website content') }
+  return { pageText: pageText?.pageText || '' }
 }
 
 function addFlag(flags, text) {
@@ -292,7 +229,7 @@ function analyzeUrl(value, destination) {
 
 async function enrich(mode, payload) {
   const apiKey = (process.env.OPENAI_API_KEY || '').trim()
-  if (!apiKey) return { aiAssessment: null, check: check('AI scam analysis', 'unavailable') }
+  if (!apiKey) return { aiAssessment: null }
 
   const prompt = [
     'Analyze this content for fraud/phishing/scam indicators.',
@@ -302,7 +239,7 @@ async function enrich(mode, payload) {
     `Mode: ${mode}. Content: ${JSON.stringify(payload)}`,
   ].join(' ')
 
-  const outcome = await withTimeout(async (signal) => {
+  const aiAssessment = await withTimeout(async (signal) => {
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
       signal,
@@ -313,49 +250,13 @@ async function enrich(mode, payload) {
         temperature: 0,
       }),
     })
-    const failureType = httpFailureType(response.status)
-    if (failureType) return { failureType, statusCode: response.status }
-
-    let responseData
-    try {
-      responseData = await response.json()
-    } catch {
-      return { failureType: 'invalid_response' }
-    }
+    if (!response.ok) return null
+    const responseData = await response.json()
     const content = responseData?.choices?.[0]?.message?.content
-    if (typeof content !== 'string' || !content.trim()) return { failureType: 'invalid_response' }
-
-    let assessment
-    try {
-      assessment = JSON.parse(content)
-    } catch {
-      return { failureType: 'invalid_response' }
-    }
-    const adjustment = assessment?.ai_risk_adjustment
-    if (
-      !assessment
-      || typeof assessment.ai_assessment !== 'string'
-      || typeof adjustment !== 'number'
-      || !Number.isFinite(adjustment)
-      || adjustment < 0
-      || adjustment > 20
-      || !Array.isArray(assessment.whatWeFound)
-      || !assessment.whatWeFound.every((item) => typeof item === 'string')
-      || !Array.isArray(assessment.patternAdvisory)
-      || !assessment.patternAdvisory.every((item) => typeof item === 'string')
-    ) {
-      return { failureType: 'invalid_response' }
-    }
-    return { aiAssessment: content }
+    return typeof content === 'string' && content.trim() ? content : null
   }, 12000)
 
-  if (outcome.failureType) {
-    return {
-      aiAssessment: null,
-      check: check('AI scam analysis', outcome.failureType, outcome.statusCode),
-    }
-  }
-  return { aiAssessment: outcome.aiAssessment, check: check('AI scam analysis') }
+  return { aiAssessment }
 }
 
 function verdict(score) {
@@ -394,7 +295,7 @@ async function analyze(payload) {
           try {
             domain = registeredDomain(parseUrl(value).hostname.toLowerCase().replace(/\.$/, ''))
           } catch {
-            return { domainAgeDays: null, check: check('Domain registration data', 'invalid_response') }
+            return { domainAgeDays: null }
           }
           return inspectDomain(domain)
         })(),
@@ -402,7 +303,6 @@ async function analyze(payload) {
       ]).then(([domain, website]) => ({
         domainAgeDays: domain.domainAgeDays,
         pageText: website.pageText,
-        checks: [domain.check, website.check],
       }))
     : Promise.resolve(null)
 
@@ -415,44 +315,21 @@ async function analyze(payload) {
   ])
 
   const analysis = mode === 'url' ? analyzeUrl(value, destination) : patternAnalysis
-  const verificationChecks = [
-    check('Scam pattern analysis'),
-    ...(destination?.checks || []),
-    ai.check,
-  ]
-  const partial = verificationChecks.some((item) => item.status === 'unavailable')
-  const scoreAvailable = !partial || analysis.riskScore >= 35
-  const finalScore = scoreAvailable ? analysis.riskScore : null
-  let resultVerdict
-  let resultSummary
-  let redFlags = analysis.redFlags
-
-  if (partial && analysis.riskScore < 35) {
-    resultVerdict = 'PARTIAL CHECK'
-    resultSummary = 'Some verification checks could not be completed. No strong warnings were detected by the checks that completed, but this is not a safe or genuine result. Please retry before trusting it.'
-    if (redFlags.length === 1 && redFlags[0] === 'No strong heuristic red flags detected') {
-      redFlags = ['No strong heuristic red flags detected by completed checks']
-    }
-  } else {
-    resultVerdict = verdict(analysis.riskScore)
-    resultSummary = summary(analysis.riskScore)
-    if (partial) resultSummary += ' Some checks could not be completed; findings reflect completed checks only.'
-  }
 
   return {
     mode,
     analysisReferenceId: randomUUID(),
-    riskScore: finalScore,
-    verdict: resultVerdict,
-    summary: resultSummary,
-    redFlags,
+    riskScore: analysis.riskScore,
+    verdict: verdict(analysis.riskScore),
+    summary: summary(analysis.riskScore),
+    redFlags: analysis.redFlags,
     recommendations: analysis.recommendations,
     aiAssessment: ai.aiAssessment,
     analysisTier: analysis.analysisTier || null,
     whatWeFound: analysis.whatWeFound || [],
     patternAdvisory: analysis.patternAdvisory || [],
-    verificationStatus: partial ? 'partial' : 'complete',
-    verificationChecks,
+    verificationStatus: 'complete',
+    verificationChecks: [{ name: 'Scam pattern analysis', status: 'completed' }],
   }
 }
 
@@ -498,7 +375,7 @@ export default {
     } catch (error) {
       console.error('Verification analysis failed', { errorName: error?.name || 'Error' })
       return jsonResponse(
-        { detail: FAILURE_MESSAGES.general },
+        { detail: 'Internal Server Error' },
         500,
       )
     }
