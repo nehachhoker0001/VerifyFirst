@@ -9,7 +9,6 @@ import ReportScamPage from './components/ReportScamPage'
 import ThreatIntelPage from './components/ThreatIntelPage'
 import AboutPage from './components/AboutPage'
 import PrimaryNavigation from './components/PrimaryNavigation'
-import { fallbackAnalyze } from './fallbackAnalyzer'
 import jsQR from 'jsqr'
 import { recognize } from 'tesseract.js'
 
@@ -214,6 +213,50 @@ function Field({ label, value, onChange, placeholder, multiline = false, accent,
         : <input {...common} />}
     </label>
   )
+}
+
+const verificationErrorMessages = {
+  network: 'Unable to connect. Please check your internet connection and try again.',
+  unavailable: 'The verification service is temporarily unavailable.',
+  timeout: 'The verification request timed out. Please try again.',
+  rate_limit: 'Too many requests. Please wait before trying again.',
+  invalid_response: "We couldn't process the verification response.",
+  general: 'Verification could not be completed at this time.',
+}
+
+function createVerificationError(kind) {
+  const error = new Error(kind)
+  error.verificationFailure = kind
+  return error
+}
+
+function isAnalysisResponse(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return false
+  if (!Number.isFinite(data.riskScore) && !(data.riskScore === null && data.verificationStatus === 'partial')) return false
+  if (typeof data.riskScore === 'number' && (data.riskScore < 0 || data.riskScore > 100)) return false
+  if (typeof data.verdict !== 'string' || typeof data.summary !== 'string') return false
+  if (!['complete', 'partial'].includes(data.verificationStatus)) return false
+  if (!Array.isArray(data.verificationChecks) || data.verificationChecks.length === 0) return false
+  if (!data.verificationChecks.every((check) => (
+    check
+    && typeof check.name === 'string'
+    && ['completed', 'unavailable'].includes(check.status)
+    && (check.status === 'completed' || typeof check.message === 'string')
+  ))) return false
+  const hasUnavailableCheck = data.verificationChecks.some((check) => check.status === 'unavailable')
+  if ((data.verificationStatus === 'partial') !== hasUnavailableCheck) return false
+  if (!Array.isArray(data.redFlags) || !data.redFlags.every((item) => typeof item === 'string')) return false
+  if (!Array.isArray(data.recommendations) || !data.recommendations.every((item) => typeof item === 'string')) return false
+  if (!Array.isArray(data.whatWeFound) || !data.whatWeFound.every((item) => typeof item === 'string')) return false
+  if (!Array.isArray(data.patternAdvisory) || !data.patternAdvisory.every((item) => typeof item === 'string')) return false
+  return data.aiAssessment === null || typeof data.aiAssessment === 'string'
+}
+
+function verificationFailureKind(error) {
+  if (error?.verificationFailure) return error.verificationFailure
+  if (error?.name === 'AbortError') return 'timeout'
+  if (error instanceof TypeError) return 'network'
+  return 'general'
 }
 
 export default function App() {
@@ -463,24 +506,48 @@ export default function App() {
       ? form.url
       : `${form.sender ? form.sender + ' ' : ''}${form.subject ? form.subject + ' ' : ''}${form.body}`
     setSourceText(snippet)
+    const controller = new AbortController()
+    const timeoutId = window.setTimeout(() => controller.abort(), 35000)
     let data
     try {
       const response = await fetch('/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       })
       if (!response.ok) {
-        const data = await response.json().catch(() => ({}))
-        throw new Error(data.detail || 'Analysis request failed')
+        if (response.status === 429) throw createVerificationError('rate_limit')
+        if (response.status === 408) throw createVerificationError('timeout')
+        if (response.status === 401 || response.status === 403 || response.status >= 500) {
+          throw createVerificationError('unavailable')
+        }
+        throw createVerificationError('general')
       }
-      data = await response.json()
-    } catch (_) {
-      data = fallbackAnalyze(payload)
+      try {
+        data = await response.json()
+      } catch (error) {
+        if (error instanceof SyntaxError) throw createVerificationError('invalid_response')
+        throw error
+      }
+      if (!isAnalysisResponse(data)) throw createVerificationError('invalid_response')
+    } catch (failure) {
+      const kind = verificationFailureKind(failure)
+      const message = verificationErrorMessages[kind] || verificationErrorMessages.general
+      console.error('Verification request failed', { kind })
+      setError(message)
+      setResult({
+        verificationStatus: 'unavailable',
+        errorMessage: message,
+        verificationChecks: [{ name: 'Verification service', status: 'unavailable', message }],
+      })
+      return
+    } finally {
+      window.clearTimeout(timeoutId)
+      setLoading(false)
     }
     setResult(data)
     saveHistory(data, snippet)
-    setLoading(false)
   }
 
   if (showReportForm) {
@@ -730,7 +797,12 @@ export default function App() {
                 )}
               </div>
 
-              {error && <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#B91C1C]">{error}</div>}
+              {error && result?.verificationStatus !== 'unavailable' && (
+                <div role="alert" className="mt-4 flex flex-col gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-[#B91C1C] sm:flex-row sm:items-center sm:justify-between">
+                  <span>{error}</span>
+                  <button type="button" onClick={analyze} disabled={loading} className="shrink-0 font-bold underline underline-offset-2 disabled:opacity-60">Try Again</button>
+                </div>
+              )}
 
               <button onClick={analyze} disabled={loading}
                 className="category-primary mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-xl text-base font-bold text-white shadow-lg transition disabled:cursor-not-allowed disabled:opacity-60"
@@ -785,7 +857,7 @@ export default function App() {
         </div>
 
       </main>
-      {result && <ResultCard result={result} mode={mode} sourceText={sourceText} modal onClose={() => setResult(null)} />}
+      {result && <ResultCard result={result} mode={mode} sourceText={sourceText} modal onClose={() => setResult(null)} onRetry={analyze} />}
     </div>
   )
 }

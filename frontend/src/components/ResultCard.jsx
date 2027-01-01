@@ -14,14 +14,17 @@ function HighlightedMessage({ text }) {
   )
 }
 
-export default function ResultCard({ result, mode, sourceText, modal = false, onClose }) {
+export default function ResultCard({ result, mode, sourceText, modal = false, onClose, onRetry }) {
   if (!result) return null
-  const score = result.riskScore
+  const scoreAvailable = Number.isFinite(result.riskScore)
+  const score = scoreAvailable ? result.riskScore : 0
+  const partial = result.verificationStatus === 'partial'
+  const unavailable = result.verificationStatus === 'unavailable'
   const caution = result.analysisTier === 'CAUTION / UNVERIFIED FUNNEL' || (score >= 55 && score < 70)
-  const color = score >= 70 ? 'var(--status-danger)' : caution ? '#D97706' : score >= 35 ? 'var(--status-warn)' : 'var(--status-safe)'
-  const riskLabel = score >= 70 ? 'SCAM / HIGH RISK' : caution ? 'CAUTION / UNVERIFIED FUNNEL' : score >= 35 ? 'SUSPICIOUS' : 'SAFE'
-  const riskBackground = score >= 70 ? '#FEF2F2' : caution ? '#FFF7ED' : score >= 35 ? '#FFF4DE' : '#F0F9F2'
-  const badgeBackground = score >= 70 ? '#FEE2E2' : caution ? '#FFEDD5' : score >= 35 ? '#FFE7B0' : '#DCFCE7'
+  const color = !scoreAvailable ? '#D97706' : score >= 70 ? 'var(--status-danger)' : caution ? '#D97706' : score >= 35 ? 'var(--status-warn)' : 'var(--status-safe)'
+  const riskLabel = !scoreAvailable ? 'PARTIAL CHECK' : score >= 70 ? 'SCAM / HIGH RISK' : caution ? 'CAUTION / UNVERIFIED FUNNEL' : score >= 35 ? 'SUSPICIOUS' : 'SAFE'
+  const riskBackground = !scoreAvailable ? '#FFF7ED' : score >= 70 ? '#FEF2F2' : caution ? '#FFF7ED' : score >= 35 ? '#FFF4DE' : '#F0F9F2'
+  const badgeBackground = !scoreAvailable ? '#FFEDD5' : score >= 70 ? '#FEE2E2' : caution ? '#FFEDD5' : score >= 35 ? '#FFE7B0' : '#DCFCE7'
   const circumference = 2 * Math.PI * 54
   const dash = circumference * score / 100
 
@@ -33,6 +36,46 @@ export default function ResultCard({ result, mode, sourceText, modal = false, on
     document.addEventListener('keydown', handleEscape)
     return () => document.removeEventListener('keydown', handleEscape)
   }, [modal, onClose])
+
+  if (unavailable && modal) {
+    return (
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center p-5"
+        style={{ background: 'rgba(15, 23, 42, 0.65)', backdropFilter: 'blur(4px)' }}
+      >
+        <section
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="verification-error-heading"
+          className="w-full max-w-lg rounded-[18px] bg-white p-6 shadow-2xl sm:p-8"
+        >
+          <div className="flex items-start gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-200 bg-amber-50 text-amber-700">
+              <AlertTriangle className="h-6 w-6" />
+            </span>
+            <div>
+              <h2 id="verification-error-heading" className="text-xl font-bold text-[#101D3A]">Couldn't Check</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                {result.errorMessage || 'Verification could not be completed at this time.'}
+              </p>
+            </div>
+          </div>
+          <ul className="mt-5 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+            {result.verificationChecks?.map((check) => (
+              <li key={check.name} className="text-sm">
+                <p className="font-semibold text-[#101D3A]">{check.name}: Unavailable</p>
+                {check.message && <p className="mt-1 leading-5 text-slate-600">{check.message}</p>}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+            <button type="button" onClick={onClose} className="h-11 rounded-xl border border-slate-300 px-5 text-sm font-bold text-slate-700 transition hover:bg-slate-50">Close</button>
+            <button type="button" onClick={onRetry} className="h-11 rounded-xl bg-[#0F4C4C] px-5 text-sm font-bold text-white transition hover:bg-[#0D746E]">Try Again</button>
+          </div>
+        </section>
+      </div>
+    )
+  }
 
   if (modal) {
     return (
@@ -66,13 +109,24 @@ export default function ResultCard({ result, mode, sourceText, modal = false, on
 
             <div className="grid items-center gap-4 rounded-xl border border-slate-200 p-4 sm:grid-cols-[150px_1fr]" style={{ backgroundColor: riskBackground }}>
               <div className="relative mx-auto h-32 w-32">
-                <svg viewBox="0 0 120 120" className="-rotate-90">
-                  <circle cx="60" cy="60" r="54" fill="none" stroke="#E2E8F0" strokeWidth="8" />
-                  <circle cx="60" cy="60" r="54" fill="none" stroke={color} strokeWidth="8" strokeLinecap="round" strokeDasharray={`${dash} ${circumference - dash}`} />
-                </svg>
+                {scoreAvailable ? (
+                  <svg viewBox="0 0 120 120" className="-rotate-90">
+                    <circle cx="60" cy="60" r="54" fill="none" stroke="#E2E8F0" strokeWidth="8" />
+                    <circle cx="60" cy="60" r="54" fill="none" stroke={color} strokeWidth="8" strokeLinecap="round" strokeDasharray={`${dash} ${circumference - dash}`} />
+                  </svg>
+                ) : (
+                  <div className="absolute inset-2 flex flex-col items-center justify-center rounded-full border-2 border-dashed border-amber-300">
+                    <span className="text-4xl font-black text-amber-700">—</span>
+                    <span className="text-[10px] font-bold uppercase text-slate-500">Not scored</span>
+                  </div>
+                )}
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-4xl font-black" style={{ color }}>{score}</span>
-                  <span className="text-[10px] font-bold uppercase text-slate-500">/ 100</span>
+                  {scoreAvailable && (
+                    <>
+                      <span className="text-4xl font-black" style={{ color }}>{score}</span>
+                      <span className="text-[10px] font-bold uppercase text-slate-500">{partial ? 'Completed checks' : '/ 100'}</span>
+                    </>
+                  )}
                 </div>
               </div>
               <div>
@@ -80,6 +134,33 @@ export default function ResultCard({ result, mode, sourceText, modal = false, on
                 <p className="mt-3 text-sm leading-6 text-[#1F2937]">{result.summary}</p>
               </div>
             </div>
+
+            {partial && (
+              <div role="status" className="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <h3 className="flex items-center gap-2 text-sm font-bold text-amber-900">
+                      <AlertTriangle className="h-4 w-4" /> Partial verification
+                    </h3>
+                    <p className="mt-1 text-sm leading-5 text-amber-900/80">Findings and any score reflect completed checks only. An unavailable check is not a safe result.</p>
+                  </div>
+                  <button type="button" onClick={onRetry} className="shrink-0 rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm font-bold text-amber-900 transition hover:bg-amber-100">Try Again</button>
+                </div>
+                <ul className="mt-4 space-y-3 border-t border-amber-200 pt-3">
+                  {result.verificationChecks?.map((check) => (
+                    <li key={check.name} className="flex items-start gap-2 text-sm">
+                      {check.status === 'completed'
+                        ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+                        : <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />}
+                      <div>
+                        <p className="font-semibold text-[#101D3A]">{check.name}: {check.status === 'completed' ? 'Completed' : 'Unavailable'}</p>
+                        {check.message && <p className="mt-0.5 leading-5 text-slate-600">{check.message}</p>}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {(result.whatWeFound?.length > 0 || result.patternAdvisory?.length > 0) && (
               <div className="grid gap-4 md:grid-cols-2">

@@ -1,5 +1,7 @@
 import os
 import re
+import logging
+from datetime import datetime, timezone
 from typing import Optional
 from urllib.parse import urlparse
 
@@ -9,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="VerifyFirst API", version="1.0.0")
+logger = logging.getLogger(__name__)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -51,6 +54,15 @@ JOB_SCAMS = ("registration fee", "processing fee", "security deposit", "refundab
              "whatsapp interview", "telegram interview", "upfront", "training fee")
 BRANDS = ("paypal", "bank", "microsoft", "google", "apple", "amazon", "netflix")
 
+FAILURE_MESSAGES = {
+    "network": "Unable to connect. Please check your internet connection and try again.",
+    "unavailable": "The verification service is temporarily unavailable.",
+    "timeout": "The verification request timed out. Please try again.",
+    "rate_limit": "Too many requests. Please wait before trying again.",
+    "invalid_response": "We couldn't process the verification response.",
+    "general": "Verification could not be completed at this time.",
+}
+
 
 def add_flag(flags: list[str], text: str) -> None:
     if text not in flags:
@@ -62,8 +74,30 @@ def _registered_domain(host: str) -> str:
     return ".".join(parts[-2:]) if len(parts) >= 2 else host
 
 
+def _check_result(name: str, failure_type: Optional[str] = None) -> dict:
+    if failure_type:
+        logger.warning("%s check failed (%s)", name, failure_type)
+        return {
+            "name": name,
+            "status": "unavailable",
+            "message": FAILURE_MESSAGES.get(failure_type, FAILURE_MESSAGES["general"]),
+        }
+    return {"name": name, "status": "completed"}
+
+
+def _http_failure_type(status_code: int) -> Optional[str]:
+    if 200 <= status_code < 300:
+        return None
+    if status_code == 429:
+        return "rate_limit"
+    if status_code == 408:
+        return "timeout"
+    if status_code in (401, 403) or status_code >= 500:
+        return "unavailable"
+    return "invalid_response"
+
+
 async def inspect_url_destination(value: str) -> dict:
-    """Best-effort RDAP/page inspection. Failures become explicit unknowns, not fraud claims."""
     clean = value.strip()
     parsed = urlparse(clean if "://" in clean else "https://" + clean)
     host = (parsed.hostname or "").lower().rstrip(".")
@@ -74,47 +108,73 @@ async def inspect_url_destination(value: str) -> dict:
         "pageTitle": "",
         "httpStatus": None,
         "rdapAvailable": False,
+        "checks": [],
     }
     if not host:
+        result["checks"] = [
+            _check_result("Domain registration data", "invalid_response"),
+            _check_result("Website content", "invalid_response"),
+        ]
         return result
 
-    try:
-        async with httpx.AsyncClient(timeout=8, follow_redirects=True) as client:
-            try:
-                rdap = await client.get(f"https://rdap.org/domain/{domain}")
-                if rdap.status_code == 200:
+    async with httpx.AsyncClient(timeout=8, follow_redirects=True) as client:
+        try:
+            rdap = await client.get(f"https://rdap.org/domain/{domain}")
+        except httpx.TimeoutException:
+            result["checks"].append(_check_result("Domain registration data", "timeout"))
+        except httpx.InvalidURL:
+            result["checks"].append(_check_result("Domain registration data", "invalid_response"))
+        except httpx.RequestError:
+            result["checks"].append(_check_result("Domain registration data", "network"))
+        else:
+            failure_type = _http_failure_type(rdap.status_code)
+            if failure_type:
+                result["checks"].append(_check_result("Domain registration data", failure_type))
+            else:
+                try:
                     rdap_data = rdap.json()
+                    events = rdap_data.get("events")
+                    if not isinstance(rdap_data, dict) or not isinstance(events, list):
+                        raise ValueError("Invalid RDAP response shape")
+                    if any(not isinstance(event, dict) for event in events):
+                        raise ValueError("Invalid RDAP event shape")
                     result["rdapAvailable"] = True
-                    events = rdap_data.get("events") or []
                     for event in events:
                         if event.get("eventAction") in ("registration", "registered"):
                             value_text = event.get("eventDate")
                             if value_text:
-                                from datetime import datetime, timezone
                                 registered = datetime.fromisoformat(value_text.replace("Z", "+00:00"))
                                 age = datetime.now(timezone.utc) - registered
                                 result["domainAgeDays"] = max(0, age.days)
                             break
-            except Exception:
-                pass
+                    result["checks"].append(_check_result("Domain registration data"))
+                except (ValueError, TypeError, AttributeError):
+                    result["checks"].append(_check_result("Domain registration data", "invalid_response"))
 
-            try:
-                response = await client.get(clean if "://" in clean else "https://" + clean)
-                result["httpStatus"] = response.status_code
-                if response.status_code < 400:
-                    content_type = response.headers.get("content-type", "")
-                    if "text/html" in content_type:
-                        html = response.text[:300000]
-                        title_match = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
-                        if title_match:
-                            result["pageTitle"] = re.sub(r"\s+", " ", re.sub("<[^>]+>", "", title_match.group(1))).strip()[:200]
-                        text = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", html, flags=re.I)
-                        text = re.sub(r"<[^>]+>", " ", text)
-                        result["pageText"] = re.sub(r"\s+", " ", text).strip()[:12000]
-            except Exception:
-                pass
-    except Exception:
-        pass
+        try:
+            response = await client.get(clean if "://" in clean else "https://" + clean)
+            result["httpStatus"] = response.status_code
+        except httpx.TimeoutException:
+            result["checks"].append(_check_result("Website content", "timeout"))
+        except httpx.InvalidURL:
+            result["checks"].append(_check_result("Website content", "invalid_response"))
+        except httpx.RequestError:
+            result["checks"].append(_check_result("Website content", "network"))
+        else:
+            failure_type = _http_failure_type(response.status_code)
+            if failure_type:
+                result["checks"].append(_check_result("Website content", failure_type))
+            else:
+                content_type = response.headers.get("content-type", "")
+                if "text/html" in content_type:
+                    html = response.text[:300000]
+                    title_match = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
+                    if title_match:
+                        result["pageTitle"] = re.sub(r"\s+", " ", re.sub("<[^>]+>", "", title_match.group(1))).strip()[:200]
+                    text = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", html, flags=re.I)
+                    text = re.sub(r"<[^>]+>", " ", text)
+                    result["pageText"] = re.sub(r"\s+", " ", text).strip()[:12000]
+                result["checks"].append(_check_result("Website content"))
     return result
 
 
@@ -352,10 +412,11 @@ def summary(mode: str, score: int) -> str:
     return "No strong scam indicators were found, but heuristics are not definitive; remain cautious."
 
 
-async def ai_enrichment(mode: str, payload: dict) -> Optional[str]:
+async def ai_enrichment(mode: str, payload: dict) -> tuple[Optional[str], dict]:
     api_key = os.getenv("OPENAI_API_KEY")
     if not api_key:
-        return None
+        logger.warning("AI scam analysis is unavailable (API key is not configured)")
+        return None, _check_result("AI scam analysis", "unavailable")
     prompt = (
         "Analyze this content for fraud/phishing/scam indicators. "
         "Do not claim that a page asks for money unless an explicit payment request is present. "
@@ -366,15 +427,32 @@ async def ai_enrichment(mode: str, payload: dict) -> Optional[str]:
     )
     try:
         async with httpx.AsyncClient(timeout=12) as client:
-            r = await client.post(
+            response = await client.post(
                 "https://api.openai.com/v1/chat/completions",
                 headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
                 json={"model": "gpt-4o-mini", "messages": [{"role": "user", "content": prompt}], "temperature": 0},
             )
-            r.raise_for_status()
-            return r.json()["choices"][0]["message"]["content"]
-    except Exception:
-        return None
+    except httpx.TimeoutException:
+        return None, _check_result("AI scam analysis", "timeout")
+    except httpx.RequestError:
+        return None, _check_result("AI scam analysis", "network")
+
+    failure_type = _http_failure_type(response.status_code)
+    if failure_type:
+        return None, _check_result("AI scam analysis", failure_type)
+
+    try:
+        response_data = response.json()
+        choices = response_data.get("choices")
+        if not isinstance(response_data, dict) or not isinstance(choices, list) or not choices:
+            raise ValueError("Invalid AI response shape")
+        message = choices[0].get("message") if isinstance(choices[0], dict) else None
+        content = message.get("content") if isinstance(message, dict) else None
+        if not isinstance(content, str) or not content.strip():
+            raise ValueError("Invalid AI response content")
+    except (ValueError, TypeError, AttributeError):
+        return None, _check_result("AI scam analysis", "invalid_response")
+    return content, _check_result("AI scam analysis")
 
 
 @app.get("/api/health")
@@ -399,18 +477,37 @@ async def analyze(req: AnalyzeRequest):
         structured = {"whatWeFound": [], "patternAdvisory": [], "analysisTier": None}
         ai_payload = {"sender": req.sender, "subject": req.subject, "body": body}
 
-    ai = await ai_enrichment(req.mode, ai_payload)
+    ai, ai_check = await ai_enrichment(req.mode, ai_payload)
+    checks = [{"name": "Scam pattern analysis", "status": "completed"}]
+    if req.mode == "url":
+        checks.extend(destination["checks"])
+    checks.append(ai_check)
+    verification_status = "complete" if all(check["status"] == "completed" for check in checks) else "partial"
+    result_score = score if verification_status == "complete" or score >= 35 else None
+    if verification_status == "partial" and score < 35:
+        result_verdict = "PARTIAL CHECK"
+        result_summary = (
+            "Some verification checks could not be completed. No strong warnings were detected by the checks that completed, "
+            "but this is not a safe or genuine result. Please retry before trusting it."
+        )
+    else:
+        result_verdict = verdict(score)
+        result_summary = summary(req.mode, score)
+        if verification_status == "partial":
+            result_summary += " Some checks could not be completed; findings reflect completed checks only."
     return {
         "mode": req.mode,
-        "riskScore": score,
-        "verdict": verdict(score),
-        "summary": summary(req.mode, score),
+        "riskScore": result_score,
+        "verdict": result_verdict,
+        "summary": result_summary,
         "redFlags": flags,
         "recommendations": recommendations,
         "aiAssessment": ai,
         "analysisTier": structured.get("analysisTier"),
         "whatWeFound": structured.get("whatWeFound", []),
         "patternAdvisory": structured.get("patternAdvisory", []),
+        "verificationStatus": verification_status,
+        "verificationChecks": checks,
     }
 
 
