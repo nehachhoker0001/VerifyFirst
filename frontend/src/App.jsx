@@ -224,24 +224,27 @@ const verificationErrorMessages = {
   general: 'Verification could not be completed at this time.',
 }
 
-function createVerificationError(kind) {
+function createVerificationError(kind, status) {
   const error = new Error(kind)
   error.verificationFailure = kind
+  error.status = status
   return error
 }
 
-function isAnalysisResponse(data) {
+function isAnalysisResponse(data, expectedMode) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return false
   if (!Number.isFinite(data.riskScore) && !(data.riskScore === null && data.verificationStatus === 'partial')) return false
   if (typeof data.riskScore === 'number' && (data.riskScore < 0 || data.riskScore > 100)) return false
-  if (typeof data.verdict !== 'string' || typeof data.summary !== 'string') return false
+  if (data.mode !== expectedMode || typeof data.verdict !== 'string' || typeof data.summary !== 'string') return false
   if (!['complete', 'partial'].includes(data.verificationStatus)) return false
+  if (data.verificationStatus === 'partial' && typeof data.riskScore === 'number' && data.riskScore < 35) return false
   if (!Array.isArray(data.verificationChecks) || data.verificationChecks.length === 0) return false
   if (!data.verificationChecks.every((check) => (
     check
     && typeof check.name === 'string'
+    && check.name.trim().length > 0
     && ['completed', 'unavailable'].includes(check.status)
-    && (check.status === 'completed' || typeof check.message === 'string')
+    && (check.status === 'completed' || (typeof check.message === 'string' && check.message.length > 0))
   ))) return false
   const hasUnavailableCheck = data.verificationChecks.some((check) => check.status === 'unavailable')
   if ((data.verificationStatus === 'partial') !== hasUnavailableCheck) return false
@@ -249,7 +252,8 @@ function isAnalysisResponse(data) {
   if (!Array.isArray(data.recommendations) || !data.recommendations.every((item) => typeof item === 'string')) return false
   if (!Array.isArray(data.whatWeFound) || !data.whatWeFound.every((item) => typeof item === 'string')) return false
   if (!Array.isArray(data.patternAdvisory) || !data.patternAdvisory.every((item) => typeof item === 'string')) return false
-  return data.aiAssessment === null || typeof data.aiAssessment === 'string'
+  if (!(data.aiAssessment === null || typeof data.aiAssessment === 'string')) return false
+  return data.analysisTier === null || typeof data.analysisTier === 'string'
 }
 
 function verificationFailureKind(error) {
@@ -517,12 +521,12 @@ export default function App() {
         signal: controller.signal,
       })
       if (!response.ok) {
-        if (response.status === 429) throw createVerificationError('rate_limit')
-        if (response.status === 408) throw createVerificationError('timeout')
-        if (response.status === 401 || response.status === 403 || response.status >= 500) {
-          throw createVerificationError('unavailable')
+        if (response.status === 429) throw createVerificationError('rate_limit', response.status)
+        if (response.status === 408) throw createVerificationError('timeout', response.status)
+        if (response.status === 401 || response.status === 403 || response.status === 404 || response.status >= 500) {
+          throw createVerificationError('unavailable', response.status)
         }
-        throw createVerificationError('general')
+        throw createVerificationError('general', response.status)
       }
       try {
         data = await response.json()
@@ -530,11 +534,11 @@ export default function App() {
         if (error instanceof SyntaxError) throw createVerificationError('invalid_response')
         throw error
       }
-      if (!isAnalysisResponse(data)) throw createVerificationError('invalid_response')
+      if (!isAnalysisResponse(data, mode)) throw createVerificationError('invalid_response')
     } catch (failure) {
       const kind = verificationFailureKind(failure)
       const message = verificationErrorMessages[kind] || verificationErrorMessages.general
-      console.error('Verification request failed', { kind })
+      console.error('Verification request failed', { kind, status: failure?.status })
       setError(message)
       setResult({
         verificationStatus: 'unavailable',

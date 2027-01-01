@@ -1,6 +1,6 @@
+import logging
 import os
 import re
-import logging
 from datetime import datetime, timezone
 from typing import Optional
 from urllib.parse import urlparse
@@ -74,9 +74,16 @@ def _registered_domain(host: str) -> str:
     return ".".join(parts[-2:]) if len(parts) >= 2 else host
 
 
-def _check_result(name: str, failure_type: Optional[str] = None) -> dict:
+def _check_result(
+    name: str,
+    failure_type: Optional[str] = None,
+    status_code: Optional[int] = None,
+) -> dict:
     if failure_type:
-        logger.warning("%s check failed (%s)", name, failure_type)
+        if status_code is None:
+            logger.warning("%s check failed (%s)", name, failure_type)
+        else:
+            logger.warning("%s check failed (%s, HTTP %s)", name, failure_type, status_code)
         return {
             "name": name,
             "status": "unavailable",
@@ -99,8 +106,11 @@ def _http_failure_type(status_code: int) -> Optional[str]:
 
 async def inspect_url_destination(value: str) -> dict:
     clean = value.strip()
-    parsed = urlparse(clean if "://" in clean else "https://" + clean)
-    host = (parsed.hostname or "").lower().rstrip(".")
+    try:
+        parsed = urlparse(clean if "://" in clean else "https://" + clean)
+        host = (parsed.hostname or "").lower().rstrip(".")
+    except ValueError:
+        host = ""
     domain = _registered_domain(host)
     result = {
         "domainAgeDays": None,
@@ -129,24 +139,32 @@ async def inspect_url_destination(value: str) -> dict:
         else:
             failure_type = _http_failure_type(rdap.status_code)
             if failure_type:
-                result["checks"].append(_check_result("Domain registration data", failure_type))
+                result["checks"].append(_check_result("Domain registration data", failure_type, rdap.status_code))
             else:
                 try:
                     rdap_data = rdap.json()
-                    events = rdap_data.get("events")
-                    if not isinstance(rdap_data, dict) or not isinstance(events, list):
+                    if not isinstance(rdap_data, dict):
                         raise ValueError("Invalid RDAP response shape")
+                    events = rdap_data.get("events", [])
+                    if not isinstance(events, list):
+                        raise ValueError("Invalid RDAP events")
                     if any(not isinstance(event, dict) for event in events):
                         raise ValueError("Invalid RDAP event shape")
-                    result["rdapAvailable"] = True
+                    domain_age = None
                     for event in events:
                         if event.get("eventAction") in ("registration", "registered"):
                             value_text = event.get("eventDate")
                             if value_text:
+                                if not isinstance(value_text, str):
+                                    raise ValueError("Invalid RDAP event date")
                                 registered = datetime.fromisoformat(value_text.replace("Z", "+00:00"))
                                 age = datetime.now(timezone.utc) - registered
-                                result["domainAgeDays"] = max(0, age.days)
+                                domain_age = max(0, age.days)
                             break
+                    if domain_age is None:
+                        raise ValueError("RDAP registration date is unavailable")
+                    result["domainAgeDays"] = domain_age
+                    result["rdapAvailable"] = True
                     result["checks"].append(_check_result("Domain registration data"))
                 except (ValueError, TypeError, AttributeError):
                     result["checks"].append(_check_result("Domain registration data", "invalid_response"))
@@ -163,10 +181,12 @@ async def inspect_url_destination(value: str) -> dict:
         else:
             failure_type = _http_failure_type(response.status_code)
             if failure_type:
-                result["checks"].append(_check_result("Website content", failure_type))
+                result["checks"].append(_check_result("Website content", failure_type, response.status_code))
             else:
-                content_type = response.headers.get("content-type", "")
-                if "text/html" in content_type:
+                try:
+                    content_type = response.headers.get("content-type", "")
+                    if "text/html" not in content_type:
+                        raise ValueError("Website response is not readable HTML")
                     html = response.text[:300000]
                     title_match = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
                     if title_match:
@@ -174,7 +194,11 @@ async def inspect_url_destination(value: str) -> dict:
                     text = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", html, flags=re.I)
                     text = re.sub(r"<[^>]+>", " ", text)
                     result["pageText"] = re.sub(r"\s+", " ", text).strip()[:12000]
-                result["checks"].append(_check_result("Website content"))
+                    if not result["pageText"]:
+                        raise ValueError("Website response contains no readable text")
+                    result["checks"].append(_check_result("Website content"))
+                except (UnicodeError, ValueError, TypeError, AttributeError):
+                    result["checks"].append(_check_result("Website content", "invalid_response"))
     return result
 
 
@@ -233,12 +257,22 @@ def analyze_url(value: str, mode: str = "url", destination: Optional[dict] = Non
         score += 8
 
     destination = destination or {}
-    domain_age = destination.get("domainAgeDays")
+    destination_checks = {
+        check.get("name"): check.get("status")
+        for check in destination.get("checks", [])
+        if isinstance(check, dict)
+    }
+    domain_age = (
+        destination.get("domainAgeDays")
+        if destination_checks.get("Domain registration data") == "completed"
+        else None
+    )
     if isinstance(domain_age, int) and domain_age < 90:
         add_flag(flags, f"Domain appears newly registered ({domain_age} days old)")
         score += 22
 
-    page_text = (destination.get("pageText") or "").lower()
+    page_content_checked = destination_checks.get("Website content") == "completed"
+    page_text = (destination.get("pageText") or "").lower() if page_content_checked else ""
     if page_text:
         if not re.search(r"@[a-z0-9.-]+\.[a-z]{2,}", page_text):
             add_flag(flags, "Landing page text does not provide a verifiable corporate email domain")
@@ -258,7 +292,7 @@ def analyze_url(value: str, mode: str = "url", destination: Optional[dict] = Non
         generic_form = generic_form or any(marker in low for marker in SHORTENERS)
     if mode == "job" or generic_form:
         score += 8 if generic_form and mode != "job" else 0
-        if generic_form and not re.search(r"(registration fee|processing fee|training fee|deposit|pay)", page_text):
+        if generic_form and page_content_checked and not re.search(r"(registration fee|processing fee|training fee|deposit|pay)", page_text):
             score = max(score, 55)
             score = min(score, 70)
             structured["analysisTier"] = "CAUTION / UNVERIFIED FUNNEL"
@@ -413,7 +447,7 @@ def summary(mode: str, score: int) -> str:
 
 
 async def ai_enrichment(mode: str, payload: dict) -> tuple[Optional[str], dict]:
-    api_key = os.getenv("OPENAI_API_KEY")
+    api_key = (os.getenv("OPENAI_API_KEY") or "").strip()
     if not api_key:
         logger.warning("AI scam analysis is unavailable (API key is not configured)")
         return None, _check_result("AI scam analysis", "unavailable")
@@ -439,12 +473,14 @@ async def ai_enrichment(mode: str, payload: dict) -> tuple[Optional[str], dict]:
 
     failure_type = _http_failure_type(response.status_code)
     if failure_type:
-        return None, _check_result("AI scam analysis", failure_type)
+        return None, _check_result("AI scam analysis", failure_type, response.status_code)
 
     try:
         response_data = response.json()
+        if not isinstance(response_data, dict):
+            raise ValueError("Invalid AI response shape")
         choices = response_data.get("choices")
-        if not isinstance(response_data, dict) or not isinstance(choices, list) or not choices:
+        if not isinstance(choices, list) or not choices:
             raise ValueError("Invalid AI response shape")
         message = choices[0].get("message") if isinstance(choices[0], dict) else None
         content = message.get("content") if isinstance(message, dict) else None
@@ -484,6 +520,8 @@ async def analyze(req: AnalyzeRequest):
     checks.append(ai_check)
     verification_status = "complete" if all(check["status"] == "completed" for check in checks) else "partial"
     result_score = score if verification_status == "complete" or score >= 35 else None
+    if verification_status == "partial" and flags == ["No strong heuristic red flags detected"]:
+        flags = ["No strong heuristic red flags detected by completed checks"]
     if verification_status == "partial" and score < 35:
         result_verdict = "PARTIAL CHECK"
         result_summary = (

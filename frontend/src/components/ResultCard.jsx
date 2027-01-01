@@ -16,9 +16,9 @@ function HighlightedMessage({ text }) {
 
 export default function ResultCard({ result, mode, sourceText, modal = false, onClose, onRetry }) {
   if (!result) return null
-  const scoreAvailable = Number.isFinite(result.riskScore)
-  const score = scoreAvailable ? result.riskScore : 0
   const partial = result.verificationStatus === 'partial'
+  const scoreAvailable = Number.isFinite(result.riskScore) && !(partial && result.riskScore < 35)
+  const score = scoreAvailable ? result.riskScore : 0
   const unavailable = result.verificationStatus === 'unavailable'
   const caution = result.analysisTier === 'CAUTION / UNVERIFIED FUNNEL' || (score >= 55 && score < 70)
   const color = !scoreAvailable ? '#D97706' : score >= 70 ? 'var(--status-danger)' : caution ? '#D97706' : score >= 35 ? 'var(--status-warn)' : 'var(--status-safe)'
@@ -124,7 +124,7 @@ export default function ResultCard({ result, mode, sourceText, modal = false, on
                   {scoreAvailable && (
                     <>
                       <span className="text-4xl font-black" style={{ color }}>{score}</span>
-                      <span className="text-[10px] font-bold uppercase text-slate-500">{partial ? 'Completed checks' : '/ 100'}</span>
+                      <span className="text-[10px] font-bold uppercase text-slate-500">{partial ? 'Partial / 100' : '/ 100'}</span>
                     </>
                   )}
                 </div>
