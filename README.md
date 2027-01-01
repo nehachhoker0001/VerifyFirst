@@ -28,6 +28,8 @@ VerifyFirst/
 │   └── requirements.txt
 ├── frontend/
 │   ├── index.html
+│   ├── api/
+│   │   └── analyze.js
 │   ├── package.json
 │   ├── vite.config.js
 │   └── src/
@@ -72,9 +74,9 @@ npm run dev
 
 Open `http://localhost:5173`.
 
-The Vite development server proxies `/api` requests to `http://127.0.0.1:8000`.
+The Vite development server proxies `/api` requests to `http://127.0.0.1:8000`. The Vercel project root should be set to `frontend`; Vercel then maps `frontend/api/analyze.js` to `/api/analyze`.
 
-In deployed environments where the API is unavailable (including Vercel deployments without the FastAPI backend), the frontend automatically runs a browser-side fallback analyzer for `/api/analyze`. It applies the same heuristic risk score and red-flag rules as the backend, preserves OTP warnings and recommendations, updates the local threat log, and displays the SMS alert pop-up. SMS delivery still requires the backend and configured Twilio credentials.
+The Vercel function performs the same local scam-pattern analysis and, for URLs, independently checks RDAP registration data and website content. External failures are reported as unavailable checks, not as safe results. Set `OPENAI_API_KEY` in Vercel project environment variables to enable optional AI enrichment.
 
 ## Optional integrations
 
@@ -82,7 +84,7 @@ The application runs with local heuristic analysis when no optional credentials 
 
 ### OpenAI enrichment
 
-Set `OPENAI_API_KEY` to enable the enrichment placeholder in `backend/main.py`:
+Set `OPENAI_API_KEY` to enable optional AI enrichment in the local backend and Vercel function:
 
 ```bash
 export OPENAI_API_KEY="your_key_here"
