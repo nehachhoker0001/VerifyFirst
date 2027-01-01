@@ -108,7 +108,7 @@ const threats = [
   },
   {
     name: 'Fake Investment Opportunities',
-    tabLabel: 'Fake Investment',
+    tabLabel: 'Fake Investments',
     category: 'Messaging & Investment',
     risk: 'Critical',
     icon: TrendingUp,
@@ -418,55 +418,83 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
             <p className="text-sm text-slate-600">Select a scam type to inspect its bait, hooks, and instant warning signals.</p>
           </div>
 
-          <div className="scrollbar mb-6 flex snap-x gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Scam categories">
-            {threats.map((threat, index) => {
-              const Icon = threat.icon
-              const active = selectedIndex === index
-              return (
-                <button
-                  key={threat.name}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSelectedIndex(index)}
-                  className={`flex min-w-[178px] snap-start items-center gap-2.5 rounded-full px-3 py-2.5 text-left text-xs font-bold transition ${
-                    active
-                      ? 'border border-[#0d746e] bg-white text-[#0f4c4c] shadow-md'
-                      : 'border border-[#0d746e]/15 bg-white/70 text-slate-600 hover:bg-white'
-                  }`}
-                >
-                  <Icon className="h-4 w-4 shrink-0 text-[#0d746e]" />
-                  <span className="flex-1">{threat.tabLabel}</span>
-                  <span className={`h-2 w-2 shrink-0 rounded-full ${threat.risk === 'Critical' ? 'bg-rose-500' : 'bg-amber-500'}`} />
-                </button>
-              )
-            })}
-          </div>
+          <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-7">
+            <nav
+              className="scrollbar -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 lg:sticky lg:top-6 lg:mx-0 lg:flex-col lg:gap-2 lg:overflow-visible lg:pb-0"
+              role="tablist"
+              aria-label="Scam categories"
+            >
+              {threats.map((threat, index) => {
+                const Icon = threat.icon
+                const active = selectedIndex === index
+                return (
+                  <button
+                    key={threat.name}
+                    id={`scam-tab-${index}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-controls="scam-details"
+                    onClick={() => setSelectedIndex(index)}
+                    className={`flex min-w-[175px] snap-start items-center gap-3 rounded-xl border border-l-2 px-3.5 py-3 text-left transition duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d746e] lg:min-w-0 ${
+                      active
+                        ? 'border-[#0d746e]/20 border-l-[#0d746e] bg-[#0d746e]/10 text-[#0f4c4c] shadow-sm'
+                        : 'border-transparent border-l-transparent text-slate-600 hover:border-[#0d746e]/15 hover:bg-white/70 hover:text-[#0f4c4c]'
+                    }`}
+                  >
+                    <Icon className={`h-5 w-5 shrink-0 ${active ? 'text-[#0d746e]' : 'text-slate-500'}`} />
+                    <span className="min-w-0 flex-1 text-sm font-semibold">{threat.tabLabel}</span>
+                    <span className={`h-2 w-2 shrink-0 rounded-full ${threat.risk === 'Critical' ? 'bg-rose-500' : 'bg-amber-500'}`} />
+                  </button>
+                )
+              })}
+            </nav>
 
-          <div className="grid items-start gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <article className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xl shadow-[#0f4c4c]/10">
-                <div className="border-b border-slate-200/90 bg-slate-50/90 px-4 py-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <div>
-                      <p className="text-xs font-bold text-slate-800">{selected.sender}</p>
-                      <p className="mt-0.5 text-[10px] text-slate-500">Today • 10:24 AM</p>
-                    </div>
-                    <button
-                      type="button"
-                      aria-pressed={highlightTraps}
-                      onClick={() => setHighlightTraps((value) => !value)}
-                      className="flex items-center gap-2 text-[11px] font-bold text-slate-600"
-                    >
-                      Highlight Traps
-                      <span className={`relative h-5 w-9 rounded-full transition ${highlightTraps ? 'bg-[#0d746e]' : 'bg-slate-300'}`}>
-                        <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition ${highlightTraps ? 'left-[18px]' : 'left-0.5'}`} />
-                      </span>
-                    </button>
-                  </div>
+            <article
+              id="scam-details"
+              role="tabpanel"
+              aria-labelledby={`scam-tab-${selectedIndex}`}
+              className="min-w-0 rounded-2xl border border-[#0d746e]/15 bg-white/85 p-4 shadow-sm sm:p-6 lg:p-7"
+            >
+              <header className="border-b border-[#0d746e]/15 pb-5">
+                <p className="text-xs font-bold uppercase tracking-[.15em] text-[#0d746e]">{selected.category}</p>
+                <div className="mt-2 flex flex-wrap items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#0d746e]/15 bg-[#0d746e]/10 text-[#0d746e]">
+                    <SelectedIcon className="h-5 w-5" />
+                  </span>
+                  <h3 className="min-w-0 flex-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{selected.name}</h3>
+                  <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold ${
+                    selected.risk === 'Critical'
+                      ? 'border-rose-200 bg-rose-50 text-rose-700'
+                      : 'border-amber-200 bg-amber-50 text-amber-800'
+                  }`}>
+                    <span className={`h-1.5 w-1.5 rounded-full ${selected.risk === 'Critical' ? 'bg-rose-500' : 'bg-amber-500'}`} />
+                    {selected.risk} risk
+                  </span>
                 </div>
-                <div className="bg-[#f7fbfa] p-4">
-                  <div className="max-w-[88%] rounded-2xl rounded-tl-md border border-slate-200/90 bg-white px-4 py-3 text-sm leading-6 text-slate-700 shadow-sm">
+                <p className="mt-4 text-base leading-7 text-slate-600">{selected.summary}</p>
+              </header>
+
+              <section className="mt-5 overflow-hidden rounded-xl border border-[#0d746e]/15" aria-labelledby="sample-message-heading">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0d746e]/10 bg-slate-50/90 px-4 py-3">
+                  <div>
+                    <h4 id="sample-message-heading" className="text-sm font-bold text-slate-900">Sample scam message</h4>
+                    <p className="mt-1 text-xs text-slate-600">{selected.sender} <span className="text-slate-400">• Today, 10:24 AM</span></p>
+                  </div>
+                  <button
+                    type="button"
+                    aria-pressed={highlightTraps}
+                    onClick={() => setHighlightTraps((value) => !value)}
+                    className="flex items-center gap-2 rounded-md text-xs font-semibold text-slate-600 transition hover:text-[#0d746e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d746e]"
+                  >
+                    Highlight Traps
+                    <span className={`relative h-5 w-9 rounded-full transition-colors ${highlightTraps ? 'bg-[#0d746e]' : 'bg-slate-300'}`}>
+                      <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform ${highlightTraps ? 'translate-x-[18px]' : 'translate-x-0.5'}`} />
+                    </span>
+                  </button>
+                </div>
+                <div className="bg-[#f2f8f7] p-4 sm:p-5">
+                  <div className="max-w-3xl rounded-xl border border-[#0d746e]/10 bg-white px-4 py-3 text-sm leading-6 text-slate-700 shadow-sm">
                     <HighlightedBait
                       text={selected.bait}
                       highlights={selected.highlights}
@@ -475,55 +503,53 @@ export default function ThreatIntelPage({ onHome, onNavigate, onTestSample }) {
                       onTrigger={setActiveTrigger}
                     />
                   </div>
+                  <div className="mt-4 border-t border-[#0d746e]/15 pt-3">
+                    <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#0d746e]">Why This Is A Trap</p>
+                    <p className="mt-1.5 text-sm leading-5 text-slate-700">
+                      {activeTrigger ? selected.trapExplanations[activeTrigger] : 'Turn on trap highlights, then select a highlighted phrase.'}
+                    </p>
+                  </div>
                 </div>
-                <div className="min-h-[82px] border-t border-slate-200/90 bg-white px-4 py-3">
-                  <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#0d746e]">Why This Is A Trap</p>
-                  <p className="mt-1.5 text-sm leading-5 text-slate-700">
-                    {activeTrigger ? selected.trapExplanations[activeTrigger] : 'Turn on trap highlights, then select a highlighted phrase.'}
-                  </p>
-                </div>
-              </article>
-            </div>
+              </section>
 
-            <article className="lg:col-span-6">
-              <p className="text-xs font-bold uppercase tracking-[.15em] text-[#0d746e]">{selected.category}</p>
-              <div className="mt-2 flex flex-wrap items-center gap-3">
-                <h3 className="text-3xl font-bold tracking-tight text-slate-900">{selected.name}</h3>
-                <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold ${
-                  selected.risk === 'Critical'
-                    ? 'border-rose-200 bg-rose-50 text-rose-700'
-                    : 'border-amber-200 bg-amber-50 text-amber-800'
-                }`}>
-                  <span className={`h-1.5 w-1.5 rounded-full ${selected.risk === 'Critical' ? 'bg-rose-500' : 'bg-amber-500'}`} />
-                  {selected.risk}
-                </span>
-              </div>
-              <p className="mt-3 text-base leading-7 text-slate-600">{selected.summary}</p>
-
-              <div className="mt-7 grid gap-6 sm:grid-cols-2">
-                <div className="border-t border-[#0d746e]/15 pt-4">
-                  <h4 className="text-sm font-bold text-slate-900">The Psychological Hook</h4>
-                  <ul className="mt-3 space-y-2.5">
-                    {selected.hooks.slice(0, 3).map((item) => (
-                      <li key={item} className="flex gap-2 text-sm leading-5 text-slate-600">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0d746e]" />{item}
-                      </li>
-                    ))}
-                  </ul>
+              <section className="mt-6 border-b border-[#0d746e]/15 pb-6" aria-labelledby="warning-signs-heading">
+                <h4 id="warning-signs-heading" className="text-base font-bold text-slate-900">Psychological hooks &amp; warning signs</h4>
+                <div className="mt-4 grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <h5 className="text-xs font-bold uppercase tracking-[.12em] text-slate-500">Psychological hooks</h5>
+                    <ul className="mt-3 space-y-2.5">
+                      {selected.hooks.map((item) => (
+                        <li key={item} className="flex gap-2 text-sm leading-5 text-slate-600">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0d746e]" />{item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h5 className="text-xs font-bold uppercase tracking-[.12em] text-slate-500">Instant warning signals</h5>
+                    <ul className="mt-3 space-y-2.5">
+                      {selected.flags.map((item) => (
+                        <li key={item} className="flex gap-2 text-sm leading-5 text-slate-600">
+                          <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#0d746e]" />{item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-                <div className="border-t border-[#0d746e]/15 pt-4">
-                  <h4 className="text-sm font-bold text-slate-900">Safe Verification Step</h4>
-                  <ul className="mt-3 space-y-2.5">
-                    {selected.safeSteps.map((item) => (
-                      <li key={item} className="flex gap-2 text-sm leading-5 text-slate-600">
-                        <Shield className="mt-0.5 h-4 w-4 shrink-0 text-[#0d746e]" />{item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+              </section>
 
-              <button type="button" onClick={() => onTestSample?.(selected.sampleId)} className="mt-8 w-full rounded-xl bg-gradient-to-r from-[#0f4c4c] to-[#0d746e] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#0f4c4c]/20 transition hover:from-[#0b3b3b] hover:to-[#0a5e59]">
+              <section className="mt-5" aria-labelledby="verification-heading">
+                <h4 id="verification-heading" className="text-base font-bold text-slate-900">How to verify and stay safe</h4>
+                <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                  {selected.safeSteps.map((item) => (
+                    <li key={item} className="flex gap-2 text-sm leading-5 text-slate-600">
+                      <Shield className="mt-0.5 h-4 w-4 shrink-0 text-[#0d746e]" />{item}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <button type="button" onClick={() => onTestSample?.(selected.sampleId)} className="mt-6 w-full rounded-xl bg-gradient-to-r from-[#0f4c4c] to-[#0d746e] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#0f4c4c]/20 transition hover:from-[#0b3b3b] hover:to-[#0a5e59] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d746e] focus-visible:ring-offset-2">
                 Test Sample in Analyzer <ArrowRight className="ml-1 inline h-4 w-4" />
               </button>
             </article>
