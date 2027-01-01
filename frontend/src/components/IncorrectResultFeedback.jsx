@@ -9,7 +9,7 @@ const issueCategories = [
   'Other.',
 ]
 
-export default function IncorrectResultFeedback({ analysisType, analysisReferenceId, result }) {
+export default function IncorrectResultFeedback({ analysisType, analysisReferenceId, result, reportedContent }) {
   const [open, setOpen] = useState(false)
   const [issueCategory, setIssueCategory] = useState('')
   const [details, setDetails] = useState('')
@@ -41,6 +41,7 @@ export default function IncorrectResultFeedback({ analysisType, analysisReferenc
           },
           issueCategory,
           details: details.trim() || null,
+          reportedContent: reportedContent || null,
         }),
       })
       let responseData = null
@@ -54,12 +55,27 @@ export default function IncorrectResultFeedback({ analysisType, analysisReferenc
         setError('Feedback for this analysis has already been submitted.')
         return
       }
-      if (!response.ok || responseData?.status !== 'received') {
-        throw new Error('Feedback submission failed')
+      if (!response.ok) {
+        setError(
+          response.status === 422
+            ? 'Some report fields are invalid or too long. Please review them and try again.'
+            : typeof responseData?.detail === 'string'
+              ? responseData.detail
+              : 'We couldn’t submit your feedback. Please try again.',
+        )
+        return
+      }
+      if (responseData?.status !== 'received') {
+        setError('We couldn’t confirm that your feedback was saved. Please try again.')
+        return
       }
       setSubmitted(true)
-    } catch {
-      setError('We couldn’t submit your feedback. Please try again.')
+    } catch (submissionError) {
+      setError(
+        submissionError?.name === 'AbortError'
+          ? 'Feedback submission timed out. Please try again.'
+          : 'We couldn’t submit your feedback. Please check your connection and try again.',
+      )
     } finally {
       window.clearTimeout(timeoutId)
       setSubmitting(false)
@@ -107,6 +123,7 @@ export default function IncorrectResultFeedback({ analysisType, analysisReferenc
               <div>
                 <h2 id="incorrect-result-heading" className="text-lg font-bold text-[#101D3A]">Report Incorrect Result</h2>
                 <p className="mt-1 text-sm leading-5 text-slate-600">Your report will be reviewed and won’t change this analysis result.</p>
+                <p className="mt-2 text-xs leading-5 text-slate-500">The analyzed URL or message is attached for authorized review. Do not submit content containing passwords, one-time codes, or other secrets.</p>
               </div>
               <button
                 type="button"
@@ -162,7 +179,7 @@ export default function IncorrectResultFeedback({ analysisType, analysisReferenc
                   placeholder="Describe the issue without including the original link or message."
                   className="mt-2 w-full resize-y rounded-lg border border-slate-300 px-3 py-2.5 text-sm leading-5 text-[#1F2937] placeholder:text-slate-400 focus:border-[#0D746E] focus:outline-none focus:ring-2 focus:ring-[#0D746E]/20"
                 />
-                <p className="mt-1 text-xs leading-5 text-slate-500">Please don’t include URLs, message contents, passwords, OTPs, or personal information.</p>
+                <p className="mt-1 text-xs leading-5 text-slate-500">Avoid adding passwords, one-time codes, or unrelated personal information.</p>
 
                 {error && <p role="alert" className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm leading-5 text-red-800">{error}</p>}
 

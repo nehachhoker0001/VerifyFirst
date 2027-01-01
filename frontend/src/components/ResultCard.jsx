@@ -218,6 +218,7 @@ export default function ResultCard({ result, mode, sourceText, modal = false, on
                 analysisType={mode}
                 analysisReferenceId={result.analysisReferenceId}
                 result={result}
+                reportedContent={sourceText}
               />
             )}
           </div>

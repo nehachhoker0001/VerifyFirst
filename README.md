@@ -74,9 +74,11 @@ npm run dev
 
 Open `http://localhost:5173`.
 
-The Vite development server proxies `/api` requests to `http://127.0.0.1:8000`. The Vercel project root should be set to `frontend`; Vercel then maps `frontend/api/analyze.js` to `/api/analyze`.
+The Vite development server proxies `/api` requests to `http://127.0.0.1:8000`. The Vercel project root should be set to `frontend`; Vercel maps `frontend/api/analyze.js` to `/api/analyze` and `frontend/api/feedback.js` to `/api/feedback`.
 
 The Vercel function performs the same local scam-pattern analysis and, for URLs, independently checks RDAP registration data and website content. External failures are reported as unavailable checks, not as safe results. Set `OPENAI_API_KEY` in Vercel project environment variables to enable optional AI enrichment.
+
+The feedback function forwards requests to the separately hosted FastAPI backend. Set `VERIFYFIRST_BACKEND_URL` in Vercel to that backend's HTTPS origin. The backend must use persistent storage; Vercel's function filesystem is not suitable for the SQLite database. Configure `VERIFYFIRST_FEEDBACK_DB` on the backend to point to a durable mounted path. Set `VERIFYFIRST_ADMIN_TOKEN` on the backend to protect feedback review endpoints.
 
 ## Optional integrations
 
@@ -150,7 +152,9 @@ POST /api/feedback
 Content-Type: application/json
 ```
 
-The result screen submits a feedback category, optional explanation, analysis reference, and a limited result snapshot. It does not send the original URL or message. Feedback is stored in SQLite at `backend/verifyfirst_feedback.sqlite3` by default; set `VERIFYFIRST_FEEDBACK_DB` to use another database file location. Only one report is accepted for each analysis reference.
+The result screen submits the analysis type and source content, selected issue category, optional explanation, analysis reference, and a limited result snapshot. Do not include passwords, one-time codes, or other secrets in analyzed content or report details. Feedback is stored in SQLite at `backend/verifyfirst_feedback.sqlite3` by default; set `VERIFYFIRST_FEEDBACK_DB` to a durable database file location. Existing databases are migrated in place to add the reported content and review status fields; existing reports are retained and default to `Pending`. Only one report is accepted for each analysis reference.
+
+Open `/?admin=feedback` to review reports. The page requires the `VERIFYFIRST_ADMIN_TOKEN` configured on the backend; it is entered in memory and is not saved in browser storage. The backend exposes authenticated `GET /api/feedback` and `PATCH /api/feedback` operations for listing reports and updating their status to `Pending`, `Reviewed`, or `Resolved`.
 
 ### Send an alert
 

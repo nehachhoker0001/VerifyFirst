@@ -1,3 +1,4 @@
+import hmac
 import json
 import logging
 import os
@@ -11,7 +12,7 @@ from typing import Literal, Optional
 from urllib.parse import urlparse
 
 import httpx
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -76,6 +77,7 @@ class FeedbackRequest(BaseModel):
         "Other.",
     ] = Field(alias="issueCategory")
     details: Optional[str] = Field(default=None, max_length=1000)
+    reported_content: Optional[str] = Field(default=None, alias="reportedContent", max_length=10000)
 
     @field_validator("details", mode="before")
     @classmethod
@@ -86,6 +88,23 @@ class FeedbackRequest(BaseModel):
             raise ValueError("Details must be text")
         cleaned = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", value)
         return cleaned.strip() or None
+
+    @field_validator("reported_content", mode="before")
+    @classmethod
+    def sanitize_reported_content(cls, value):
+        if value is None:
+            return None
+        if not isinstance(value, str):
+            raise ValueError("Reported content must be text")
+        cleaned = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", value)
+        return cleaned.strip() or None
+
+
+class FeedbackStatusUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid", populate_by_name=True, str_strip_whitespace=True)
+
+    feedback_id: uuid.UUID = Field(alias="feedbackId")
+    status: Literal["Pending", "Reviewed", "Resolved"]
 
 
 SHORTENERS = ("bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "rebrand.ly")
@@ -625,12 +644,72 @@ async def analyze(req: AnalyzeRequest):
     }
 
 
-@app.post("/api/feedback", status_code=201)
-def submit_feedback(req: FeedbackRequest):
+def _connect_feedback_database():
     database_path = Path(
         os.getenv("VERIFYFIRST_FEEDBACK_DB")
         or Path(__file__).with_name("verifyfirst_feedback.sqlite3")
     )
+    database_path.parent.mkdir(parents=True, exist_ok=True)
+    connection = sqlite3.connect(str(database_path), timeout=5)
+    connection.row_factory = sqlite3.Row
+    try:
+        with connection:
+            connection.execute(
+                """
+                CREATE TABLE IF NOT EXISTS result_feedback (
+                    feedback_id TEXT PRIMARY KEY,
+                    analysis_reference_id TEXT NOT NULL UNIQUE,
+                    analysis_type TEXT NOT NULL CHECK (analysis_type IN ('url', 'email', 'whatsapp')),
+                    analysis_result_json TEXT NOT NULL,
+                    issue_category TEXT NOT NULL,
+                    details TEXT,
+                    submitted_at TEXT NOT NULL,
+                    reported_content TEXT,
+                    status TEXT NOT NULL DEFAULT 'Pending'
+                        CHECK (status IN ('Pending', 'Reviewed', 'Resolved'))
+                )
+                """
+            )
+            columns = {
+                row["name"]
+                for row in connection.execute("PRAGMA table_info(result_feedback)")
+            }
+            if "reported_content" not in columns:
+                connection.execute("ALTER TABLE result_feedback ADD COLUMN reported_content TEXT")
+            if "status" not in columns:
+                connection.execute(
+                    """
+                    ALTER TABLE result_feedback
+                    ADD COLUMN status TEXT NOT NULL DEFAULT 'Pending'
+                        CHECK (status IN ('Pending', 'Reviewed', 'Resolved'))
+                    """
+                )
+    except (sqlite3.Error, OSError):
+        connection.close()
+        raise
+    return connection
+
+
+def _require_feedback_admin(authorization: Optional[str]) -> None:
+    expected_token = (os.getenv("VERIFYFIRST_ADMIN_TOKEN") or "").strip()
+    if not expected_token:
+        raise HTTPException(
+            status_code=503,
+            detail="Feedback review access is not configured.",
+        )
+
+    scheme, separator, supplied_token = (authorization or "").partition(" ")
+    if (
+        not separator
+        or scheme.lower() != "bearer"
+        or not hmac.compare_digest(supplied_token.encode("utf-8"), expected_token.encode("utf-8"))
+    ):
+        raise HTTPException(status_code=401, detail="Admin authorization is required.")
+
+
+@app.post("/api/feedback", status_code=201)
+def submit_feedback(req: FeedbackRequest, response: Response):
+    response.headers["Cache-Control"] = "no-store"
     submitted_at = datetime.now(timezone.utc).isoformat()
     feedback_id = str(uuid.uuid4())
     analysis_result = json.dumps(
@@ -639,22 +718,8 @@ def submit_feedback(req: FeedbackRequest):
     )
 
     try:
-        database_path.parent.mkdir(parents=True, exist_ok=True)
-        with closing(sqlite3.connect(str(database_path), timeout=5)) as connection:
+        with closing(_connect_feedback_database()) as connection:
             with connection:
-                connection.execute(
-                    """
-                    CREATE TABLE IF NOT EXISTS result_feedback (
-                        feedback_id TEXT PRIMARY KEY,
-                        analysis_reference_id TEXT NOT NULL UNIQUE,
-                        analysis_type TEXT NOT NULL CHECK (analysis_type IN ('url', 'email', 'whatsapp')),
-                        analysis_result_json TEXT NOT NULL,
-                        issue_category TEXT NOT NULL,
-                        details TEXT,
-                        submitted_at TEXT NOT NULL
-                    )
-                    """
-                )
                 connection.execute(
                     """
                     INSERT INTO result_feedback (
@@ -662,19 +727,23 @@ def submit_feedback(req: FeedbackRequest):
                         analysis_reference_id,
                         analysis_type,
                         analysis_result_json,
+                        reported_content,
                         issue_category,
                         details,
-                        submitted_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                        submitted_at,
+                        status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         feedback_id,
                         str(req.analysis_reference_id),
                         req.analysis_type,
                         analysis_result,
+                        req.reported_content,
                         req.issue_category,
                         req.details,
                         submitted_at,
+                        "Pending",
                     ),
                 )
     except sqlite3.IntegrityError:
@@ -694,6 +763,87 @@ def submit_feedback(req: FeedbackRequest):
         "feedbackId": feedback_id,
         "analysisReferenceId": str(req.analysis_reference_id),
     }
+
+
+@app.get("/api/feedback")
+def list_feedback(
+    response: Response,
+    authorization: Optional[str] = Header(default=None),
+    limit: int = Query(default=100, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
+):
+    response.headers["Cache-Control"] = "no-store"
+    _require_feedback_admin(authorization)
+    try:
+        with closing(_connect_feedback_database()) as connection:
+            total = connection.execute(
+                "SELECT COUNT(*) AS total FROM result_feedback"
+            ).fetchone()["total"]
+            rows = connection.execute(
+                """
+                SELECT feedback_id, analysis_reference_id, analysis_type,
+                       analysis_result_json, reported_content, issue_category,
+                       details, submitted_at, status
+                FROM result_feedback
+                ORDER BY submitted_at DESC
+                LIMIT ?
+                OFFSET ?
+                """,
+                (limit, offset),
+            ).fetchall()
+    except (sqlite3.Error, OSError):
+        logger.exception("Unable to read incorrect-result feedback")
+        raise HTTPException(
+            status_code=503,
+            detail="Feedback could not be loaded right now. Please try again later.",
+        ) from None
+
+    return {
+        "total": total,
+        "items": [
+            {
+                "feedbackId": row["feedback_id"],
+                "analysisReferenceId": row["analysis_reference_id"],
+                "analysisType": row["analysis_type"],
+                "analysisResult": json.loads(row["analysis_result_json"]),
+                "reportedContent": row["reported_content"],
+                "issueCategory": row["issue_category"],
+                "details": row["details"],
+                "submittedAt": row["submitted_at"],
+                "status": row["status"],
+            }
+            for row in rows
+        ]
+    }
+
+
+@app.patch("/api/feedback")
+def update_feedback_status(
+    req: FeedbackStatusUpdate,
+    response: Response,
+    authorization: Optional[str] = Header(default=None),
+):
+    response.headers["Cache-Control"] = "no-store"
+    _require_feedback_admin(authorization)
+    try:
+        with closing(_connect_feedback_database()) as connection:
+            with connection:
+                cursor = connection.execute(
+                    "UPDATE result_feedback SET status = ? WHERE feedback_id = ?",
+                    (req.status, str(req.feedback_id)),
+                )
+                if cursor.rowcount == 0:
+                    raise HTTPException(status_code=404, detail="Feedback report was not found.")
+    except HTTPException:
+        raise
+    except (sqlite3.Error, OSError):
+        logger.exception("Unable to update incorrect-result feedback")
+        raise HTTPException(
+            status_code=503,
+            detail="Feedback status could not be updated right now. Please try again later.",
+        ) from None
+
+    return {"feedbackId": str(req.feedback_id), "status": req.status}
 
 
 @app.post("/api/send-alert")

@@ -8,6 +8,7 @@ import ResultCard from './components/ResultCard'
 import ReportScamPage from './components/ReportScamPage'
 import ThreatIntelPage from './components/ThreatIntelPage'
 import AboutPage from './components/AboutPage'
+import FeedbackAdminPage from './components/FeedbackAdminPage'
 import PrimaryNavigation from './components/PrimaryNavigation'
 import jsQR from 'jsqr'
 import { recognize } from 'tesseract.js'
@@ -95,6 +96,7 @@ const emptyForm = { url: '', sender: '', subject: '', body: '' }
 const REPORT_PATH = '/report'
 const THREAT_INTEL_PATH = '/threat-intel'
 const ABOUT_PATH = '/about'
+const FEEDBACK_ADMIN_URL = '/?admin=feedback'
 const faqItems = [
   {
     question: 'What is VerifyFirst?',
@@ -197,6 +199,11 @@ function isAboutPath() {
   return window.location.pathname.replace(/\/+$/, '') === ABOUT_PATH
 }
 
+function isFeedbackAdminPath() {
+  return window.location.pathname === '/'
+    && new URLSearchParams(window.location.search).get('admin') === 'feedback'
+}
+
 function Field({ label, value, onChange, placeholder, multiline = false, accent, focusRing }) {
   const common = {
     value,
@@ -277,6 +284,7 @@ export default function App() {
   const [showReportForm, setShowReportForm] = useState(isReportPath)
   const [showThreatIntel, setShowThreatIntel] = useState(isThreatIntelPath)
   const [showAbout, setShowAbout] = useState(isAboutPath)
+  const [showFeedbackAdmin, setShowFeedbackAdmin] = useState(isFeedbackAdminPath)
   const [pasteFeedback, setPasteFeedback] = useState(null)
   const [sourceText, setSourceText] = useState('')
   const [scanPreview, setScanPreview] = useState('')
@@ -300,11 +308,16 @@ export default function App() {
       window.history.replaceState({ verifyFirstScannerPage: true }, '', '/')
       window.history.pushState({ verifyFirstAboutPage: true }, '', ABOUT_PATH)
     }
+    if (isFeedbackAdminPath() && !window.history.state?.verifyFirstFeedbackAdminPage) {
+      window.history.replaceState({ verifyFirstScannerPage: true }, '', '/')
+      window.history.pushState({ verifyFirstFeedbackAdminPage: true }, '', FEEDBACK_ADMIN_URL)
+    }
 
     function syncRoute() {
       setShowReportForm(isReportPath())
       setShowThreatIntel(isThreatIntelPath())
       setShowAbout(isAboutPath())
+      setShowFeedbackAdmin(isFeedbackAdminPath())
     }
 
     window.addEventListener('popstate', syncRoute)
@@ -348,6 +361,7 @@ export default function App() {
     }
     setShowReportForm(true)
     setShowThreatIntel(false)
+    setShowFeedbackAdmin(false)
   }
 
   function navigatePrimaryPage(page, event) {
@@ -365,6 +379,7 @@ export default function App() {
     setShowReportForm(false)
     setShowThreatIntel(page === 'threat-intel')
     setShowAbout(page === 'about')
+    setShowFeedbackAdmin(false)
     setMobileNav(false)
     if (page === 'analyzer') {
       window.requestAnimationFrame(() => {
@@ -378,6 +393,7 @@ export default function App() {
       window.history.state?.verifyFirstReportPage
       || window.history.state?.verifyFirstThreatIntelPage
       || window.history.state?.verifyFirstAboutPage
+      || window.history.state?.verifyFirstFeedbackAdminPage
     ) {
       window.history.back()
       return
@@ -387,6 +403,7 @@ export default function App() {
     setShowReportForm(false)
     setShowThreatIntel(false)
     setShowAbout(false)
+    setShowFeedbackAdmin(false)
   }
 
   function applySample(sample) {
@@ -553,6 +570,10 @@ export default function App() {
     }
     setResult(data)
     saveHistory(data, snippet)
+  }
+
+  if (showFeedbackAdmin) {
+    return <FeedbackAdminPage onClose={returnToScanner} />
   }
 
   if (showReportForm) {
