@@ -141,6 +141,15 @@ Message example:
 
 Supported modes are `url`, `email`, `whatsapp`, `job`, and `otp`.
 
+### Report an incorrect result
+
+```http
+POST /api/feedback
+Content-Type: application/json
+```
+
+The result screen submits a feedback category, optional explanation, analysis reference, and a limited result snapshot. It does not send the original URL or message. Feedback is stored in SQLite at `backend/verifyfirst_feedback.sqlite3` by default; set `VERIFYFIRST_FEEDBACK_DB` to use another database file location. Only one report is accepted for each analysis reference.
+
 ### Send an alert
 
 ```bash

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { AlertTriangle, CheckCircle2, ExternalLink, ShieldAlert, X } from 'lucide-react'
+import IncorrectResultFeedback from './IncorrectResultFeedback'
 
 function HighlightedMessage({ text }) {
   if (!text) return null
@@ -211,6 +212,14 @@ export default function ResultCard({ result, mode, sourceText, modal = false, on
                 </ul>
               </div>
             </div>
+
+            {['url', 'email', 'whatsapp'].includes(mode) && result.analysisReferenceId && (
+              <IncorrectResultFeedback
+                analysisType={mode}
+                analysisReferenceId={result.analysisReferenceId}
+                result={result}
+              />
+            )}
           </div>
 
           <div className="mt-5 flex flex-col-reverse gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:justify-end">

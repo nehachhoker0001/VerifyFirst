@@ -235,6 +235,7 @@ function isAnalysisResponse(data, expectedMode) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return false
   if (!Number.isFinite(data.riskScore) && !(data.riskScore === null && data.verificationStatus === 'partial')) return false
   if (typeof data.riskScore === 'number' && (data.riskScore < 0 || data.riskScore > 100)) return false
+  if (typeof data.analysisReferenceId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(data.analysisReferenceId)) return false
   if (data.mode !== expectedMode || typeof data.verdict !== 'string' || typeof data.summary !== 'string') return false
   if (!['complete', 'partial'].includes(data.verificationStatus)) return false
   if (data.verificationStatus === 'partial' && typeof data.riskScore === 'number' && data.riskScore < 35) return false

@@ -2,14 +2,18 @@ import json
 import logging
 import os
 import re
+import sqlite3
+import uuid
+from contextlib import closing
 from datetime import datetime, timezone
-from typing import Optional
+from pathlib import Path
+from typing import Literal, Optional
 from urllib.parse import urlparse
 
 import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 app = FastAPI(title="VerifyFirst API", version="1.0.0")
 logger = logging.getLogger(__name__)
@@ -36,6 +40,52 @@ class AlertRequest(BaseModel):
     message: str
     riskScore: int = 0
     mode: str = "unknown"
+
+
+class FeedbackAnalysis(BaseModel):
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+
+    verdict: Literal[
+        "CAUTION / UNVERIFIED FUNNEL",
+        "High Risk / Fraud",
+        "Suspicious",
+        "Safe",
+        "PARTIAL CHECK",
+    ]
+    risk_score: Optional[float] = Field(
+        default=None,
+        alias="riskScore",
+        ge=0,
+        le=100,
+        allow_inf_nan=False,
+    )
+    verification_status: Literal["complete", "partial"] = Field(alias="verificationStatus")
+
+
+class FeedbackRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", populate_by_name=True, str_strip_whitespace=True)
+
+    analysis_type: Literal["url", "email", "whatsapp"] = Field(alias="analysisType")
+    analysis_reference_id: uuid.UUID = Field(alias="analysisReferenceId")
+    analysis_result: FeedbackAnalysis = Field(alias="analysisResult")
+    issue_category: Literal[
+        "A genuine link/message was marked as suspicious.",
+        "A scam or fraudulent link/message was marked as safe.",
+        "The risk level or analysis result is incorrect.",
+        "The explanation or warning signs are incorrect.",
+        "Other.",
+    ] = Field(alias="issueCategory")
+    details: Optional[str] = Field(default=None, max_length=1000)
+
+    @field_validator("details", mode="before")
+    @classmethod
+    def sanitize_details(cls, value):
+        if value is None:
+            return None
+        if not isinstance(value, str):
+            raise ValueError("Details must be text")
+        cleaned = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", value)
+        return cleaned.strip() or None
 
 
 SHORTENERS = ("bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "rebrand.ly")
@@ -560,6 +610,7 @@ async def analyze(req: AnalyzeRequest):
             result_summary += " Some checks could not be completed; findings reflect completed checks only."
     return {
         "mode": req.mode,
+        "analysisReferenceId": str(uuid.uuid4()),
         "riskScore": result_score,
         "verdict": result_verdict,
         "summary": result_summary,
@@ -571,6 +622,77 @@ async def analyze(req: AnalyzeRequest):
         "patternAdvisory": structured.get("patternAdvisory", []),
         "verificationStatus": verification_status,
         "verificationChecks": checks,
+    }
+
+
+@app.post("/api/feedback", status_code=201)
+def submit_feedback(req: FeedbackRequest):
+    database_path = Path(
+        os.getenv("VERIFYFIRST_FEEDBACK_DB")
+        or Path(__file__).with_name("verifyfirst_feedback.sqlite3")
+    )
+    submitted_at = datetime.now(timezone.utc).isoformat()
+    feedback_id = str(uuid.uuid4())
+    analysis_result = json.dumps(
+        req.analysis_result.model_dump(by_alias=True),
+        separators=(",", ":"),
+    )
+
+    try:
+        database_path.parent.mkdir(parents=True, exist_ok=True)
+        with closing(sqlite3.connect(str(database_path), timeout=5)) as connection:
+            with connection:
+                connection.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS result_feedback (
+                        feedback_id TEXT PRIMARY KEY,
+                        analysis_reference_id TEXT NOT NULL UNIQUE,
+                        analysis_type TEXT NOT NULL CHECK (analysis_type IN ('url', 'email', 'whatsapp')),
+                        analysis_result_json TEXT NOT NULL,
+                        issue_category TEXT NOT NULL,
+                        details TEXT,
+                        submitted_at TEXT NOT NULL
+                    )
+                    """
+                )
+                connection.execute(
+                    """
+                    INSERT INTO result_feedback (
+                        feedback_id,
+                        analysis_reference_id,
+                        analysis_type,
+                        analysis_result_json,
+                        issue_category,
+                        details,
+                        submitted_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        feedback_id,
+                        str(req.analysis_reference_id),
+                        req.analysis_type,
+                        analysis_result,
+                        req.issue_category,
+                        req.details,
+                        submitted_at,
+                    ),
+                )
+    except sqlite3.IntegrityError:
+        raise HTTPException(
+            status_code=409,
+            detail="Feedback for this analysis has already been submitted.",
+        ) from None
+    except (sqlite3.Error, OSError):
+        logger.exception("Unable to store incorrect-result feedback")
+        raise HTTPException(
+            status_code=503,
+            detail="Feedback could not be submitted right now. Please try again later.",
+        ) from None
+
+    return {
+        "status": "received",
+        "feedbackId": feedback_id,
+        "analysisReferenceId": str(req.analysis_reference_id),
     }
 
 
